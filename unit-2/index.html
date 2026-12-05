@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit II — Design and the Software Process: Design Basics, Rules, Evaluation, Universal Design</title>
+<meta name="description" content="A plain-language guide to Unit II of Human Computer Interaction (20CS32025): interaction design basics, scenarios, navigation and screen design, iteration and prototyping, HCI in the software life cycle, usability engineering, design rationale, design rules and heuristics, evaluation techniques and universal design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --paper:#EDF0F3; --panel:#FFFFFF; --panel2:#F6F8FA; --panel3:#E3E9EF;
+  --ink:#0F1620; --ink2:#374350; --ink3:#5A6673;
+  --rule:#D4DBE2; --rule2:#BEC8D3;
+  --custody:#23456E; --custody2:#35618F; --custodybg:#E9EEF5; --custodyline:#C3D2E3;
+  --seal:#AE202A; --sealbg:#FBEDEE; --sealline:#E9C5C8;
+  --verify:#0B6E5A; --verifybg:#E7F3F0; --verifyline:#B7DBD2;
+  --tag:#8F6206; --tagbg:#FCF3DE; --tagline:#E8D5A4;
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --rail:274px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.2rem;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.62;font-optical-sizing:auto}
+img,svg{max-width:100%;display:block}
+a{color:var(--custody);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--custody2);outline-offset:2px;border-radius:2px}
+p{margin:0 0 .9rem}
+strong{font-weight:600}
+
+/* ================= LAYOUT ================= */
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.7rem 1rem;z-index:300;font-family:var(--sans);font-weight:600}
+.skip:focus{left:.5rem;top:.5rem}
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);max-width:1520px;margin:0 auto}
+.main{min-width:0;padding:0 clamp(1rem,3.2vw,3rem) 6rem}
+.wrap{max-width:900px;margin:0 auto}
+
+/* ================= CUSTODY RAIL (signature) ================= */
+.rail{position:sticky;top:0;height:100vh;background:var(--ink);color:#C7D2DE;display:flex;flex-direction:column;z-index:60}
+.railhead{padding:1.25rem 1.2rem 1rem;border-bottom:1px solid #222B36;flex:0 0 auto}
+.railkick{font-family:var(--mono);font-size:.62rem;letter-spacing:.17em;text-transform:uppercase;color:#96A5B6}
+.railtitle{font-family:var(--sans);font-weight:800;font-size:1rem;letter-spacing:-.01em;color:#fff;margin:.35rem 0 .2rem;line-height:1.22}
+.railsub{font-family:var(--mono);font-size:.64rem;color:#8595A6;letter-spacing:.03em}
+.railseal{margin-top:.75rem;display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase}
+.railseal .dot{width:.5rem;height:.5rem;border-radius:50%;background:#2FA98A;box-shadow:0 0 0 3px rgba(47,169,138,.18)}
+.railseal .txt{color:#57C0A4}
+body.broken .railseal .dot{background:#E0525C;box-shadow:0 0 0 3px rgba(224,82,92,.2)}
+body.broken .railseal .txt{color:#F08A92}
+.railscroll{overflow-y:auto;padding:.85rem .5rem 3rem 1.2rem;flex:1 1 auto;scrollbar-width:thin;scrollbar-color:#2B3644 transparent}
+.railscroll::-webkit-scrollbar{width:6px}
+.railscroll::-webkit-scrollbar-thumb{background:#2B3644;border-radius:3px}
+.railpart{font-family:var(--mono);font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:#8595A6;margin:1.15rem 0 .45rem;padding-left:1.5rem}
+.railpart:first-of-type{margin-top:.15rem}
+.chain{list-style:none;margin:0;padding:0;position:relative}
+.chain::before{content:"";position:absolute;left:.43rem;top:.6rem;bottom:.6rem;width:2px;background:#222C38}
+.chain li{position:relative}
+.chain a{display:flex;gap:.5rem;align-items:baseline;padding:.3rem .5rem .3rem 1.5rem;text-decoration:none;color:#AAB8C7;font-family:var(--sans);font-size:.79rem;line-height:1.32;font-weight:500;border-radius:4px;transition:color .18s,background .18s}
+.chain a:hover{color:#fff;background:#1A222C}
+.chain a::before{content:"";position:absolute;left:.18rem;top:.6rem;width:.52rem;height:.52rem;border:2px solid #35414E;background:var(--ink);border-radius:1px;transition:background .22s,border-color .22s}
+.chain a .n{font-family:var(--mono);font-size:.62rem;color:#8595A6;flex:0 0 auto}
+.chain li.seen > a::before{background:#3C6E93;border-color:#4E86AE}
+.chain li.here > a{color:#fff;background:#1B242F}
+.chain li.here > a::before{background:#E9B949;border-color:#E9B949}
+.chain li.here > a .n{color:#E9B949}
+body.broken .chain li.seen > a::before{background:#8A3038;border-color:#A83E47}
+
+/* mobile nav */
+.mobar{display:none;position:sticky;top:0;z-index:70;background:var(--ink);color:#fff;align-items:center;gap:.7rem;padding:.6rem .9rem;border-bottom:1px solid #222B36}
+.mobar b{font-family:var(--sans);font-size:.86rem;font-weight:700;letter-spacing:-.01em}
+.mobar small{font-family:var(--mono);font-size:.62rem;color:#96A5B6;letter-spacing:.08em;text-transform:uppercase}
+.menubtn{margin-left:auto;background:#1D2733;color:#fff;border:1px solid #2E3A48;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .7rem;border-radius:3px;cursor:pointer}
+.progress{position:fixed;top:0;left:0;height:3px;background:#E9B949;width:0;z-index:90;transition:width .1s linear}
+
+/* ================= HERO / CASE FILE ================= */
+.hero{background:var(--ink);color:#E7EDF3;margin:0 calc(-1*clamp(1rem,3.2vw,3rem));padding:clamp(2rem,5vw,3.6rem) clamp(1rem,3.2vw,3rem) clamp(2rem,4vw,3rem);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.hero-in{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.filebar{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#A2B0C0;border-bottom:1px solid #26303C;padding-bottom:.8rem;margin-bottom:1.6rem}
+.filebar .stamp{color:#0F1620;background:#E9B949;padding:.2rem .5rem;border-radius:2px;font-weight:600;letter-spacing:.1em}
+.hero h1{font-family:var(--sans);font-weight:800;font-size:clamp(2rem,5.4vw,3.5rem);line-height:1.03;letter-spacing:-.028em;margin:0 0 1rem;color:#fff;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#E9B949}
+.hero .lede{font-size:clamp(1.02rem,1.7vw,1.18rem);color:#B7C4D2;max-width:60ch;margin:0 0 1.8rem}
+.herometa{display:flex;flex-wrap:wrap;gap:.5rem}
+.pill{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;padding:.35rem .65rem;border:1px solid #2E3A48;border-radius:2px;color:#AEBCCB;background:#161E28}
+
+/* case timeline */
+.tl{margin:2.2rem 0 0;border-top:1px solid #26303C;padding-top:1.5rem}
+.tl h2{font-family:var(--mono);font-size:.66rem;letter-spacing:.17em;text-transform:uppercase;color:#A2B0C0;font-weight:500;margin:0 0 1rem}
+.tlgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:tl}
+.tlstep{position:relative;padding:.9rem .8rem .9rem 0;border-top:2px solid #2E3A48}
+.tlstep:nth-child(1){border-top-color:#E9B949}
+.tlstep::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;background:#2E3A48;border-radius:1px}
+.tlstep:nth-child(1)::before{background:#E9B949}
+.tltime{font-family:var(--mono);font-size:.78rem;color:#E9B949;font-weight:500;display:block;margin-bottom:.25rem}
+.tltxt{font-size:.86rem;line-height:1.4;color:#AEBCCB;font-family:var(--sans)}
+@media (max-width:820px){.tlgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.tlgrid{grid-template-columns:1fr}}
+
+/* ================= SECTION / TOPIC ================= */
+.partbreak{margin:4.5rem 0 2.5rem;padding-top:2rem;border-top:3px solid var(--ink)}
+.partbreak .pk{font-family:var(--mono);font-size:.66rem;letter-spacing:.19em;text-transform:uppercase;color:var(--seal);font-weight:600}
+.partbreak h2{font-family:var(--sans);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.15rem);letter-spacing:-.022em;margin:.5rem 0 .5rem;line-height:1.12}
+.partbreak p{color:var(--ink2);max-width:62ch;margin:0}
+
+.topic{scroll-margin-top:1.2rem;padding:2.6rem 0 0;border-top:1px solid var(--rule);margin-top:2.6rem}
+.topic:first-of-type{border-top:0;margin-top:0}
+.exhibit{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-bottom:.85rem}
+.exno{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.1em;background:var(--tagbg);color:var(--tag);border:1px solid var(--tagline);padding:.24rem .55rem;border-radius:2px}
+.exsrc{font-family:var(--mono);font-size:.66rem;color:var(--ink3);letter-spacing:.03em}
+.topic h3{font-family:var(--sans);font-weight:700;font-size:clamp(1.42rem,3vw,2rem);letter-spacing:-.022em;line-height:1.14;margin:0 0 .7rem;text-wrap:balance}
+.lede{font-size:1.06rem;color:var(--ink2);max-width:66ch;margin:0 0 1.4rem}
+h4{font-family:var(--sans);font-weight:700;font-size:1.02rem;letter-spacing:-.008em;margin:1.8rem 0 .7rem}
+h5{font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.02em;margin:0 0 .5rem;text-transform:none}
+
+/* ================= PANELS & CARDS ================= */
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.15rem 1.25rem;margin:1.1rem 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+@media (max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.05rem 1.1rem}
+.card h5{font-size:.95rem;margin-bottom:.4rem}
+.card p{font-size:.94rem;margin:0;color:var(--ink2)}
+.card .k{font-family:var(--mono);font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:.4rem}
+.card--risk{background:var(--sealbg);border-color:var(--sealline)}
+.card--risk h5{color:var(--seal)}
+.card--safe{background:var(--verifybg);border-color:var(--verifyline)}
+.card--safe h5{color:var(--verify)}
+.card--cust{background:var(--custodybg);border-color:var(--custodyline)}
+.card--cust h5{color:var(--custody)}
+.card--dark{background:var(--ink);border-color:var(--ink)}
+.card--dark h5{color:#E9B949}
+.card--dark p,.card--dark li{color:#C2CEDA}
+.card--dark .k{color:#A2B0C0}
+
+/* notes */
+.note{border-radius:6px;padding:1rem 1.1rem 1rem 1.15rem;margin:1.2rem 0;border:1px solid;font-size:.95rem}
+.note .nk{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;display:block;margin-bottom:.35rem}
+.note p:last-child{margin-bottom:0}
+.note--case{background:var(--custodybg);border-color:var(--custodyline)}
+.note--case .nk{color:var(--custody)}
+.note--real{background:var(--tagbg);border-color:var(--tagline)}
+.note--real .nk{color:var(--tag)}
+.note--risk{background:var(--sealbg);border-color:var(--sealline)}
+.note--risk .nk{color:var(--seal)}
+.note--safe{background:var(--verifybg);border-color:var(--verifyline)}
+.note--safe .nk{color:var(--verify)}
+
+/* exam pointer */
+.exam{display:flex;gap:.8rem;align-items:flex-start;margin:1.3rem 0 .3rem;padding:.75rem .95rem;background:var(--panel2);border-left:3px solid var(--ink);border-radius:0 4px 4px 0;font-size:.92rem}
+.exam b{font-family:var(--mono);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);flex:0 0 auto;padding-top:.16rem}
+.exam span{color:var(--ink2)}
+
+/* lists */
+ul.clean,ol.clean{margin:.4rem 0 1rem;padding-left:1.15rem}
+ul.clean li,ol.clean li{margin-bottom:.42rem;font-size:.97rem}
+ul.clean li::marker{color:var(--custody2)}
+ol.clean li::marker{font-family:var(--mono);font-size:.82rem;color:var(--custody2)}
+ul.ticks{list-style:none;margin:.4rem 0 1rem;padding:0}
+ul.ticks li{position:relative;padding-left:1.5rem;margin-bottom:.45rem;font-size:.96rem}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.52em;width:.62rem;height:.62rem;border:2px solid var(--verify);border-radius:1px}
+ul.crosses{list-style:none;margin:.4rem 0 1rem;padding:0}
+ul.crosses li{position:relative;padding-left:1.5rem;margin-bottom:.45rem;font-size:.96rem}
+ul.crosses li::before{content:"\00d7";position:absolute;left:.06rem;top:-.05em;color:var(--seal);font-weight:700;font-size:1.1rem}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:1.1rem 0;font-size:.93rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.tbl th{font-family:var(--sans);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;text-align:left;background:var(--ink);color:#DCE4EC;padding:.6rem .8rem;font-weight:600}
+.tbl td{padding:.65rem .8rem;border-top:1px solid var(--rule);vertical-align:top;color:var(--ink2)}
+.tbl td:first-child{font-family:var(--sans);font-weight:600;color:var(--ink);font-size:.9rem}
+.tbl tr:nth-child(even) td{background:var(--panel2)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* mono chip */
+.mono{font-family:var(--mono);font-size:.86em;background:var(--panel3);padding:.1em .38em;border-radius:3px;color:var(--ink)}
+.hash{font-family:var(--mono);font-size:.8rem;letter-spacing:.02em}
+
+/* pull quote */
+.pull{border-left:3px solid var(--tag);padding:.3rem 0 .3rem 1.1rem;margin:1.4rem 0;font-size:1.1rem;line-height:1.5;color:var(--ink);font-style:italic}
+.pull cite{display:block;font-style:normal;font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-top:.5rem}
+
+
+/* ================= GUI WINDOW CHROME (signature) ================= */
+.app{border:1px solid #9AA6B4;border-radius:6px;overflow:hidden;margin:1.2rem 0;
+  box-shadow:0 4px 18px rgba(15,22,32,.13);background:#F3F5F8;font-family:var(--sans)}
+.app-bar{background:linear-gradient(#3E4A5A,#2C3644);color:#EAF0F6;padding:.42rem .7rem;
+  display:flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:600}
+.app-bar .dots{display:flex;gap:.28rem;margin-right:.3rem}
+.app-bar .dots i{width:.62rem;height:.62rem;border-radius:50%;background:#6B7787;display:block}
+.app-bar .dots i:nth-child(1){background:#E0655F}
+.app-bar .dots i:nth-child(2){background:#E0B35F}
+.app-bar .dots i:nth-child(3){background:#5FBF7A}
+.app-menu{background:#E7EBF0;border-bottom:1px solid #C6CFDA;padding:.3rem .7rem;
+  display:flex;gap:1rem;font-size:.73rem;color:#3C4854}
+.app-menu span.on{color:var(--custody);font-weight:600;border-bottom:2px solid var(--custody)}
+.app-body{padding:.85rem .9rem;background:#F8FAFC;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.app-split{display:grid;grid-template-columns:11rem 1fr;gap:0}
+@media (max-width:640px){.app-split{grid-template-columns:1fr}}
+.app-pane{background:#EEF2F6;border-right:1px solid #C6CFDA;padding:.7rem .6rem;font-size:.76rem}
+.app-pane .tw{padding:.18rem 0 .18rem .8rem;position:relative;color:#3C4854}
+.app-pane .tw::before{content:"\25B8";position:absolute;left:0;color:#7A899A;font-size:.7rem}
+.app-pane .tw.open::before{content:"\25BE"}
+.app-pane .tw.sub{padding-left:1.7rem}
+.app-pane .tw.sel{background:var(--custody);color:#fff;border-radius:3px}
+.app-pane .tw.sel::before{color:#fff}
+.app-status{background:#E7EBF0;border-top:1px solid #C6CFDA;padding:.28rem .7rem;
+  font-family:var(--mono);font-size:.66rem;color:#5A6673;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+.chk{display:flex;align-items:center;gap:.45rem;padding:.2rem 0;font-size:.78rem;color:#25303C}
+.chk i{width:.82rem;height:.82rem;border:1.5px solid #7A899A;border-radius:2px;background:#fff;
+  display:inline-block;position:relative;flex:0 0 auto}
+.chk.on i{background:var(--custody);border-color:var(--custody)}
+.chk.on i::after{content:"";position:absolute;left:.22rem;top:.02rem;width:.19rem;height:.4rem;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.chk.off{color:#8A96A4}
+.btnrow{display:flex;gap:.4rem;justify-content:flex-end;margin-top:.7rem;flex-wrap:wrap}
+.wbtn{font-family:var(--sans);font-size:.75rem;padding:.32rem .85rem;border-radius:3px;
+  border:1px solid #9AA6B4;background:linear-gradient(#FDFEFF,#E9EEF3);color:#25303C}
+.wbtn.pri{background:var(--custody);border-color:var(--custody);color:#fff;font-weight:600}
+.field{display:flex;align-items:center;gap:.5rem;margin:.35rem 0;font-size:.77rem;flex-wrap:wrap}
+.field label{color:#3C4854;min-width:6.5rem}
+.field .inp{flex:1;min-width:8rem;background:#fff;border:1px solid #A9B4C0;border-radius:3px;
+  padding:.28rem .45rem;font-family:var(--mono);font-size:.72rem;color:#25303C;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.field .inp.mono-out{background:#F2F5F8;color:var(--custody);font-weight:600}
+.tblmini{width:100%;border-collapse:collapse;font-size:.74rem;background:#fff;border:1px solid #C6CFDA}
+.tblmini th{background:#E7EBF0;text-align:left;padding:.32rem .5rem;font-weight:600;color:#3C4854;border-bottom:1px solid #C6CFDA}
+.tblmini td{padding:.3rem .5rem;border-bottom:1px solid #EAEFF4;font-family:var(--mono);font-size:.71rem;color:#3C4854}
+.tblmini tr.hi td{background:var(--custodybg);color:var(--custody);font-weight:600}
+.caption{font-family:var(--mono);font-size:.66rem;color:var(--ink3);text-align:center;margin:-.6rem 0 1.3rem}
+
+/* disk management strip */
+.dmstrip{display:flex;gap:2px;margin:.6rem 0 .3rem;height:3.4rem;border:1px solid #C6CFDA;background:#C6CFDA}
+.dmpart{background:#fff;display:flex;flex-direction:column;justify-content:center;padding:.3rem .5rem;font-size:.7rem}
+.dmpart b{font-family:var(--sans);font-size:.74rem;color:#25303C}
+.dmpart span{font-family:var(--mono);font-size:.66rem;color:#5A6673}
+.dmpart .bar{height:.3rem;background:var(--custody);border-radius:2px;margin-top:.25rem}
+.dmpart.hidden{background-color:#FBEDEE;background-image:repeating-linear-gradient(45deg,rgba(0,0,0,0) 0 7px,rgba(174,32,42,.10) 7px 14px)}
+.dmpart.hidden b{color:var(--seal)}
+.dmpart.hidden span{color:#8E1A22}
+.dmpart.hidden .bar{background:var(--seal)}
+
+/* bit shift lab */
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.15rem 1.2rem;margin:1.2rem 0}
+.lab h5{font-size:.96rem;margin-bottom:.25rem}
+.lab .hint{font-size:.86rem;color:var(--ink3);margin:0 0 .8rem}
+.labrow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.7rem 0}
+.labrow input[type=text]{flex:1;min-width:12rem;font-family:var(--mono);font-size:.85rem;
+  padding:.45rem .6rem;border:1px solid var(--rule2);border-radius:4px;background:#fff;color:var(--ink)}
+.byteview{font-family:var(--mono);font-size:.78rem;background:#0F1620;color:#9FD4C4;
+  padding:.7rem .8rem;border-radius:5px;overflow-x:auto;white-space:pre;line-height:1.6;margin:.5rem 0}
+.byteview .lbl{color:#7A899A}
+.byteview .chg{color:#E9B949}
+.hashout{display:grid;grid-template-columns:6.5rem 1fr;gap:.5rem .7rem;align-items:baseline;
+  font-size:.8rem;margin-top:.7rem}
+@media (max-width:560px){.hashout{grid-template-columns:1fr}}
+.hashout .k{font-family:var(--sans);font-weight:600;color:var(--ink2)}
+.hashout .v{font-family:var(--mono);font-size:.74rem;word-break:break-all;color:var(--custody)}
+.hashout .v.changed{color:var(--seal)}
+.verdict{margin-top:.8rem;padding:.6rem .85rem;border-radius:5px;font-size:.88rem;
+  background:var(--verifybg);border:1px solid var(--verifyline);color:var(--verify)}
+.verdict.bad{background:var(--sealbg);border-color:var(--sealline);color:var(--seal)}
+
+/* decision tree */
+.tree{margin:1.2rem 0}
+.tnode{background:var(--panel);border:1.5px solid var(--rule2);border-radius:6px;padding:.75rem .9rem;margin:0 auto;max-width:34rem;text-align:center}
+.tnode b{font-family:var(--sans);font-size:.92rem;display:block}
+.tsplit{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.7rem}
+@media (max-width:620px){.tsplit{grid-template-columns:1fr}}
+.tbranch{border-radius:6px;padding:.75rem .85rem;font-size:.86rem}
+.tbranch .lb{font-family:var(--mono);font-size:.65rem;letter-spacing:.11em;text-transform:uppercase;display:block;margin-bottom:.3rem}
+.tbranch.a{background:var(--verifybg);border:1.5px solid var(--verifyline)}
+.tbranch.a .lb{color:var(--verify)}
+.tbranch.b{background:var(--tagbg);border:1.5px solid var(--tagline)}
+.tbranch.b .lb{color:var(--tag)}
+.tarrow{text-align:center;font-family:var(--mono);color:var(--ink3);margin:.35rem 0;font-size:1.1rem}
+
+/* modern-practice callout */
+.now{background:#0F1620;border-radius:6px;padding:1rem 1.15rem;margin:1.2rem 0;color:#C2CEDA;font-size:.92rem}
+.now .nk{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#5FBF9A;display:block;margin-bottom:.4rem;font-weight:600}
+.now p:last-child{margin-bottom:0}
+.now strong{color:#fff}
+.now a{color:#7FC7E8}
+
+/* annotated log line */
+.annot{background:#0F1620;border-radius:6px;padding:1rem 1.1rem;margin:1.1rem 0;overflow-x:auto}
+.annot code{font-family:var(--mono);font-size:.82rem;color:#DCE4EC;display:block;white-space:pre;line-height:1.9}
+.annot .p1{color:#E9B949}.annot .p2{color:#7FC7E8}.annot .p3{color:#9FD4C4}
+.annot .p4{color:#E58F8F}.annot .p5{color:#C9A6E0}
+.annotkey{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin-top:.7rem;font-family:var(--mono);font-size:.68rem}
+.annotkey span{color:#8A98A9}
+.annotkey b{font-weight:500}
+
+/* TCP header */
+.tcph{border:1.5px solid var(--ink);border-radius:5px;overflow-x:auto;margin:1rem 0;font-family:var(--mono);font-size:.72rem}
+.tcprow{display:flex;border-top:1px solid var(--rule2);min-width:23rem}
+.tcprow:first-child{border-top:0}
+.tcprow div{flex:1;padding:.42rem .5rem;text-align:center;border-left:1px solid var(--rule2);background:var(--panel)}
+.tcprow div:first-child{border-left:0}
+.tcprow div.flag{flex:0 0 2rem;background:var(--panel2);font-weight:600}
+.tcprow div.flag.syn{background:var(--seal);color:#fff}
+.tcprow div.hd{background:var(--ink);color:#DCE4EC;font-weight:600}
+
+/* steps with GUI */
+.gsteps{counter-reset:g;list-style:none;margin:1rem 0;padding:0}
+.gsteps li{counter-increment:g;position:relative;padding:.55rem 0 .55rem 2.4rem;font-size:.94rem;border-top:1px solid var(--rule)}
+.gsteps li:first-child{border-top:0}
+.gsteps li::before{content:counter(g);position:absolute;left:0;top:.6rem;width:1.55rem;height:1.55rem;
+  border-radius:4px;background:var(--custody);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-family:var(--mono);font-size:.75rem;font-weight:600}
+.gsteps li .path{font-family:var(--mono);font-size:.8rem;background:var(--panel3);padding:.08em .4em;border-radius:3px}
+
+
+/* ================= SUB-HEADING SYSTEM ================= */
+.sub{border-left:2px solid var(--rule);padding:0 0 0 1.1rem;margin:1.5rem 0}
+.sub:hover{border-left-color:var(--custody2)}
+.subhead{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.45rem}
+.subno{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--custody);
+  background:var(--custodybg);border:1px solid var(--custodyline);border-radius:3px;
+  padding:.12rem .42rem;flex:0 0 auto}
+.subhead h4{font-family:var(--sans);font-weight:700;font-size:1.04rem;letter-spacing:-.01em;
+  margin:0;line-height:1.25;color:var(--ink)}
+.sub > p{font-size:.97rem;margin:0 0 .7rem}
+.eg{background:var(--tagbg);border:1px solid var(--tagline);border-radius:5px;
+  padding:.6rem .8rem;font-size:.92rem;margin:.6rem 0 0}
+.eg > span{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tag);font-weight:600;display:block;margin-bottom:.25rem}
+.eg p{margin:0}
+.eg p + p{margin-top:.4rem}
+
+/* topic map */
+.tmap{background:var(--panel);border:1px solid var(--rule);border-radius:8px;
+  padding:1.15rem 1.3rem;margin:1.4rem 0}
+.tmap h4{font-family:var(--mono);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink3);font-weight:500;margin:0 0 .8rem}
+.tmap ol{list-style:none;margin:0;padding:0;counter-reset:tm}
+.tmap > ol > li{margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--rule)}
+.tmap > ol > li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.tmap a.tl{font-family:var(--sans);font-weight:700;font-size:.95rem;color:var(--ink);
+  text-decoration:none;display:inline-block}
+.tmap a.tl:hover{color:var(--custody);text-decoration:underline}
+.tmap a.tl .tn{font-family:var(--mono);font-size:.72rem;color:var(--custody2);margin-right:.45rem}
+.tmap ul{list-style:none;margin:.35rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem .5rem}
+.tmap ul li{font-size:.82rem;color:var(--ink2);background:var(--panel2);
+  border:1px solid var(--rule);border-radius:3px;padding:.16rem .48rem}
+.tmap ul li b{font-family:var(--mono);font-size:.7rem;color:var(--custody2);font-weight:500;margin-right:.25rem}
+
+/* part intro list */
+.partlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:1.1rem 0}
+.partlist a{display:block;background:var(--panel);border:1px solid var(--rule);border-radius:5px;
+  padding:.6rem .75rem;text-decoration:none;color:var(--ink);font-family:var(--sans);font-size:.88rem;font-weight:600}
+.partlist a:hover{border-color:var(--custody2);color:var(--custody)}
+.partlist a span{font-family:var(--mono);font-size:.7rem;color:var(--custody2);display:block;font-weight:500}
+.partlist a small{display:block;font-family:var(--sans);font-size:.75rem;font-weight:400;color:var(--ink3);margin-top:.2rem}
+
+/* ===== shared components ===== */
+/* flow diagram */
+.flow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:stretch;margin:1.1rem 0}
+.fstep{flex:1 1 8rem;background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:.65rem .7rem;position:relative}
+.fstep .fn{font-family:var(--mono);font-size:.6rem;color:var(--custody2);letter-spacing:.1em}
+.fstep b{display:block;font-family:var(--sans);font-size:.86rem;font-weight:700;margin:.2rem 0 .18rem;line-height:1.2}
+.fstep span{font-size:.8rem;color:var(--ink3);line-height:1.35;display:block}
+.fstep--dark{background:var(--ink);border-color:var(--ink)}
+.fstep--dark b{color:#fff}.fstep--dark span{color:#AEBCCB}.fstep--dark .fn{color:#E9B949}
+/* summary table */
+.sumcard{background:var(--ink);border-radius:8px;padding:1.4rem 1.5rem;margin:1.3rem 0;color:#DCE4EC}
+.sumcard h4{color:#fff;margin-top:0}
+.sumrow{display:grid;grid-template-columns:1.5rem 11rem 1fr;gap:.7rem;padding:.6rem 0;border-top:1px solid #232C38;align-items:baseline}
+.sumrow:first-of-type{border-top:0}
+.sumrow .sn{font-family:var(--mono);font-size:.7rem;color:#E9B949}
+.sumrow .st{font-family:var(--sans);font-weight:600;font-size:.86rem;color:#E9B949}
+.sumrow .sd{font-size:.88rem;color:#BCC9D6;line-height:1.45}
+@media (max-width:700px){.sumrow{grid-template-columns:1.5rem 1fr}.sumrow .sd{grid-column:2}}
+/* footer */
+.foot{margin:5rem calc(-1*clamp(1rem,3.2vw,3rem)) 0;background:var(--ink);color:#A2B0C0;padding:2.4rem clamp(1rem,3.2vw,3rem)}
+.foot-in{max-width:900px;margin:0 auto;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;line-height:1.8}
+.foot b{color:#DCE4EC;font-weight:500}
+/* print */
+@media print{
+  .rail,.mobar,.progress,.cocbtn,.btn,.quiz{display:none!important}
+  .shell{grid-template-columns:1fr}
+  body{background:#fff;font-size:11pt}
+  .hero,.foot{background:#fff;color:#000;margin:0;padding:0 0 1rem}
+  .hero h1{color:#000}.hero .lede{color:#333}
+  .topic{break-inside:avoid;page-break-inside:avoid}
+  .volitem .why{display:block!important}
+}
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);transform:translateX(-102%);transition:transform .28s ease;box-shadow:0 0 60px rgba(0,0,0,.4)}
+  .rail.open{transform:none}
+  .mobar{display:flex}
+  .scrim{position:fixed;inset:0;background:rgba(6,10,15,.55);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+
+/* ===== HCI palette: overrides the shared base tokens ===== */
+:root{
+  --paper:#EEF1F4; --panel:#FFFFFF; --panel2:#F5F8FA; --panel3:#E2E8EE;
+  --ink:#111A24; --ink2:#36434F; --ink3:#5B6773;
+  --rule:#D3DAE1; --rule2:#BDC7D1;
+  /* "custody" slot drives links, sub-numbers and the primary accent */
+  --custody:#1A5E7A; --custody2:#2A7F9E; --custodybg:#E6F1F5; --custodyline:#BBD9E4;
+  /* "seal" slot drives pitfalls and errors */
+  --seal:#A32B1E; --sealbg:#FBEDEB; --sealline:#E9C7C2;
+  /* "verify" slot drives principles and good practice */
+  --verify:#0B6B55; --verifybg:#E6F3EF; --verifyline:#B4DACE;
+  /* "tag" slot drives exam pointers and worked examples */
+  --tag:#8A5A06; --tagbg:#FCF2DE; --tagline:#E8D3A4;
+}
+.hero h1 em{color:#5CC8DF}
+.filebar .stamp{background:#5CC8DF;color:#0A1218}
+.railseal .dot{background:#2FA2C4;box-shadow:0 0 0 3px rgba(47,162,196,.18)}
+.railseal .txt{color:#67C6DE}
+.chain li.here > a::before{background:#5CC8DF;border-color:#5CC8DF}
+.chain li.here > a .n{color:#5CC8DF}
+.chain li.seen > a::before{background:#2A6E89;border-color:#35839F}
+.progress{background:#5CC8DF}
+.tlstep:nth-child(1){border-top-color:#5CC8DF}
+.tlstep:nth-child(1)::before{background:#5CC8DF}
+.tltime{color:#5CC8DF}
+.card--dark h5{color:#5CC8DF}
+.sn,.st{color:#5CC8DF}
+.partbreak .pk{color:var(--custody)}
+.pull{border-left-color:var(--custody2)}
+/* The shared stylesheet sets unchecked mock-up labels to #8A96A4, which is
+   2.67:1 on the pane background and fails WCAG AA. These represent unchecked
+   options, not disabled controls, so they are content and must pass. */
+.chk.off{color:#5B6773}
+/* The shared stylesheet styles <b> inside a .fstep; this content uses
+   <strong>, so on the dark variant the title inherited the body ink and
+   rendered black on black. Give <strong> the same treatment. */
+.fstep strong{display:block;font-family:var(--sans);font-size:.86rem;font-weight:700;
+  margin:.2rem 0 .18rem;line-height:1.2}
+.fstep--dark strong{color:#fff}
+.fstep--dark .fn{color:#5CC8DF}
+/* Wide tables scroll inside their wrapper rather than widening the page. */
+.tblwrap .tbl{margin:0}
+
+/* ===== channel strip: the human's input-output channels ===== */
+.chan{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.2rem 0}
+@media (max-width:760px){.chan{grid-template-columns:1fr}}
+.chanbox{background:var(--panel);border:1px solid var(--rule);border-radius:6px;
+  padding:.9rem 1rem;border-top:3px solid var(--custody2)}
+.chanbox h5{font-size:.95rem;margin-bottom:.3rem}
+.chanbox p{font-size:.9rem;color:var(--ink2);margin:0 0 .5rem}
+.chanbox .fig{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;
+  color:var(--custody);background:var(--custodybg);border:1px solid var(--custodyline);
+  border-radius:2px;padding:.18rem .45rem;display:inline-block}
+
+/* ===== a principle / heuristic grid ===== */
+.heur{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:1.1rem 0}
+@media (max-width:760px){.heur{grid-template-columns:1fr}}
+.heuritem{background:var(--panel);border:1px solid var(--rule);border-radius:5px;
+  padding:.7rem .85rem;display:flex;gap:.65rem;align-items:flex-start}
+.heuritem .hn{font-family:var(--mono);font-size:.7rem;font-weight:600;color:var(--custody);
+  background:var(--custodybg);border:1px solid var(--custodyline);border-radius:3px;
+  padding:.12rem .4rem;flex:0 0 auto}
+.heuritem b{font-family:var(--sans);font-size:.88rem;display:block;margin-bottom:.15rem}
+.heuritem span{font-size:.86rem;color:var(--ink2);line-height:1.45}
+
+/* ===== good / bad side-by-side ===== */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+.vsbox{border-radius:6px;padding:.85rem .95rem;border:1px solid}
+.vsbox.bad{background:var(--sealbg);border-color:var(--sealline)}
+.vsbox.good{background:var(--verifybg);border-color:var(--verifyline)}
+.vsbox .vk{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:600;display:block;margin-bottom:.4rem}
+.vsbox.bad .vk{color:var(--seal)}
+.vsbox.good .vk{color:var(--verify)}
+
+/* ===== cycle diagram (execution / evaluation) ===== */
+.cycle{background:var(--ink);border-radius:8px;padding:1.2rem 1.3rem;margin:1.3rem 0;color:#CBD6E1}
+.cycle h5{color:#5CC8DF;margin-bottom:.8rem}
+.cyrow{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;padding:.5rem 0;
+  border-top:1px solid #222C38;align-items:baseline}
+.cyrow:first-of-type{border-top:0}
+.cyn{font-family:var(--mono);font-size:.72rem;color:#5CC8DF}
+.cyt{font-size:.9rem;line-height:1.5;color:#BFCCD9}
+.cyt b{color:#E6EDF4;font-weight:600}
+.gulf{margin:.8rem 0 0;padding:.6rem .8rem;background:#1A2430;border-left:3px solid #5CC8DF;
+  border-radius:0 4px 4px 0;font-size:.87rem;color:#BFCCD9}
+
+/* ===== a widget demo strip ===== */
+.wdemo{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.7rem 0;
+  padding:.7rem .8rem;background:var(--panel2);border:1px solid var(--rule);border-radius:5px}
+.wdemo label{font-size:.8rem;color:var(--ink2);font-family:var(--sans)}
+.inp{font-family:var(--sans);font-size:.78rem;padding:.3rem .5rem;border:1px solid #9AA6B4;
+  border-radius:3px;background:#fff;color:#25303C;min-width:7rem}
+
+/* ===================== interactive demonstration ===================== */
+.demo{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--custody2);
+  border-radius:6px;padding:1rem 1.1rem 1.1rem;margin:1.3rem 0}
+.demo-h{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.2rem}
+.demo-k{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;color:#fff;background:var(--custody);border-radius:3px;padding:.2rem .45rem}
+.demo-h b{font-family:var(--sans);font-size:1rem;font-weight:700;color:var(--ink)}
+.demo-sub{font-size:.86rem;color:var(--ink2);margin:.25rem 0 .75rem}
+.demo-stage{background:var(--panel2);border:1px solid var(--rule);border-radius:5px;
+  padding:.9rem 1rem;margin:.5rem 0}
+.demo-ctl{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.6rem 0 .2rem}
+.demo-ctl label{font-size:.8rem;color:var(--ink2);font-family:var(--sans)}
+.demo-out{font-family:var(--mono);font-size:.78rem;color:var(--ink);background:#fff;
+  border:1px solid var(--rule);border-radius:4px;padding:.5rem .65rem;margin-top:.55rem;
+  min-height:1.3rem;line-height:1.55}
+.demo-out .hi{color:var(--custody);font-weight:600}
+.demo-out .ok{color:var(--verify);font-weight:600}
+.demo-out .no{color:var(--seal);font-weight:600}
+.demo-note{font-size:.86rem;color:var(--ink2);margin:.7rem 0 0;padding-top:.6rem;
+  border-top:1px dashed var(--rule2)}
+.demo-note b{color:var(--ink)}
+
+.dbtn{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--ink);
+  background:#fff;border:1px solid var(--rule2);border-radius:4px;padding:.38rem .7rem;
+  cursor:pointer;transition:background .15s,border-color .15s}
+.dbtn:hover{background:var(--custodybg);border-color:var(--custodyline)}
+.dbtn:focus-visible,.dtog:focus-visible,.dsel:focus-visible,.dnum:focus-visible,
+.hotspot:focus-visible,.target:focus-visible{outline:3px solid var(--custody2);outline-offset:2px}
+.dbtn.pri{background:var(--custody);border-color:var(--custody);color:#fff}
+.dbtn.pri:hover{background:var(--custody2)}
+.dbtn[aria-pressed="true"]{background:var(--custody);border-color:var(--custody);color:#fff}
+.dbtn:disabled{opacity:.5;cursor:not-allowed}
+.dsel,.dnum{font-family:var(--sans);font-size:.82rem;padding:.35rem .5rem;border:1px solid var(--rule2);
+  border-radius:4px;background:#fff;color:var(--ink)}
+.dnum{width:4.5rem}
+
+/* toggle switch with a text state, never colour alone */
+.dtog{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--sans);font-size:.82rem;
+  font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--rule2);
+  border-radius:999px;padding:.3rem .75rem .3rem .4rem;cursor:pointer}
+.dtog i{width:1.6rem;height:.9rem;border-radius:999px;background:#B6C0CB;position:relative;
+  transition:background .18s;flex:0 0 auto}
+.dtog i::after{content:"";position:absolute;top:.1rem;left:.1rem;width:.7rem;height:.7rem;
+  border-radius:50%;background:#fff;transition:transform .18s}
+.dtog[aria-pressed="true"]{border-color:var(--custody);background:var(--custodybg)}
+.dtog[aria-pressed="true"] i{background:var(--custody)}
+.dtog[aria-pressed="true"] i::after{transform:translateX(.7rem)}
+
+@media (prefers-reduced-motion:reduce){
+  .dtog i,.dtog i::after,.dbtn{transition:none}
+  .demo *{animation:none!important}
+}
+
+/* grouping / alignment */
+.frm{display:grid;gap:.3rem}
+.frm .grp{border:1px solid transparent;border-radius:5px;padding:.1rem}
+.frm.on .grp{border-color:var(--rule2);background:#fff;padding:.6rem .7rem;margin-bottom:.5rem}
+.frm .glab{font-family:var(--mono);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--custody);display:none;margin-bottom:.35rem}
+.frm.on .glab{display:block}
+.frow{display:flex;align-items:center;gap:.5rem;padding:.16rem 0;font-size:.82rem}
+.frow label{min-width:6.6rem;color:var(--ink2)}
+.numtbl{width:100%;font-size:.84rem;border-collapse:collapse}
+.numtbl td,.numtbl th{padding:.26rem .5rem;border-bottom:1px solid var(--rule)}
+.numtbl th{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink3);text-align:left}
+.numtbl td.v{font-family:var(--mono)}
+.numtbl.right td.v,.numtbl.right th.v{text-align:right}
+
+/* iteration loop */
+.loop{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch}
+.loopstep{flex:1 1 7rem;background:#fff;border:1px solid var(--rule);border-radius:5px;
+  padding:.6rem .65rem;transition:background .25s,border-color .25s,transform .25s}
+.loopstep.on{background:var(--custodybg);border-color:var(--custody);transform:translateY(-3px)}
+.loopstep b{display:block;font-size:.85rem;margin-bottom:.15rem}
+.loopstep span{font-size:.78rem;color:var(--ink3)}
+.loopver{font-family:var(--mono);font-size:.7rem;color:var(--custody)}
+
+/* usability spec meter */
+.meter{position:relative;height:2.6rem;margin:1.4rem 0 .4rem}
+.mtrack{position:absolute;top:1rem;left:0;right:0;height:.45rem;background:#DCE4EC;border-radius:999px}
+.mfill{position:absolute;top:1rem;left:0;height:.45rem;background:var(--custody);border-radius:999px;
+  transition:width .35s}
+.mmark{position:absolute;top:.35rem;width:2px;height:1.75rem;background:var(--ink2)}
+.mlab{position:absolute;top:2rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;
+  color:var(--ink2);transform:translateX(-50%);white-space:nowrap}
+
+/* heuristic spotter */
+.badui{background:#fff;border:1px solid var(--rule2);border-radius:5px;padding:.9rem 1rem;
+  max-width:26rem;margin:0 auto}
+.flaw{border:2px dashed transparent;border-radius:3px;cursor:pointer;background:none;
+  font:inherit;color:inherit;padding:.1rem .2rem;text-align:left}
+.flaw:hover{border-color:var(--seal);background:var(--sealbg)}
+.flaw.found{border-color:var(--verify);background:var(--verifybg)}
+.flaw:focus-visible{outline:3px solid var(--custody2);outline-offset:2px}
+
+/* status visibility */
+.stbox{min-height:4.6rem;display:flex;align-items:center;justify-content:center;background:#fff;
+  border:1px solid var(--rule);border-radius:5px;font-size:.86rem;color:var(--ink2);padding:.8rem}
+.spin{width:1.1rem;height:1.1rem;border:2px solid #C8D3DD;border-top-color:var(--custody);
+  border-radius:50%;animation:hcispin .8s linear infinite;display:inline-block;margin-right:.5rem}
+@keyframes hcispin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* universal design */
+.udpage{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:1rem}
+.udpage h6{font-family:var(--sans);font-weight:700;margin:0 0 .4rem;color:var(--ink);font-size:1rem}
+.udpage p{font-size:.86rem;color:#7C8894;margin:0 0 .6rem;line-height:1.5}
+.udpage .vid{background:#17202B;border-radius:4px;height:4.2rem;display:flex;align-items:center;
+  justify-content:center;color:#8595A6;font-size:.78rem;margin-bottom:.4rem;position:relative}
+.udpage .cap{display:none;font-size:.8rem;background:#101820;color:#fff;border-radius:3px;
+  padding:.25rem .5rem;margin-bottom:.6rem}
+.udpage.cap-on .cap{display:block}
+.udpage.contrast-on p{color:#2C3845}
+.udpage.big-on{font-size:1.14em}
+.udpage .act{display:inline-block;font-size:.82rem;padding:.35rem .7rem;border-radius:4px;
+  background:var(--custody);color:#fff;border:1px solid var(--custody)}
+.udpage.kbd-on .act{outline:3px solid #8A5A06;outline-offset:2px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="prog"></div>
+<div class="mobar">
+  <b>Unit II &middot; HCI</b> <small>Chapters 5, 6, 7, 9, 10</small>
+  <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="rail">Contents</button>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Contents">
+    <div class="railhead">
+      <div class="railkick">Unit II &middot; HCI</div>
+      <div class="railtitle">Design & Software Process</div>
+      <div class="railsub">Chapters 5, 6, 7, 9, 10</div>
+      <div class="railseal"><span class="dot"></span><span class="txt" id="sealtxt">0 topics</span></div>
+    </div>
+    <div class="railscroll">
+      <div class="railpart" style="padding-left:0;margin-top:0">
+        <a href="../index.html" style="color:#8595A6;text-decoration:none">&larr; All units</a>
+      </div>
+      <div class="railpart">Part 1 — Interaction design basics</div>
+<ul class="chain">
+<li><a href="#t01"><span class="n">1</span><span>What design is, and the process</span></a></li>
+<li><a href="#t02"><span class="n">2</span><span>User focus and scenarios</span></a></li>
+<li><a href="#t03"><span class="n">3</span><span>Navigation design</span></a></li>
+<li><a href="#t04"><span class="n">4</span><span>Screen design and layout</span></a></li>
+<li><a href="#t05"><span class="n">5</span><span>Iteration and prototyping</span></a></li>
+</ul>
+<div class="railpart">Part 2 — HCI in the software process</div>
+<ul class="chain">
+<li><a href="#t06"><span class="n">6</span><span>The software life cycle</span></a></li>
+<li><a href="#t07"><span class="n">7</span><span>Usability engineering</span></a></li>
+<li><a href="#t08"><span class="n">8</span><span>Prototyping in practice</span></a></li>
+<li><a href="#t09"><span class="n">9</span><span>Design rationale</span></a></li>
+</ul>
+<div class="railpart">Part 3 — Design rules</div>
+<ul class="chain">
+<li><a href="#t10"><span class="n">10</span><span>Principles to support usability</span></a></li>
+<li><a href="#t11"><span class="n">11</span><span>Standards and guidelines</span></a></li>
+<li><a href="#t12"><span class="n">12</span><span>Golden rules and heuristics</span></a></li>
+</ul>
+<div class="railpart">Part 4 — Evaluation &amp; universal design</div>
+<ul class="chain">
+<li><a href="#t13"><span class="n">13</span><span>Evaluation by expert analysis</span></a></li>
+<li><a href="#t14"><span class="n">14</span><span>Evaluation with users</span></a></li>
+<li><a href="#t15"><span class="n">15</span><span>Choosing a method</span></a></li>
+<li><a href="#t16"><span class="n">16</span><span>Universal design</span></a></li>
+</ul>
+<div class="railpart">Close</div>
+<ul class="chain">
+<li><a href="#summary"><span class="n">&#9632;</span><span>Full sub-heading outline</span></a></li>
+</ul>
+    </div>
+  </nav>
+  <main class="main" id="main">
+    <div class="wrap">
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="filebar">
+      <span class="stamp">Unit II</span>
+      <span>20CS32025 &middot; Human Computer Interaction</span>
+      <span>AR22 &middot; B.Tech CSE (DS)</span>
+      <span>CO2 &middot; CO5</span>
+    </div>
+    <h1>Nobody designs a bad interface on purpose.<br><em>They just never checked.</em></h1>
+    <p class="lede">Unit I explained why interfaces go wrong. Unit II is the discipline that stops it
+    happening: a way of designing that starts from the user rather than the feature list, a place for
+    that work inside the software life cycle, a set of rules with real authority behind them, and
+    methods for finding out whether any of it worked &mdash; before release, not after.</p>
+    <div class="herometa">
+      <span class="pill">Chapters 5, 6, 7, 9, 10</span>
+      <span class="pill">16 topics</span>
+      <span class="pill">Design &middot; Rules &middot; Evaluation &middot; Universal design</span>
+    </div>
+    <div class="tl">
+      <h2>The shape of the unit</h2>
+      <div class="tlgrid">
+        <div class="tlstep"><span class="tltime">Design</span>
+          <span class="tltxt">Scenarios, navigation, screen layout, iteration</span></div>
+        <div class="tlstep"><span class="tltime">Process</span>
+          <span class="tltxt">Where usability work sits in the life cycle</span></div>
+        <div class="tlstep"><span class="tltime">Rules</span>
+          <span class="tltxt">Principles, standards, guidelines, heuristics</span></div>
+        <div class="tlstep"><span class="tltime">Evaluation</span>
+          <span class="tltxt">Experts, then users; and how to choose</span></div>
+        <div class="tlstep"><span class="tltime">Everyone</span>
+          <span class="tltxt">Universal design &mdash; diversity as a requirement</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<div class="partbreak">
+  <div class="pk">Part 1</div>
+  <h2>Interaction design basics</h2>
+  <p>Design is not decoration applied at the end. Dix defines it as <em>achieving goals within
+  constraints</em>, and the interesting part is always the constraints &mdash; time, cost, platform,
+  the standards you must meet and the people you must serve.</p>
+</div>
+
+<section class="topic" id="t01">
+  <div class="exhibit"><span class="exno">1</span><span class="exsrc">Dix ch.5.1&ndash;5.3 &middot; Design and the process</span></div>
+  <h3>What design is, and the process of design</h3>
+  <p class="lede">The syllabus calls this <strong>Interactive Design basics</strong>; the textbook
+  chapter is headed <em>Interaction design basics</em>. They are the same material. Design is
+  <strong>achieving goals within constraints</strong>. Goals say what the
+  thing is for and who it is for. Constraints are the materials, the platform, the budget, the
+  standards and the time. The trade-off between them is the design.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">1.1</span><h4>The golden rule of design</h4></div>
+    <div class="pull">Understand your materials.<cite>Dix et al., chapter 5</cite></div>
+    <p>For interaction design, the materials are two: <strong>the computer</strong> &mdash; what the
+    platform can and cannot do &mdash; and <strong>the human</strong> &mdash; everything in Unit I.
+    A design that ignores either one is working against its own medium.</p>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">1.2</span><h4>The four stages of the process</h4></div>
+    <div class="flow">
+      <div class="fstep"><b class="fn">1</b><strong>Requirements</strong><br>
+        <span style="font-size:.85rem;color:var(--ink2)">What is wanted. Interviews, observation,
+        looking at existing documents and systems.</span></div>
+      <div class="fstep"><b class="fn">2</b><strong>Analysis</strong><br>
+        <span style="font-size:.85rem;color:var(--ink2)">Ordering and understanding it &mdash;
+        scenarios, task analysis.</span></div>
+      <div class="fstep"><b class="fn">3</b><strong>Design</strong><br>
+        <span style="font-size:.85rem;color:var(--ink2)">The part most people mean by the word.
+        Supported by rules and guidelines.</span></div>
+      <div class="fstep"><b class="fn">4</b><strong>Iteration and prototyping</strong><br>
+        <span style="font-size:.85rem;color:var(--ink2)">Humans are complicated; you will not get it
+        right first time, so plan to get it wrong cheaply.</span></div>
+      <div class="fstep"><b class="fn">5</b><strong>Implementation and deployment</strong><br>
+        <span style="font-size:.85rem;color:var(--ink2)">Build it, document it, ship it.</span></div>
+    </div>
+    <div class="note note--case"><span class="nk">The claim that matters</span>
+    <p>Dix is explicit that you will <em>not</em> get it right first time, because people are too
+    complicated to model exactly. That is not an admission of weakness &mdash; it is the argument for
+    iteration, and the reason prototyping is a method rather than an afterthought.</p></div>
+  </div>
+</section>
+
+<section class="topic" id="t02">
+  <div class="exhibit"><span class="exno">2</span><span class="exsrc">Dix ch.5.4&ndash;5.5 &middot; User focus and scenarios</span></div>
+  <h3>User focus and scenarios</h3>
+  <p class="lede">The first rule is the obvious one that is constantly broken:
+  <strong>know your user</strong>. Everything after it is a technique for keeping a real person in
+  the room when they are not actually in the room.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">2.1</span><h4>Ways to keep the user present</h4></div>
+    <ul class="clean">
+      <li><strong>Talk to them, watch them</strong> &mdash; and use your imagination disciplined by
+      what you saw, not instead of it.</li>
+      <li><strong>Personas</strong> &mdash; a rich description of one invented but concrete person,
+      specific enough to argue with. "Betty is 37, a shift supervisor, uses the system twelve times a
+      day with gloves on" settles design arguments that "the user" never will.</li>
+      <li><strong>Cultural probes</strong> &mdash; packs given to users to record their own context,
+      used where observation would be intrusive or impractical.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">2.2</span><h4>Scenarios</h4></div>
+    <p>A <strong>scenario</strong> is a story of one use of the system, told in ordinary language and
+    in order. It is the simplest design technique there is and one of the most useful, because it
+    forces the sequence into the open.</p>
+    <div class="note note--real"><span class="nk">Scenario &mdash; "Ravi enrols in an elective"</span>
+    <p>Ravi opens the portal on his phone between classes. He has four minutes. He wants HCI as his
+    Professional Elective III. He searches "HCI", sees two results that look identical, and cannot
+    tell which is his section. He picks one, gets a clash warning naming a course code he does not
+    recognise, and gives up to try later on a laptop &mdash; by which time the elective is full.</p></div>
+    <p>Written down, that scenario has already produced four requirements: search results must
+    distinguish sections; clash warnings must name the clashing course in human terms; the flow must
+    survive being abandoned; and capacity must be visible before selection. Notice that none of them
+    came from a feature list.</p>
+    <h4>What scenarios are used for</h4>
+    <ul class="ticks">
+      <li>Communicating with other designers, and with the client, in language everyone shares.</li>
+      <li>Validating other models &mdash; walk the scenario through your task analysis and see if it
+      survives.</li>
+      <li>Expressing dynamics &mdash; screens are static, use is not.</li>
+    </ul>
+    <div class="exam"><b>Exam</b><span>"What is a scenario and why is it useful?" &mdash; define it as
+    a story of one use, then give two uses from the list above. An invented example earns the
+    rest.</span></div>
+  </div>
+</section>
+
+<section class="topic" id="t03">
+  <div class="exhibit"><span class="exno">3</span><span class="exsrc">Dix ch.5.6 &middot; Navigation design</span></div>
+  <h3>Navigation design</h3>
+  <p class="lede">The user does not experience your application as a diagram. They experience it as a
+  series of places, and their constant question is a navigational one.</p>
+
+  <div class="cycle">
+    <h5>The four levels of interaction</h5>
+    <div class="cyrow"><span class="cyn">1</span><span class="cyt"><b>Widget</b> &mdash; the
+    individual control: is this button obviously a button?</span></div>
+    <div class="cyrow"><span class="cyn">2</span><span class="cyt"><b>Screen or window</b> &mdash;
+    the layout of one view, covered in the next topic.</span></div>
+    <div class="cyrow"><span class="cyn">3</span><span class="cyt"><b>Application</b> &mdash; moving
+    between the screens of one system; the structure of the whole thing.</span></div>
+    <div class="cyrow"><span class="cyn">4</span><span class="cyt"><b>Environment</b> &mdash; moving
+    between applications, and moving data between them.</span></div>
+    <div class="gulf">Most navigation failures happen at level 3 &mdash; each screen is fine, and
+    the path between them is not.</div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">3.1</span><h4>The three questions a user is always asking</h4></div>
+    <div class="heur">
+      <div class="heuritem"><span class="hn">?</span><span><b>Where am I?</b>
+        Answered by a title, a highlighted tab, a breadcrumb trail.</span></div>
+      <div class="heuritem"><span class="hn">?</span><span><b>What can I do here?</b>
+        Answered by visible controls, not hidden gestures or a right-click nobody discovers.</span></div>
+      <div class="heuritem"><span class="hn">?</span><span><b>Where can I go, and how do I get back?</b>
+        Answered by clear exits &mdash; Back, Cancel, a logo that returns home.</span></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">3.2</span><h4>Structure, and the goal&ndash;execution&ndash;evaluation loop</h4></div>
+    <ul class="clean">
+      <li><strong>Hierarchical</strong> &mdash; menus and sub-menus; predictable but deep.</li>
+      <li><strong>Network / hypertext</strong> &mdash; any page to any page; flexible but easy to get
+      lost in.</li>
+      <li><strong>Linear</strong> &mdash; a wizard; it removes choice, which is the right answer for
+      an unfamiliar multi-step task.</li>
+    </ul>
+    <p>Dix also carries Norman's cycle down to this level: at every widget the user forms a goal,
+    executes and evaluates. A navigation design that fails to confirm arrival leaves the evaluation
+    half of that loop unanswered.</p>
+    <div class="eg"><strong>Beware the modal trap.</strong> A mode is a state in which the same
+    action means something different. Modes are a common source of slips &mdash; the user acts on the
+    mode they think they are in. If you must have modes, make the current one unmistakable.</div>
+  </div>
+</section>
+
+<section class="topic" id="t04">
+  <div class="exhibit"><span class="exno">4</span><span class="exsrc">Dix ch.5.7 &middot; Screen design and layout</span></div>
+  <h3>Screen design and layout</h3>
+  <p class="lede">Within one screen, the job is to make the structure of the task visible in the
+  structure of the display. Nearly all of it comes down to grouping and alignment.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">4.1</span><h4>Grouping and structure</h4></div>
+    <p>Items that belong together logically should look like they belong together &mdash; the Gestalt
+    principles of <em>proximity</em> (near things group), <em>similarity</em> (alike things group)
+    and <em>closure</em> (a boundary groups) do this work. Order of groups should follow the order of
+    the task.</p>
+    <div class="vs">
+      <div class="vsbox bad"><span class="vk">Ungrouped</span>
+        <p style="margin:0">Name, Card number, Address line 1, Expiry, City, CVV, Postcode &mdash;
+        the user shuttles between two mental contexts and mistypes.</p></div>
+      <div class="vsbox good"><span class="vk">Grouped by task</span>
+        <p style="margin:0"><em>Delivery:</em> Name, Address 1, City, Postcode.<br>
+        <em>Payment:</em> Card number, Expiry, CVV.<br>Same fields, one context at a time.</p></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">4.2</span><h4>Alignment, and why labels go where they go</h4></div>
+    <p>Alignment is what makes a column scannable. For lists of text, align <strong>left</strong>, so
+    the eye returns to a fixed starting point. For <strong>numbers</strong>, align on the decimal
+    point or to the right &mdash; because digit position carries magnitude, and ragged numbers cannot
+    be compared at a glance.</p>
+    <div class="app">
+      <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span> Fee Statement</div>
+      <div class="app-body">
+        <table class="tbl tblmini" style="margin:0">
+          <tr><th>Item</th><th style="text-align:right">Wrong &mdash; left aligned</th><th style="text-align:right">Right &mdash; decimal aligned</th></tr>
+          <tr><td>Tuition</td><td><span class="mono">42500.00</span></td><td style="text-align:right"><span class="mono">42,500.00</span></td></tr>
+          <tr><td>Library</td><td><span class="mono">1200.50</span></td><td style="text-align:right"><span class="mono">&nbsp;1,200.50</span></td></tr>
+          <tr><td>Exam fee</td><td><span class="mono">950.00</span></td><td style="text-align:right"><span class="mono">&nbsp;&nbsp;&nbsp;950.00</span></td></tr>
+        </table>
+      </div>
+      <div class="app-status"><span>3 items</span><span>Totals legible only in the right-hand column</span></div>
+    </div>
+    <p class="caption">Same numbers. Only the alignment differs, and only one column can be added up
+    by eye.</p>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">4.3</span><h4>Making it look nice, and making it readable</h4></div>
+    <ul class="clean">
+      <li><strong>Use of white space</strong> &mdash; space is a grouping device, not waste.</li>
+      <li><strong>Colour</strong> &mdash; use it sparingly and consistently, always with a second
+      cue, and remember colour blindness from Unit I.</li>
+      <li><strong>Typography</strong> &mdash; readable size, sufficient contrast, and no
+      <span class="mono">ALL CAPITALS</span> for running text.</li>
+      <li><strong>Supporting the user</strong> &mdash; sensible defaults, meaningful error messages,
+      and help that is placed where the difficulty is.</li>
+      <li><strong>Affordance</strong> &mdash; the appearance should suggest the action. A control
+      that looks pressable should be pressable, and one that is not should not pretend.</li>
+    </ul>
+  </div>
+
+
+  <div class="demo" data-demo="grouping">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>Grouping — the same eight fields, twice</b></div>
+    <p class="demo-sub">A checkout form. Switch grouping on and off and watch the task structure appear.</p>
+    <div class="demo-ctl">
+      <button class="dtog" aria-pressed="false"><i></i>Group by task</button>
+    </div>
+    <div class="demo-stage">
+      <div class="frm">
+        <div class="grp"><div class="glab">Delivery</div>
+          <div class="frow"><label>Name</label><span class="inp">Ravi Kumar</span></div>
+          <div class="frow"><label>Address line 1</label><span class="inp">12 Cheeryal Road</span></div>
+          <div class="frow"><label>City</label><span class="inp">Hyderabad</span></div>
+          <div class="frow"><label>Postcode</label><span class="inp">501301</span></div>
+        </div>
+        <div class="grp"><div class="glab">Payment</div>
+          <div class="frow"><label>Card number</label><span class="inp">4242 4242 4242 4242</span></div>
+          <div class="frow"><label>Expiry</label><span class="inp">04 / 29</span></div>
+          <div class="frow"><label>CVV</label><span class="inp">123</span></div>
+          <div class="frow"><label>Name on card</label><span class="inp">R KUMAR</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="demo-out"></div>
+    <p class="demo-note"><b>What to notice.</b> Nothing was added or removed &mdash; only <b>proximity</b> and a boundary, two of the Gestalt principles. Items that belong together logically now look like they belong together, and the order of the groups follows the order of the task.</p>
+  </div>
+
+  <div class="demo" data-demo="alignment">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>Why numbers are aligned right</b></div>
+    <p class="demo-sub">A fee statement. Flip the alignment and try to compare the amounts at a glance.</p>
+    <div class="demo-ctl">
+      <button class="dtog" aria-pressed="false"><i></i>Align numbers right</button>
+    </div>
+    <div class="demo-stage">
+      <table class="numtbl">
+        <tr><th>Item</th><th class="v">Amount (&#8377;)</th></tr>
+        <tr><td>Tuition</td><td class="v">42,500.00</td></tr>
+        <tr><td>Library</td><td class="v">1,200.50</td></tr>
+        <tr><td>Examination</td><td class="v">950.00</td></tr>
+        <tr><td>Laboratory</td><td class="v">7,300.00</td></tr>
+      </table>
+    </div>
+    <div class="demo-out"></div>
+    <p class="demo-note"><b>What to notice.</b> Align running text <b>left</b>, so the eye returns to a fixed starting point. Align numbers <b>right</b> or on the decimal point, because digit position carries magnitude. It is the same data either way; only one version can be read as a column.</p>
+  </div>
+</section>
+
+<section class="topic" id="t05">
+  <div class="exhibit"><span class="exno">5</span><span class="exsrc">Dix ch.5.8 &middot; Iteration and prototyping</span></div>
+  <h3>Iteration and prototyping</h3>
+  <p class="lede">Because you will not get it right first time, the question is not whether you will
+  be wrong but how cheaply you can find out. A prototype is an answer built to be criticised.</p>
+  <div class="flow">
+    <div class="fstep"><b class="fn">1</b><strong>Design</strong></div>
+    <div class="fstep"><b class="fn">2</b><strong>Prototype</strong></div>
+    <div class="fstep"><b class="fn">3</b><strong>Evaluate with users</strong></div>
+    <div class="fstep"><b class="fn">4</b><strong>Redesign</strong></div>
+    <div class="fstep fstep--dark"><b class="fn">&#8635;</b><strong>Repeat until good enough</strong></div>
+  </div>
+  <p>Two cautions Dix is careful to state, and both are worth marks:</p>
+  <ul class="crosses">
+    <li><strong>Iteration can get stuck in a local maximum.</strong> Repeatedly improving a bad
+    starting design makes it the best version of a bad idea. Sometimes the right move is to start
+    again, not to refine.</li>
+    <li><strong>You can only fix what you find.</strong> Iteration is only as good as the evaluation
+    driving it &mdash; which is why Part 4 of this unit exists.</li>
+  </ul>
+
+
+  <div class="demo" data-demo="iterate">
+    <div class="demo-h"><span class="demo-k">Watch it</span><b>Three rounds of iteration</b></div>
+    <p class="demo-sub">Design, prototype, evaluate, redesign — and what each round actually found.</p>
+    <div class="demo-ctl">
+      <button class="dbtn pri">Run three rounds</button>
+      <span class="loopver">version 1</span>
+    </div>
+    <div class="demo-stage">
+      <div class="loop">
+        <div class="loopstep"><b>Design</b><span>Decide what it should do</span></div>
+        <div class="loopstep"><b>Prototype</b><span>Build the cheapest thing that can be tried</span></div>
+        <div class="loopstep"><b>Evaluate</b><span>Put it in front of real users</span></div>
+        <div class="loopstep"><b>Redesign</b><span>Change what the evaluation found</span></div>
+      </div>
+    </div>
+    <div class="demo-out">Press the button to run the loop.</div>
+    <p class="demo-note"><b>What to notice.</b> Each round is cheap and each one is driven by a finding, not a hunch. Two cautions: iteration can polish a bad starting design into the <b>best version of a bad idea</b>, and it can only ever fix what the evaluation actually found.</p>
+  </div>
+</section>
+
+<div class="partbreak">
+  <div class="pk">Part 2</div>
+  <h2>HCI in the software process</h2>
+  <p>Usability work that sits outside the development process gets cut when the schedule slips. This
+  part is about putting it inside the process, with its own deliverables and its own measurable
+  targets.</p>
+</div>
+
+<section class="topic" id="t06">
+  <div class="exhibit"><span class="exno">6</span><span class="exsrc">Dix ch.6.2 &middot; The software life cycle</span></div>
+  <h3>The software life cycle</h3>
+  <p class="lede">The life cycle describes the activities from first idea to retirement, and how they
+  relate. The point for HCI is not the diagram but where the user appears in it &mdash; and in the
+  classical model, that is far too late.</p>
+
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>Activity</th><th>What it produces</th></tr>
+    <tr><td>Requirements specification</td><td>What the system should do, gathered from the customer
+      and the users. Moves from the user's language to an executable one.</td></tr>
+    <tr><td>Architectural design</td><td>The decomposition into components and how they fit.</td></tr>
+    <tr><td>Detailed design</td><td>Each component refined to the point of being codeable.</td></tr>
+    <tr><td>Coding and unit testing</td><td>The executable, component by component.</td></tr>
+    <tr><td>Integration and testing</td><td>Components combined and tested as a whole; usually the
+      first point at which an outside body sees it.</td></tr>
+    <tr><td>Maintenance</td><td>Everything after release &mdash; and the bulk of the real cost.</td></tr>
+  </table></div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">6.1</span><h4>Verification and validation</h4></div>
+    <div class="vs">
+      <div class="vsbox good"><span class="vk">Verification</span>
+        <p style="margin:0"><strong>Are we building the product right?</strong><br>
+        Each step is consistent with the one before it. An internal check.</p></div>
+      <div class="vsbox good"><span class="vk">Validation</span>
+        <p style="margin:0"><strong>Are we building the right product?</strong><br>
+        The thing actually meets the user's need. An external check &mdash; and the one usability
+        work serves.</p></div>
+    </div>
+    <p>Dix calls the gap between them <strong>the utility problem</strong>: a system can be perfectly
+    verified and still useless. Formal methods can establish verification; only contact with real
+    users establishes validation.</p>
+    <div class="note note--risk"><span class="nk">Why the waterfall fails users</span>
+    <p>In a strict waterfall, requirements are fixed at the start and the user next sees the system at
+    acceptance testing. Every usability defect found then is maximally expensive to fix, because it
+    sits upstream of everything built on it. This is the structural argument for iterative models,
+    not a matter of taste.</p></div>
+  </div>
+</section>
+
+<section class="topic" id="t07">
+  <div class="exhibit"><span class="exno">7</span><span class="exsrc">Dix ch.6.3 &middot; Usability engineering</span></div>
+  <h3>Usability engineering</h3>
+  <p class="lede">The distinguishing feature of usability engineering is the insistence that
+  <strong>usability be specified quantitatively and in advance</strong>, so that the finished system
+  can be judged against it rather than argued about.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">7.1</span><h4>The usability specification</h4></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Part</th><th>Meaning</th><th>Example &mdash; portal enrolment</th></tr>
+      <tr><td>Attribute</td><td>The usability attribute being specified.</td><td>Speed of use</td></tr>
+      <tr><td>Measuring concept</td><td>The concrete thing observed.</td><td>Time to enrol in one elective</td></tr>
+      <tr><td>Measuring method</td><td>How it is measured.</td><td>Stopwatch, from login to confirmation</td></tr>
+      <tr><td>Now level</td><td>Where the current system stands.</td><td>4 min 10 s</td></tr>
+      <tr><td>Worst case</td><td>The lowest acceptable value.</td><td>2 min 30 s</td></tr>
+      <tr><td>Planned level</td><td>The target.</td><td>1 min 30 s</td></tr>
+      <tr><td>Best case</td><td>The optimistic bound.</td><td>45 s</td></tr>
+    </table></div>
+    <div class="eg"><strong>Why this changes the argument.</strong> "The portal feels slow" is an
+    opinion and can be dismissed. "Enrolment takes 4 minutes 10 seconds against a worst-case
+    requirement of 2 minutes 30" is a failed acceptance criterion, and it has to be fixed.</div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">7.2</span><h4>ISO 9241 &mdash; the three measures</h4></div>
+    <p>The standard defines usability as the extent to which a product can be used by specified users
+    to achieve specified goals in a specified context of use, with:</p>
+    <div class="heur">
+      <div class="heuritem"><span class="hn">E</span><span><b>Effectiveness</b>
+        Can the user complete the task at all, and correctly?</span></div>
+      <div class="heuritem"><span class="hn">E</span><span><b>Efficiency</b>
+        At what cost in time, effort and errors?</span></div>
+      <div class="heuritem"><span class="hn">S</span><span><b>Satisfaction</b>
+        Was it acceptable to the person doing it?</span></div>
+    </div>
+    <div class="note note--real"><span class="nk">Current status</span>
+    <p>The definition is now carried by <strong>ISO 9241-11:2018</strong>, which keeps effectiveness,
+    efficiency and satisfaction and makes the <em>context of use</em> more central than the 1998
+    version did. The three measures a student must know are unchanged.</p></div>
+    <div class="exam"><b>Exam</b><span>Effectiveness, efficiency, satisfaction &mdash; with one
+    measurable example of each &mdash; is a complete answer to a 5-mark question on ISO
+    9241.</span></div>
+  </div>
+
+
+  <div class="demo" data-demo="uspec">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>A usability specification has a pass mark</b></div>
+    <p class="demo-sub">Drag the slider to the time your build achieves, and read the verdict off the specification.</p>
+    <div class="demo-ctl">
+      <label for="uspecr">Measured time to enrol in one elective</label>
+      <input type="range" id="uspecr" min="30" max="270" value="250" step="5" style="flex:1 1 12rem">
+      <span class="uval" style="font-family:var(--mono);font-size:.85rem;font-weight:600"></span>
+    </div>
+    <div class="demo-stage">
+      <div class="meter">
+        <div class="mtrack"></div><div class="mfill"></div>
+        <div class="mmark" data-s="45"></div><div class="mlab" data-s="45">best 45 s</div>
+        <div class="mmark" data-s="90"></div><div class="mlab" data-s="90">planned 1:30</div>
+        <div class="mmark" data-s="150"></div><div class="mlab" data-s="150">worst 2:30</div>
+        <div class="mmark" data-s="250"></div><div class="mlab" data-s="250">now 4:10</div>
+      </div>
+    </div>
+    <div class="demo-out"></div>
+    <p class="demo-note"><b>What to notice.</b> This is the whole point of usability engineering. &ldquo;The portal feels slow&rdquo; is an opinion and can be waved away; <b>four minutes ten against a worst case of two thirty</b> is a failed acceptance criterion and has to be fixed.</p>
+  </div>
+</section>
+
+<section class="topic" id="t08">
+  <div class="exhibit"><span class="exno">8</span><span class="exsrc">Dix ch.6.4 &middot; Prototyping in practice</span></div>
+  <h3>Prototyping in practice</h3>
+  <div class="sub">
+    <div class="subhead"><span class="subno">8.1</span><h4>Three ways of using a prototype</h4></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Approach</th><th>What happens to the prototype</th><th>Trade-off</th></tr>
+      <tr><td>Throw-away</td><td>Built to answer a question, then discarded; only the knowledge is
+        kept.</td><td>Cheap and fast, and you are never tempted to ship it. Effort is "wasted" in
+        the accountant's sense only.</td></tr>
+      <tr><td>Incremental</td><td>The product is built in releases; each adds a part of the whole to
+        an agreed architecture.</td><td>Working software early; needs the architecture right at the
+        start.</td></tr>
+      <tr><td>Evolutionary</td><td>The prototype <em>becomes</em> the product, refined each round.</td>
+        <td>Nothing is wasted &mdash; but prototype-quality code becomes production code, and the
+        structure degrades.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">8.2</span><h4>Techniques</h4></div>
+    <ul class="clean">
+      <li><strong>Storyboards</strong> &mdash; a sequence of sketched screens showing one path
+      through the system. No code, and they can be shown to a user in minutes.</li>
+      <li><strong>Limited functionality simulations</strong> &mdash; part of the system is built for
+      real so users can try it. Richer, and correspondingly more expensive.</li>
+      <li><strong>Wizard of Oz</strong> &mdash; the user interacts with what appears to be a working
+      system while a human behind the scenes supplies the responses. Invaluable for testing a
+      conversational or intelligent interface before the intelligence exists.</li>
+    </ul>
+    <div class="note note--risk"><span class="nk">The two dangers of prototyping</span>
+    <p><strong>Time.</strong> Managers see a plausible-looking prototype and assume the product is
+    nearly done; the prototype is a facade over nothing.<br>
+    <strong>Planning.</strong> Prototyping does not fit neatly into a fixed project plan, so it gets
+    squeezed. Both are management problems the designer has to anticipate.</p></div>
+  </div>
+</section>
+
+<section class="topic" id="t09">
+  <div class="exhibit"><span class="exno">9</span><span class="exsrc">Dix ch.6.5 &middot; Design rationale</span></div>
+  <h3>Design rationale</h3>
+  <p class="lede">Design rationale is the record of <em>why</em> a system is designed the way it is
+  &mdash; the alternatives considered, the criteria used, and the reasoning behind the choice. It is
+  the answer to the question every maintainer eventually asks: why on earth is it like this?</p>
+
+  <h4>Why it is worth the effort</h4>
+  <ul class="ticks">
+    <li>It communicates the argument to everyone who touches the system later.</li>
+    <li>It forces deliberation &mdash; writing the alternatives down exposes the ones nobody
+    actually considered.</li>
+    <li>It allows reuse of reasoning on the next project, not just reuse of code.</li>
+  </ul>
+
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>Type</th><th>What it records</th><th>Notation</th></tr>
+    <tr><td>Process-oriented</td><td>The history of the deliberation as it happened &mdash; issues
+      raised, positions taken, arguments for and against.</td>
+      <td><strong>IBIS</strong> (Issue-Based Information System) and its graphical form
+      <strong>gIBIS</strong>: Issue &rarr; Position &rarr; Argument</td></tr>
+    <tr><td>Design space analysis</td><td>The structure of the space of possibilities, after the
+      fact &mdash; tidier, and better for understanding than for recording.</td>
+      <td><strong>QOC</strong>: Questions &rarr; Options &rarr; Criteria. Also DRL.</td></tr>
+    <tr><td>Psychological</td><td>Why the design should work in terms of the user's tasks and
+      cognition, with the claims made explicit so they can be tested.</td>
+      <td>Claims analysis &mdash; scenario plus psychological claims</td></tr>
+  </table></div>
+  <div class="eg"><strong>Worked example &mdash; QOC for the enrolment flow.</strong><br>
+  <strong>Question:</strong> how should a clash be reported?<br>
+  <strong>Options:</strong> (a) block selection; (b) warn and allow; (c) allow and resolve later.<br>
+  <strong>Criteria:</strong> prevents invalid timetables; keeps the student moving; is
+  understandable.<br>
+  Option (b) wins on the second and third and is acceptable on the first, provided the warning names
+  the clashing course. Written down, that reasoning survives the staff member who made it.</div>
+</section>
+
+<div class="partbreak">
+  <div class="pk">Part 3</div>
+  <h2>Design rules</h2>
+  <p>Rules exist so that a designer does not have to rediscover usability from first principles each
+  time. They differ in how general they are and in how much authority they carry &mdash; and the
+  syllabus wants you to be able to place any given rule on that scale.</p>
+</div>
+
+<section class="topic" id="t10">
+  <div class="exhibit"><span class="exno">10</span><span class="exsrc">Dix ch.7.2 &middot; Principles to support usability</span></div>
+  <h3>Principles to support usability</h3>
+  <p class="lede">The most general and the most durable. Dix groups them under three headings, and
+  this three-way split is one of the most reliably examined things in the whole unit.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">10.1</span><h4>Learnability &mdash; how easily a new user can begin</h4></div>
+    <div class="heur">
+      <div class="heuritem"><span class="hn">1</span><span><b>Predictability</b>
+        Can the user tell, from what they have seen so far, what an action will do?</span></div>
+      <div class="heuritem"><span class="hn">2</span><span><b>Synthesizability</b>
+        Can the user work out what <em>has</em> happened &mdash; is a change made visible?</span></div>
+      <div class="heuritem"><span class="hn">3</span><span><b>Familiarity</b>
+        Does prior real-world or computing knowledge transfer in?</span></div>
+      <div class="heuritem"><span class="hn">4</span><span><b>Generalizability</b>
+        Does knowledge of one part extend to another, or to a different application?</span></div>
+      <div class="heuritem"><span class="hn">5</span><span><b>Consistency</b>
+        Do similar tasks behave similarly, in input and in output?</span></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">10.2</span><h4>Flexibility &mdash; how many ways the exchange can go</h4></div>
+    <div class="heur">
+      <div class="heuritem"><span class="hn">1</span><span><b>Dialog initiative</b>
+        Who leads &mdash; the system (pre-emptive) or the user?</span></div>
+      <div class="heuritem"><span class="hn">2</span><span><b>Multi-threading</b>
+        Can more than one task be in progress at once?</span></div>
+      <div class="heuritem"><span class="hn">3</span><span><b>Task migratability</b>
+        Can a task be passed between user and system &mdash; spell-checking, for instance?</span></div>
+      <div class="heuritem"><span class="hn">4</span><span><b>Substitutivity</b>
+        Can equivalent values be swapped &mdash; typing a length in cm or in inches?</span></div>
+      <div class="heuritem"><span class="hn">5</span><span><b>Customizability</b>
+        Can the interface be modified &mdash; by the user (adaptable) or by itself (adaptive)?</span></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">10.3</span><h4>Robustness &mdash; how well it supports success</h4></div>
+    <div class="heur">
+      <div class="heuritem"><span class="hn">1</span><span><b>Observability</b>
+        Can the user see the internal state from what is displayed?</span></div>
+      <div class="heuritem"><span class="hn">2</span><span><b>Recoverability</b>
+        Can the user correct a recognised error &mdash; forward or backward recovery?</span></div>
+      <div class="heuritem"><span class="hn">3</span><span><b>Responsiveness</b>
+        How is the rate of communication perceived? Stability matters as much as speed.</span></div>
+      <div class="heuritem"><span class="hn">4</span><span><b>Task conformance</b>
+        Does the system do all of the task the user needs, and only in the way they need?</span></div>
+    </div>
+    <div class="exam"><b>Exam</b><span>Name the three groups, then list the sub-principles under the
+    one you are asked about with a one-line example each. Mixing a flexibility principle into the
+    learnability list is the commonest way marks are lost.</span></div>
+  </div>
+</section>
+
+<section class="topic" id="t11">
+  <div class="exhibit"><span class="exno">11</span><span class="exsrc">Dix ch.7.3&ndash;7.4 &middot; Standards and guidelines</span></div>
+  <h3>Standards and guidelines</h3>
+  <div class="vs">
+    <div class="vsbox good"><span class="vk">Standards</span>
+      <p style="margin:0">Set by a <strong>national or international body</strong> to ensure
+      compliance. <strong>High authority, limited application</strong>. Change slowly, so they rest
+      on settled theory &mdash; hardware standards are easier to set than software ones because the
+      underlying science is more stable.</p></div>
+    <div class="vsbox good"><span class="vk">Guidelines</span>
+      <p style="margin:0"><strong>Lower authority, more general application</strong>. Advisory rather
+      than binding, and usually offered with the reasoning, so a designer can tell when a guideline
+      does not apply.</p></div>
+  </div>
+  <p>Dix places the two on a scale running from <em>abstract principles</em>, which apply everywhere
+  but tell you little about a specific screen, to <em>detailed style guides</em>, which tell you
+  exactly what to do but only in one context.</p>
+  <ul class="clean">
+    <li><strong>ISO 9241</strong> &mdash; ergonomics of human&ndash;system interaction, including the
+    usability definition in the previous topic.</li>
+    <li><strong>Platform style guides</strong> &mdash; Apple's Human Interface Guidelines, Microsoft's
+    design guidance, Google's Material Design. Narrow, concrete, and the reason apps on a platform
+    feel alike.</li>
+    <li><strong>Accessibility standards</strong> &mdash; see the note below; this is where the field
+    has moved furthest since the textbook.</li>
+  </ul>
+  <div class="note note--real"><span class="nk">Current &mdash; checked against W3C, 2026</span>
+  <p>The accessibility standard a student should name today is <strong>WCAG</strong>, the Web Content
+  Accessibility Guidelines. The current W3C Recommendation is <strong>WCAG 2.2</strong> (October
+  2023). It has <strong>13 guidelines</strong> organised under four principles, remembered as
+  <strong>POUR</strong> &mdash; <strong>P</strong>erceivable, <strong>O</strong>perable,
+  <strong>U</strong>nderstandable, <strong>R</strong>obust &mdash; with testable success criteria at
+  three cumulative levels, <strong>A</strong>, <strong>AA</strong> and <strong>AAA</strong>. Where a
+  law or contract requires "WCAG compliance" it almost always means <strong>2.2 level AA</strong>.
+  WCAG 2 is also published as <strong>ISO/IEC 40500</strong>. The 2004 textbook predates all of this,
+  so cite WCAG rather than the book here.</p></div>
+</section>
+
+<section class="topic" id="t12">
+  <div class="exhibit"><span class="exno">12</span><span class="exsrc">Dix ch.7.5&ndash;7.6 &middot; Golden rules, heuristics, patterns</span></div>
+  <h3>Golden rules and heuristics</h3>
+  <p class="lede">Shorter lists, meant to be memorised and applied. Three sets are standard, and the
+  overlap between them is itself the point &mdash; they were derived independently and largely
+  agree.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">12.1</span><h4>Shneiderman's eight golden rules</h4></div>
+    <ol class="clean">
+      <li>Strive for consistency.</li>
+      <li>Enable frequent users to use shortcuts.</li>
+      <li>Offer informative feedback.</li>
+      <li>Design dialogs to yield closure.</li>
+      <li>Offer error prevention and simple error handling.</li>
+      <li>Permit easy reversal of actions.</li>
+      <li>Support internal locus of control &mdash; the user is in charge, not the system.</li>
+      <li>Reduce short-term memory load.</li>
+    </ol>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">12.2</span><h4>Norman's seven principles</h4></div>
+    <ol class="clean">
+      <li>Use both knowledge in the world and knowledge in the head.</li>
+      <li>Simplify the structure of tasks.</li>
+      <li>Make things visible &mdash; bridge the gulfs of execution and evaluation.</li>
+      <li>Get the mappings right.</li>
+      <li>Exploit the power of constraints, natural and artificial.</li>
+      <li>Design for error.</li>
+      <li>When all else fails, standardize.</li>
+    </ol>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">12.3</span><h4>Nielsen's ten heuristics</h4></div>
+    <div class="heur">
+      <div class="heuritem"><span class="hn">1</span><span><b>Visibility of system status</b>
+        Keep the user informed, through timely feedback.</span></div>
+      <div class="heuritem"><span class="hn">2</span><span><b>Match between system and the real world</b>
+        Speak the user's language; follow real-world conventions.</span></div>
+      <div class="heuritem"><span class="hn">3</span><span><b>User control and freedom</b>
+        A clearly marked emergency exit &mdash; undo and redo.</span></div>
+      <div class="heuritem"><span class="hn">4</span><span><b>Consistency and standards</b>
+        Do not make users wonder whether different words mean the same thing.</span></div>
+      <div class="heuritem"><span class="hn">5</span><span><b>Error prevention</b>
+        Better than any error message: remove the conditions that cause the error.</span></div>
+      <div class="heuritem"><span class="hn">6</span><span><b>Recognition rather than recall</b>
+        Keep options visible; do not make the user remember across screens.</span></div>
+      <div class="heuritem"><span class="hn">7</span><span><b>Flexibility and efficiency of use</b>
+        Accelerators for experts, invisible to novices.</span></div>
+      <div class="heuritem"><span class="hn">8</span><span><b>Aesthetic and minimalist design</b>
+        Every extra unit of information competes with the relevant ones.</span></div>
+      <div class="heuritem"><span class="hn">9</span><span><b>Help users recognise, diagnose and recover from errors</b>
+        Plain language, state the problem, suggest the fix.</span></div>
+      <div class="heuritem"><span class="hn">10</span><span><b>Help and documentation</b>
+        Searchable, task-focused, concrete steps &mdash; and best shown in context.</span></div>
+    </div>
+    <div class="note note--real"><span class="nk">Still current &mdash; checked 2026</span>
+    <p>Nielsen wrote this list in 1994 and has confirmed as recently as 2023 that it stands unchanged.
+    A set of design rules surviving three decades of platform change is itself the argument for
+    learning principles rather than platform conventions.</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">12.4</span><h4>HCI patterns</h4></div>
+    <p>A <strong>pattern</strong> is a proven solution to a recurring problem in a context, with the
+    reasoning and the consequences recorded. Borrowed from building architecture by way of software
+    engineering. Unlike a guideline, a pattern names the <em>problem</em> and the <em>forces</em>,
+    so the reader can judge whether their situation matches.</p>
+    <div class="eg"><strong>Example pattern &mdash; "Wizard".</strong> <em>Problem:</em> a task has
+    many inputs and an unfamiliar user. <em>Solution:</em> break it into ordered steps, one decision
+    per screen, with progress shown and back always available. <em>Consequence:</em> slower for
+    experts &mdash; so offer a direct form as well.</div>
+  </div>
+
+
+  <div class="demo" data-demo="heurspot">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>Spot the heuristic violations</b></div>
+    <p class="demo-sub">This dialog breaks five of Nielsen’s ten heuristics. Click each part you think is wrong.</p>
+    <div class="demo-ctl"><span class="hs-count"
+       style="font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:#1A5E7A"></span></div>
+    <div class="demo-stage">
+      <div class="badui">
+        <p style="font-weight:700;margin:0 0 .5rem;font-size:.95rem">System Message</p>
+        <button class="flaw" data-h="jargon" style="display:block;margin-bottom:.5rem">
+          <span style="font-family:var(--mono);font-size:.8rem">Error 0x80070571: operation aborted</span>
+        </button>
+        <button class="flaw" data-h="norecover" style="display:block;margin-bottom:.5rem">
+          <span style="font-size:.84rem;color:#36434F">Your document could not be saved.</span>
+        </button>
+        <button class="flaw" data-h="nostatus" style="display:block;margin-bottom:.7rem">
+          <span style="font-size:.84rem;color:#36434F">Please wait.</span>
+        </button>
+        <div style="display:flex;gap:.5rem;justify-content:flex-end;align-items:center">
+          <button class="flaw" data-h="noexit">
+            <span data-bad-on-purpose="the greyed-out non-exit the student has to spot"
+                  style="font-size:.8rem;color:#8A96A4">(no way back)</span>
+          </button>
+          <button class="flaw" data-h="destructive">
+            <span class="wbtn pri" style="background:#B3261E;border-color:#B3261E">Delete document</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="demo-out">Click anything in the dialog that looks wrong.</div>
+    <p class="demo-note"><b>What to notice.</b> Heuristic evaluation is exactly this, done by three to five people independently and then pooled. It is cheap, it needs no users, and it finds the obvious problems so that real user testing is not wasted on them.</p>
+  </div>
+
+  <div class="demo" data-demo="status">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>Visibility of system status — three versions of one upload</b></div>
+    <p class="demo-sub">The same four-second upload, reported three different ways.</p>
+    <div class="demo-ctl">
+      <button class="dbtn" data-m="none">No feedback</button>
+      <button class="dbtn" data-m="spin">Spinner</button>
+      <button class="dbtn pri" data-m="bar">Progress bar</button>
+    </div>
+    <div class="demo-stage"><div class="stbox">Choose a version and watch the same four seconds.</div></div>
+    <div class="demo-out">&nbsp;</div>
+    <p class="demo-note"><b>What to notice.</b> The machine took exactly four seconds every time. What changed was whether the user knew it was working &mdash; and that is the difference between a system that feels responsive and one that feels broken.</p>
+  </div>
+</section>
+
+<div class="partbreak">
+  <div class="pk">Part 4</div>
+  <h2>Evaluation techniques and universal design</h2>
+  <p>Evaluation is how you find out whether any of the preceding worked. Universal design is the
+  reminder that "the user" was never one kind of person.</p>
+</div>
+
+<section class="topic" id="t13">
+  <div class="exhibit"><span class="exno">13</span><span class="exsrc">Dix ch.9.2&ndash;9.3 &middot; Expert analysis</span></div>
+  <h3>Evaluation through expert analysis</h3>
+  <p class="lede">Evaluation has three goals: to assess the <strong>extent of the system's
+  functionality</strong>, to assess the <strong>effect of the interface on the user</strong>, and to
+  <strong>identify specific problems</strong>. Expert methods pursue them without users, which makes
+  them cheap and early &mdash; and limited.</p>
+
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>Method</th><th>How it runs</th><th>Strength / limit</th></tr>
+    <tr><td>Cognitive walkthrough</td><td>Experts walk a <em>task</em> through the interface asking
+      at each step: will the user know what to do, will they see the control, and will they
+      understand the feedback?</td>
+      <td>Finds learnability problems precisely; needs a well-chosen task, and covers only that
+      task.</td></tr>
+    <tr><td>Heuristic evaluation</td><td>Several evaluators independently inspect the interface
+      against a list of heuristics, then pool and rate findings by severity.</td>
+      <td>Cheap and fast &mdash; Nielsen's "discount usability". Independence matters: evaluators
+      must not influence one another. Three to five evaluators find most problems.</td></tr>
+    <tr><td>Model-based evaluation</td><td>A cognitive model &mdash; GOMS, the keystroke-level model
+      &mdash; predicts performance by calculation.</td>
+      <td>No users and no prototype needed; only predicts expert error-free performance. These models
+      are Unit III.</td></tr>
+    <tr><td>Previous studies</td><td>Use published experimental results in place of running your
+      own.</td><td>Free; the earlier study's context may not be yours.</td></tr>
+  </table></div>
+  <div class="note note--risk"><span class="nk">The limit of all expert methods</span>
+  <p>An expert is not a user. These methods predict where users will struggle; they do not observe
+  it. They are a filter to run before user testing, so that users' time is spent on real problems
+  rather than obvious ones &mdash; not a replacement for it.</p></div>
+</section>
+
+<section class="topic" id="t14">
+  <div class="exhibit"><span class="exno">14</span><span class="exsrc">Dix ch.9.4 &middot; Evaluation with users</span></div>
+  <h3>Evaluation through user participation</h3>
+  <div class="sub">
+    <div class="subhead"><span class="subno">14.1</span><h4>Laboratory or field?</h4></div>
+    <div class="vs">
+      <div class="vsbox good"><span class="vk">Laboratory studies</span>
+        <p style="margin:0">Controlled conditions, recording equipment, no interruptions. You can
+        isolate a variable. <em>But</em> the setting is not the real one, and some tasks cannot be
+        reproduced in it at all.</p></div>
+      <div class="vsbox good"><span class="vk">Field studies</span>
+        <p style="margin:0">The real setting, with its real noise, interruptions and social pressure
+        &mdash; so you see behaviour you would never see in a lab. <em>But</em> control is lost and
+        observation is intrusive.</p></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">14.2</span><h4>Empirical methods: the controlled experiment</h4></div>
+    <p>The rigorous end of evaluation. Its parts are fixed and examinable:</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Element</th><th>Meaning</th></tr>
+      <tr><td>Subjects</td><td>Who takes part &mdash; chosen to represent the real user population;
+        enough of them for the result to mean anything.</td></tr>
+      <tr><td>Variables</td><td><strong>Independent</strong> &mdash; what you change (menu style).
+        <strong>Dependent</strong> &mdash; what you measure (time, errors).</td></tr>
+      <tr><td>Hypothesis</td><td>The predicted effect of the independent on the dependent variable.
+        The <em>null hypothesis</em> says there is no effect, and the experiment tries to disprove
+        it.</td></tr>
+      <tr><td>Experimental design</td><td><strong>Between-subjects</strong>: each person sees one
+        condition &mdash; no learning transfer, but individual differences intrude.
+        <strong>Within-subjects</strong>: everyone sees all conditions &mdash; fewer subjects needed,
+        but order effects must be counterbalanced.</td></tr>
+      <tr><td>Statistical analysis</td><td>Decides whether the difference observed is more than
+        chance.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">14.3</span><h4>Observational techniques</h4></div>
+    <ul class="clean">
+      <li><strong>Think aloud</strong> &mdash; the user says what they are thinking as they work.
+      Simple, needs little equipment, and gives insight into the <em>why</em>. It also changes the
+      behaviour it is observing, and not everyone can narrate and work at once.</li>
+      <li><strong>Cooperative evaluation</strong> &mdash; a variant in which user and evaluator may
+      question each other. Less stilted, and the user can be asked to clarify.</li>
+      <li><strong>Protocol analysis</strong> &mdash; the record itself: paper and pencil, audio,
+      video, computer logging, or user notebooks. Each trades cost against completeness; video is
+      rich but expensive to analyse.</li>
+      <li><strong>Automated analysis</strong> &mdash; logging tools (EVA and successors) analyse
+      interaction records automatically. Scales to many users; sees what happened, not why.</li>
+      <li><strong>Post-task walkthroughs</strong> &mdash; the user reviews their own session
+      afterwards. Avoids disturbing the task, at the cost of hindsight reconstruction.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">14.4</span><h4>Query techniques, and physiological measures</h4></div>
+    <ul class="clean">
+      <li><strong>Interviews</strong> &mdash; flexible and able to follow an unexpected answer; time
+      consuming and subjective. Best structured around a prepared top-level plan.</li>
+      <li><strong>Questionnaires</strong> &mdash; reach many people at low cost and give comparable
+      answers; less flexible, and the questions must be right first time. Styles include open-ended,
+      scalar (Likert), multi-choice and ranked.</li>
+      <li><strong>Eye tracking</strong> &mdash; fixations and saccades show where attention actually
+      went, as against where the user says it went.</li>
+      <li><strong>Physiological measurement</strong> &mdash; heart rate, skin conductance, EMG.
+      Detects emotional response such as stress or frustration, which the user may not report.</li>
+    </ul>
+    <div class="exam"><b>Exam</b><span>A frequent 10-mark question asks you to compare expert and
+    user-based evaluation, or to describe any three techniques with advantages and disadvantages.
+    Answer in a table &mdash; method, how it runs, one advantage, one limitation.</span></div>
+  </div>
+</section>
+
+<section class="topic" id="t15">
+  <div class="exhibit"><span class="exno">15</span><span class="exsrc">Dix ch.9.5 &middot; Choosing a method</span></div>
+  <h3>Choosing an evaluation method</h3>
+  <p class="lede">There is no best method. The choice is made by answering a short list of questions
+  about the situation you are actually in.</p>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>Factor</th><th>What it decides</th></tr>
+    <tr><td>Design versus implementation</td><td>Early, with no system to try, points to expert
+      analysis and paper prototypes. Later points to user testing on something real.</td></tr>
+    <tr><td>Laboratory versus field</td><td>Control against realism, as above.</td></tr>
+    <tr><td>Subjective versus objective</td><td>Opinion and preference, or measured time and errors.
+      Prefer both &mdash; they disagree more often than you would expect.</td></tr>
+    <tr><td>Qualitative versus quantitative</td><td>Whether you want to know <em>what is wrong</em>
+      or <em>how much</em>.</td></tr>
+    <tr><td>Information provided</td><td>High-level judgement of acceptability, or low-level
+      identification of specific defects.</td></tr>
+    <tr><td>Immediacy of response</td><td>Recorded as it happens (think aloud) or afterwards
+      (interview), trading interference against hindsight.</td></tr>
+    <tr><td>Intrusiveness</td><td>How far the method changes the behaviour it is measuring.</td></tr>
+    <tr><td>Resources</td><td>Time, money, equipment, subjects and expertise &mdash; the constraint
+      that usually decides in practice.</td></tr>
+  </table></div>
+  <div class="eg"><strong>Worked example.</strong> Two weeks before release, no budget, and a
+  suspicion the checkout flow confuses people. Heuristic evaluation with three colleagues the same
+  afternoon, then think-aloud with five real users on the top two problems found. Cheap, fast, and it
+  separates the problems you can guess from the ones you cannot.</div>
+</section>
+
+<section class="topic" id="t16">
+  <div class="exhibit"><span class="exno">16</span><span class="exsrc">Dix ch.10 &middot; Universal design</span></div>
+  <h3>Universal design</h3>
+  <p class="lede">Universal design is designing so that the product can be used by
+  <strong>anyone, regardless of ability, without adaptation</strong>. It is not the same as adding
+  accessibility features afterwards &mdash; the whole point is that there is one design, not a main
+  one and a special one.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">16.1</span><h4>The seven principles</h4></div>
+    <div class="heur">
+      <div class="heuritem"><span class="hn">1</span><span><b>Equitable use</b>
+        Usable by people with diverse abilities, in the same way where possible.</span></div>
+      <div class="heuritem"><span class="hn">2</span><span><b>Flexibility in use</b>
+        Accommodates a wide range of preferences and abilities.</span></div>
+      <div class="heuritem"><span class="hn">3</span><span><b>Simple and intuitive to use</b>
+        Independent of experience, knowledge, language skill or concentration.</span></div>
+      <div class="heuritem"><span class="hn">4</span><span><b>Perceptible information</b>
+        Communicates effectively whatever the ambient conditions or the user's sensory
+        abilities.</span></div>
+      <div class="heuritem"><span class="hn">5</span><span><b>Tolerance for error</b>
+        Minimises the consequences of accidental or unintended action.</span></div>
+      <div class="heuritem"><span class="hn">6</span><span><b>Low physical effort</b>
+        Efficient and comfortable, with minimal fatigue.</span></div>
+      <div class="heuritem"><span class="hn">7</span><span><b>Size and space for approach and use</b>
+        Appropriate size and space provided whatever the user's body size, posture or
+        mobility.</span></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">16.2</span><h4>Multi-modal interaction</h4></div>
+    <p>Using more than one human channel gives richer interaction and, more importantly, gives the
+    user a <em>choice</em> of channel &mdash; which is what makes a design work for someone who
+    cannot use one of them.</p>
+    <ul class="clean">
+      <li><strong>Sound</strong> &mdash; speech, and non-speech sound such as <em>earcons</em>
+      (structured musical motifs) and <em>auditory icons</em> (everyday sounds standing for events).</li>
+      <li><strong>Speech</strong> &mdash; recognition and synthesis; natural, hands-free, and still
+      defeated by noise, accent and ambiguity.</li>
+      <li><strong>Touch and haptics</strong> &mdash; force feedback, vibration, and Braille
+      displays, which are the primary channel for blind users.</li>
+      <li><strong>Handwriting and gesture</strong> &mdash; natural to produce, hard to recognise
+      reliably.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">16.3</span><h4>Designing for diversity</h4></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Dimension</th><th>What the design must account for</th></tr>
+      <tr><td>Visual impairment</td><td>Screen readers need a sensible reading order, real text and
+        alternatives for images; magnification needs layouts that reflow; colour must never carry
+        meaning alone.</td></tr>
+      <tr><td>Hearing impairment</td><td>Captions and transcripts; never signal by sound alone.</td></tr>
+      <tr><td>Physical impairment</td><td>Full keyboard operation, generous targets (Fitts' Law
+        again), no reliance on fine or sustained movement, adjustable timing.</td></tr>
+      <tr><td>Speech and language impairment</td><td>Alternatives to voice input; plain language;
+        tolerance of spelling variation in search.</td></tr>
+      <tr><td>Dyslexia and cognitive difference</td><td>Clear structure, short lines, no unnecessary
+        memory load, predictable navigation.</td></tr>
+      <tr><td>Age &mdash; older users</td><td>Changing vision, hearing, motor control and
+        confidence; avoid assuming familiarity with conventions.</td></tr>
+      <tr><td>Age &mdash; children</td><td>Different mental models, reading ability and attention;
+        design <em>with</em> them, not merely for them.</td></tr>
+      <tr><td>Culture</td><td>Language, reading direction, colour meaning, icon interpretation,
+        name and address formats, calendars.</td></tr>
+    </table></div>
+    <div class="note note--safe"><span class="nk">The argument that wins the marks</span>
+    <p>Universal design is usually justified on fairness, and that is correct but incomplete. The
+    stronger argument is that <strong>it helps everybody</strong>: captions serve a deaf viewer and a
+    commuter on a loud train; high contrast serves a partially sighted user and anyone outdoors in
+    sunlight; keyboard operation serves a motor-impaired user and a power user. A design that assumes
+    one perfect user is brittle for all of them.</p></div>
+  </div>
+
+
+  <div class="demo" data-demo="universal">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>Four adjustments, and who else they help</b></div>
+    <p class="demo-sub">A page with four accessibility problems. Fix them one at a time.</p>
+    <div class="demo-ctl">
+      <button class="dtog" data-u="contrast" aria-pressed="false"><i></i>Raise text contrast</button>
+      <button class="dtog" data-u="cap" aria-pressed="false"><i></i>Add captions</button>
+      <button class="dtog" data-u="big" aria-pressed="false"><i></i>Enlarge text</button>
+      <button class="dtog" data-u="kbd" aria-pressed="false"><i></i>Show keyboard focus</button>
+    </div>
+    <div class="demo-stage">
+      <div class="udpage">
+        <h6>Induction briefing</h6>
+        <div class="vid">&#9654; welcome video</div>
+        <div class="cap">&ldquo;Welcome to the department. Your timetable is on the portal.&rdquo;</div>
+        <p data-bad-on-purpose="3.2:1 body text, the defect the contrast toggle repairs">All
+        first-year students must complete the induction before the end of week two.
+        Bring your enrolment letter and one photo identity document.</p>
+        <span class="act">Confirm attendance</span>
+      </div>
+    </div>
+    <div class="demo-out"></div>
+    <p class="demo-note"><b>What to notice.</b> Each switch is usually justified on fairness, and that is right but incomplete. The stronger argument is the one in the readout: <b>every one of them helps people with no impairment at all</b>. A design built for one perfect user is brittle for everybody.</p>
+  </div>
+</section>
+
+<section class="topic" id="summary">
+  <div class="exhibit"><span class="exno">&#9632;</span><span class="exsrc">Unit II &middot; complete outline</span></div>
+  <h3>Full sub-heading outline</h3>
+  <p class="lede">The whole unit in syllabus order, with its source chapter. Use it as a revision
+  checklist.</p>
+  <div class="sumcard">
+    <h4>Interaction design basics &mdash; chapter 5</h4>
+    <div class="sumrow"><span class="sn">1</span><span class="st">Design and process</span>
+      <span class="sd">Design as goals within constraints; the golden rule &mdash; understand your
+      materials; requirements, analysis, design, iteration, implementation</span></div>
+    <div class="sumrow"><span class="sn">2</span><span class="st">User focus, scenarios</span>
+      <span class="sd">Know your user; personas; cultural probes; scenarios and what they are
+      used for</span></div>
+    <div class="sumrow"><span class="sn">3</span><span class="st">Navigation</span>
+      <span class="sd">Four levels &mdash; widget, screen, application, environment; where am I /
+      what can I do / where can I go; hierarchy, network, linear; modes</span></div>
+    <div class="sumrow"><span class="sn">4</span><span class="st">Screen design</span>
+      <span class="sd">Grouping and Gestalt; alignment of text and of numbers; white space; colour;
+      affordance</span></div>
+    <div class="sumrow"><span class="sn">5</span><span class="st">Iteration</span>
+      <span class="sd">Design&ndash;prototype&ndash;evaluate&ndash;redesign; local maxima; the limit
+      set by the evaluation</span></div>
+  </div>
+  <div class="sumcard">
+    <h4>HCI in the software process &mdash; chapter 6</h4>
+    <div class="sumrow"><span class="sn">6</span><span class="st">Life cycle</span>
+      <span class="sd">Requirements, architectural and detailed design, coding and unit testing,
+      integration, maintenance; verification against validation; the utility problem</span></div>
+    <div class="sumrow"><span class="sn">7</span><span class="st">Usability engineering</span>
+      <span class="sd">The usability specification &mdash; attribute, measuring concept and method,
+      now / worst / planned / best; ISO 9241 effectiveness, efficiency, satisfaction</span></div>
+    <div class="sumrow"><span class="sn">8</span><span class="st">Prototyping</span>
+      <span class="sd">Throw-away, incremental, evolutionary; storyboards, limited functionality
+      simulations, Wizard of Oz; the time and planning dangers</span></div>
+    <div class="sumrow"><span class="sn">9</span><span class="st">Design rationale</span>
+      <span class="sd">Process-oriented IBIS and gIBIS; design space analysis QOC; psychological
+      design rationale</span></div>
+  </div>
+  <div class="sumcard">
+    <h4>Design rules &mdash; chapter 7</h4>
+    <div class="sumrow"><span class="sn">10</span><span class="st">Principles</span>
+      <span class="sd">Learnability &mdash; predictability, synthesizability, familiarity,
+      generalizability, consistency. Flexibility &mdash; dialog initiative, multi-threading, task
+      migratability, substitutivity, customizability. Robustness &mdash; observability,
+      recoverability, responsiveness, task conformance</span></div>
+    <div class="sumrow"><span class="sn">11</span><span class="st">Standards, guidelines</span>
+      <span class="sd">Authority against generality; ISO 9241; platform style guides; WCAG 2.2,
+      POUR, levels A / AA / AAA</span></div>
+    <div class="sumrow"><span class="sn">12</span><span class="st">Rules of thumb</span>
+      <span class="sd">Shneiderman's eight golden rules; Norman's seven principles; Nielsen's ten
+      heuristics; HCI patterns</span></div>
+  </div>
+  <div class="sumcard">
+    <h4>Evaluation and universal design &mdash; chapters 9 and 10</h4>
+    <div class="sumrow"><span class="sn">13</span><span class="st">Expert analysis</span>
+      <span class="sd">Goals of evaluation; cognitive walkthrough; heuristic evaluation; model-based;
+      previous studies</span></div>
+    <div class="sumrow"><span class="sn">14</span><span class="st">With users</span>
+      <span class="sd">Laboratory against field; controlled experiments &mdash; subjects, variables,
+      hypothesis, between/within subjects; think aloud, cooperative evaluation, protocol and
+      automated analysis; interviews and questionnaires; eye tracking and physiological
+      measures</span></div>
+    <div class="sumrow"><span class="sn">15</span><span class="st">Choosing</span>
+      <span class="sd">Design or implementation, lab or field, subjective or objective, qualitative
+      or quantitative, information provided, immediacy, intrusiveness, resources</span></div>
+    <div class="sumrow"><span class="sn">16</span><span class="st">Universal design</span>
+      <span class="sd">The seven principles; multi-modal interaction &mdash; sound, earcons, speech,
+      haptics, gesture; designing for diversity &mdash; sensory, physical, cognitive, age,
+      culture</span></div>
+  </div>
+</section>
+
+    </div>
+    <footer class="foot"><div class="foot-in">
+      <p><b>Human Computer Interaction (20CS32025)</b> — B.Tech CSE (DS), III Year II Semester, AR22.
+      Geethanjali College of Engineering and Technology (Autonomous).</p>
+      <p>Written from <b>Human Computer Interaction</b>, Dix, Finlay, Abowd &amp; Beale, 3rd edition
+      (Pearson, 2004) — the prescribed text for Units I&ndash;III &mdash; with current standards checked
+      against W3C and Nielsen Norman Group where the field has moved since 2004.</p>
+    </div></footer>
+  </main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var rail=document.getElementById('rail'),
+      scrim=document.getElementById('scrim'),
+      menubtn=document.getElementById('menubtn');
+  function setNav(open){
+    rail.classList.toggle('open',open);
+    scrim.classList.toggle('on',open);
+    menubtn.setAttribute('aria-expanded',open?'true':'false');
+  }
+  if(menubtn){
+    menubtn.addEventListener('click',function(){setNav(!rail.classList.contains('open'));});
+    scrim.addEventListener('click',function(){setNav(false);});
+    rail.addEventListener('click',function(e){ if(e.target.closest('a')) setNav(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') setNav(false); });
+  }
+  var links=Array.prototype.slice.call(document.querySelectorAll('.chain a')),
+      sections=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}),
+      TOTAL=links.filter(function(a){return /^#t\d+$/.test(a.getAttribute('href'));}).length,
+      prog=document.getElementById('prog'),
+      sealtxt=document.getElementById('sealtxt'),
+      ticking=false;
+  function update(){
+    ticking=false;
+    var doc=document.documentElement, max=doc.scrollHeight-doc.clientHeight,
+        y=window.scrollY||doc.scrollTop;
+    if(prog) prog.style.width=(max>0?(y/max*100):0)+'%';
+    var current=-1;
+    for(var i=0;i<sections.length;i++){
+      if(!sections[i]) continue;
+      if(sections[i].getBoundingClientRect().top<=140) current=i;
+    }
+    for(var j=0;j<links.length;j++){
+      var li=links[j].parentNode;
+      li.classList.toggle('seen', j<=current);
+      li.classList.toggle('here', j===current);
+    }
+    if(sealtxt) sealtxt.textContent=Math.max(0,Math.min(current+1,TOTAL))+' / '+TOTAL+' topics';
+  }
+  function onScroll(){ if(!ticking){ ticking=true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  update();
+})();
+
+window.HCIDemo = (function () {
+  "use strict";
+  var reg = {};
+  var reduced = false;
+  try {
+    reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (e) {}
+
+  function on(name, fn) { reg[name] = fn; }
+  function has(name) { return !!reg[name]; }
+
+  function init() {
+    var nodes = document.querySelectorAll('[data-demo]');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i].getAttribute('data-demo');
+      if (!reg[n]) { continue; }
+      try { reg[n](nodes[i]); }
+      catch (err) { /* one broken demo must not stop the others */
+        var o = nodes[i].querySelector('.demo-out');
+        if (o) { o.textContent = 'This demonstration could not start.'; }
+      }
+    }
+  }
+
+  function $(el, sel) { return el.querySelector(sel); }
+  function $$(el, sel) { return Array.prototype.slice.call(el.querySelectorAll(sel)); }
+
+  /* a toggle button that keeps aria-pressed and calls back with the state */
+  function toggle(btn, fn) {
+    function flip() {
+      var now = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', now ? 'true' : 'false');
+      fn(now);
+    }
+    btn.addEventListener('click', flip);
+    return flip;
+  }
+
+  /* animate a value over ms, or jump straight to the end when the viewer
+     has asked for reduced motion */
+  function tween(ms, step, done) {
+    if (reduced) { step(1); if (done) { done(); } return; }
+    var t0 = null;
+    function frame(t) {
+      if (t0 === null) { t0 = t; }
+      var p = Math.min(1, (t - t0) / ms);
+      step(p);
+      if (p < 1) { window.requestAnimationFrame(frame); }
+      else if (done) { done(); }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  /* Like tween, but the duration is the point of the demonstration (a ten
+     second wait teaches nothing in nought seconds), so reduced motion keeps
+     the real clock and only coarsens the stepping from per-frame to 4 Hz. */
+  function timed(ms, step, done) {
+    var t0 = Date.now(), id;
+    function go() {
+      var p = Math.min(1, (Date.now() - t0) / ms);
+      step(p);
+      if (p >= 1) { if (done) { done(); } return; }
+      if (reduced) { id = window.setTimeout(go, 250); }
+      else { id = window.requestAnimationFrame(go); }
+    }
+    go();
+    return function cancel() {
+      if (reduced) { window.clearTimeout(id); }
+      else { window.cancelAnimationFrame(id); }
+    };
+  }
+
+  /* make a non-button element behave like one for the keyboard */
+  function pressable(el, fn) {
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        fn();
+      }
+    });
+  }
+
+  return { on: on, has: has, init: init, $: $, $$: $$, toggle: toggle,
+           tween: tween, timed: timed, pressable: pressable, reduced: reduced };
+})();
+
+/* ------------------------------------------------------- grouping */
+HCIDemo.on('grouping', function (root) {
+  var frm = HCIDemo.$(root, '.frm'), out = HCIDemo.$(root, '.demo-out');
+  HCIDemo.toggle(HCIDemo.$(root, '.dtog'), function (v) {
+    frm.classList.toggle('on', v);
+    out.innerHTML = v
+      ? '<span class="ok">Grouped.</span> Delivery and payment are now two boxes with two labels. ' +
+        'You deal with one context at a time, and the structure of the task is visible in the ' +
+        'structure of the screen.'
+      : '<span class="no">Ungrouped.</span> The same eight fields in one undifferentiated run. ' +
+        'The eye has no landmarks and you shuttle between delivery and payment.';
+  });
+  out.innerHTML = '<span class="no">Ungrouped.</span> The same eight fields in one ' +
+    'undifferentiated run. The eye has no landmarks and you shuttle between delivery and payment.';
+});
+
+/* ------------------------------------------------------ alignment */
+HCIDemo.on('alignment', function (root) {
+  var t = HCIDemo.$(root, '.numtbl'), out = HCIDemo.$(root, '.demo-out');
+  HCIDemo.toggle(HCIDemo.$(root, '.dtog'), function (v) {
+    t.classList.toggle('right', v);
+    out.innerHTML = v
+      ? '<span class="ok">Right aligned.</span> Units line up under units and thousands under ' +
+        'thousands, so you can see at a glance that tuition dwarfs the rest &mdash; and you could ' +
+        'add the column up by eye.'
+      : '<span class="no">Left aligned.</span> 950.00 looks longer than 42,500.00 at a glance. ' +
+        'Digit position carries magnitude, and left alignment throws that away.';
+  });
+  out.innerHTML = '<span class="no">Left aligned.</span> 950.00 looks longer than 42,500.00 at a ' +
+    'glance. Digit position carries magnitude, and left alignment throws that away.';
+});
+
+/* ------------------------------------------------- iteration loop */
+HCIDemo.on('iterate', function (root) {
+  var steps = HCIDemo.$$(root, '.loopstep'),
+      out = HCIDemo.$(root, '.demo-out'),
+      ver = HCIDemo.$(root, '.loopver'),
+      run = HCIDemo.$$(root, '.dbtn')[0],
+      i = -1, round = 0, timer = null;
+  var FOUND = [
+    'Round 1 found: users could not find Submit at all.',
+    'Round 2 found: they found Submit, but did not believe it had worked.',
+    'Round 3 found: only wording problems left &mdash; good enough to ship.'
+  ];
+  function paint() {
+    steps.forEach(function (s, n) { s.classList.toggle('on', n === i); });
+  }
+  function tick() {
+    i++;
+    if (i >= steps.length) {
+      i = 0; round++;
+      if (round >= 3) {
+        paint();
+        ver.textContent = 'version ' + (round + 1);
+        out.innerHTML = '<span class="ok">' + FOUND[2] + '</span> Three cheap rounds, each one ' +
+          'driven by what the last evaluation found.';
+        run.disabled = false;
+        return;
+      }
+      ver.textContent = 'version ' + (round + 1);
+      out.innerHTML = '<span class="hi">' + FOUND[round - 1] + '</span>';
+    }
+    paint();
+    timer = setTimeout(tick, HCIDemo.reduced ? 420 : 760);
+  }
+  run.addEventListener('click', function () {
+    if (timer) { clearTimeout(timer); }
+    i = -1; round = 0; run.disabled = true;
+    ver.textContent = 'version 1';
+    out.innerHTML = 'Going round&hellip;';
+    tick();
+  });
+});
+
+/* ------------------------------------------- usability specification */
+HCIDemo.on('uspec', function (root) {
+  var slider = HCIDemo.$(root, 'input[type=range]'),
+      fill = HCIDemo.$(root, '.mfill'),
+      out = HCIDemo.$(root, '.demo-out'),
+      read = HCIDemo.$(root, '.uval');
+  // seconds: best 45, planned 90, worst 150, now 250
+  var MIN = 30, MAX = 270;
+  function pct(s) { return (1 - (s - MIN) / (MAX - MIN)) * 100; }
+  HCIDemo.$$(root, '.mmark').forEach(function (m) {
+    m.style.left = pct(parseInt(m.getAttribute('data-s'), 10)) + '%';
+  });
+  HCIDemo.$$(root, '.mlab').forEach(function (m) {
+    m.style.left = pct(parseInt(m.getAttribute('data-s'), 10)) + '%';
+  });
+  function paint() {
+    var s = parseInt(slider.value, 10);
+    fill.style.width = pct(s) + '%';
+    read.textContent = (s / 60 < 1 ? s + ' s' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s');
+    var v;
+    if (s > 150) {
+      v = '<span class="no">Fails the specification.</span> Slower than the worst acceptable ' +
+          'level of 2 min 30 s. This is not an opinion to be argued with &mdash; it is a failed ' +
+          'acceptance criterion.';
+    } else if (s > 90) {
+      v = '<span class="hi">Acceptable but short of target.</span> Inside the worst case, ' +
+          'outside the planned level of 1 min 30 s.';
+    } else if (s > 45) {
+      v = '<span class="ok">Meets the planned level.</span> Ship it.';
+    } else {
+      v = '<span class="ok">Better than the best case.</span> Either the design is excellent or ' +
+          'the specification was set too timidly.';
+    }
+    out.innerHTML = v;
+  }
+  slider.addEventListener('input', paint);
+  paint();
+});
+
+/* ------------------------------------------------ heuristic spotter */
+HCIDemo.on('heurspot', function (root) {
+  var flaws = HCIDemo.$$(root, '.flaw'),
+      out = HCIDemo.$(root, '.demo-out'),
+      count = HCIDemo.$(root, '.hs-count'),
+      found = 0;
+  var INFO = {
+    jargon: ['Heuristic 2 &mdash; match between system and the real world',
+      '&ldquo;Error 0x80070571: operation aborted&rdquo; is the system&rsquo;s language, not the ' +
+      'user&rsquo;s. Say what happened and what to do about it.'],
+    noexit: ['Heuristic 3 &mdash; user control and freedom',
+      'There is no Cancel and no way back. Every dialog needs a clearly marked exit.'],
+    norecover: ['Heuristic 9 &mdash; help users recognise, diagnose and recover from errors',
+      'The message states a problem and offers no way to fix it. Plain language, the cause, and a ' +
+      'suggested action.'],
+    destructive: ['Heuristic 5 &mdash; error prevention',
+      'Delete is the default button, so pressing Enter destroys the work. Make the safe choice the ' +
+      'default, or remove the condition that causes the error.'],
+    nostatus: ['Heuristic 1 &mdash; visibility of system status',
+      '&ldquo;Please wait&rdquo; with no indication of progress or how long. The user cannot tell ' +
+      'whether it is working or hung.']
+  };
+  flaws.forEach(function (f) {
+    f.addEventListener('click', function () {
+      var k = f.getAttribute('data-h');
+      if (!f.classList.contains('found')) { f.classList.add('found'); found++; }
+      count.textContent = found + ' of ' + flaws.length + ' found';
+      out.innerHTML = '<span class="hi">' + INFO[k][0] + '.</span> ' + INFO[k][1] +
+        (found === flaws.length
+          ? ' <span class="ok">That is all five.</span>'
+          : '');
+    });
+  });
+  count.textContent = '0 of ' + flaws.length + ' found';
+});
+
+/* ------------------------------------------- visibility of status */
+HCIDemo.on('status', function (root) {
+  var box = HCIDemo.$(root, '.stbox'),
+      out = HCIDemo.$(root, '.demo-out'),
+      busy = false;
+  var MODE = {
+    none: ['', 'Nothing at all. After two seconds most users click the button again, and you get ' +
+      'two submissions.'],
+    spin: ['<span class="spin"></span>Working&hellip;', 'A spinner says it is alive, but not how ' +
+      'long. Fine for a second or two; maddening at thirty.'],
+    bar: ['', 'A determinate bar answers the only question the user has: how much longer? This is ' +
+      'what heuristic 1 asks for.']
+  };
+  HCIDemo.$$(root, '.dbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (busy) { return; }
+      busy = true;
+      var m = b.getAttribute('data-m');
+      box.innerHTML = m === 'bar'
+        ? '<div style="width:100%"><div style="height:.5rem;background:#DCE4EC;border-radius:999px;overflow:hidden">' +
+          '<div class="pb" style="width:0;height:100%;background:#1A5E7A"></div></div>' +
+          '<p class="pt" style="font-size:.78rem;color:#36434F;margin:.45rem 0 0">Uploading&hellip; 0%</p></div>'
+        : MODE[m][0] || '&nbsp;';
+      out.innerHTML = MODE[m][1];
+      var pb = box.querySelector('.pb'), pt = box.querySelector('.pt');
+      HCIDemo.timed(4000, function (p) {
+        if (pb) { pb.style.width = Math.round(p * 100) + '%'; }
+        if (pt) { pt.textContent = 'Uploading… ' + Math.round(p * 100) + '%'; }
+      }, function () {
+        busy = false;
+        box.innerHTML = '<span style="color:#0B6B55;font-weight:600">Upload complete.</span>';
+      });
+    });
+  });
+});
+
+/* ------------------------------------------------- universal design */
+HCIDemo.on('universal', function (root) {
+  var page = HCIDemo.$(root, '.udpage'), out = HCIDemo.$(root, '.demo-out');
+  var on = { contrast: false, cap: false, big: false, kbd: false };
+  var NOTE = {
+    contrast: ['Text was #7C8894 on white &mdash; about 3.2:1, below the 4.5:1 that WCAG 2.2 level ' +
+      'AA requires for body text. Now it passes.', 'helps everyone reading outdoors or on a dim screen'],
+    cap: ['Captions added. The video now carries its content in two channels, not one.',
+      'helps a deaf viewer and a commuter with the sound off'],
+    big: ['Text scaled up. The layout reflows rather than clipping, which is what makes ' +
+      'magnification usable at all.', 'helps a partially sighted user and anyone on a small phone'],
+    kbd: ['A visible focus ring. Without it, a keyboard-only user cannot tell where they are.',
+      'helps a motor-impaired user and every power user who never touches the mouse']
+  };
+  HCIDemo.$$(root, '.dtog').forEach(function (b) {
+    var k = b.getAttribute('data-u');
+    HCIDemo.toggle(b, function (v) {
+      on[k] = v;
+      page.classList.toggle(k === 'cap' ? 'cap-on' : k === 'big' ? 'big-on'
+        : k === 'kbd' ? 'kbd-on' : 'contrast-on', v);
+      var n = 0;
+      Object.keys(on).forEach(function (x) { if (on[x]) { n++; } });
+      out.innerHTML = (v ? '<span class="ok">On.</span> ' + NOTE[k][0] + ' It also ' + NOTE[k][1] + '.'
+                         : '<span class="no">Off.</span> ' + NOTE[k][0].split('.')[0] + ' &mdash; removed again.') +
+        ' <span class="hi">' + n + ' of 4 adjustments on.</span>';
+    });
+  });
+  out.innerHTML = 'All four are off. Switch them on one at a time.';
+});
+
+if (window.HCIDemo) { window.HCIDemo.init(); }
+</script>
+</body>
+</html>
