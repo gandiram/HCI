@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit III — Models and Theories: Cognitive Models, Socio-Organizational Issues, Collaboration, Hypertext and the Web</title>
+<meta name="description" content="A plain-language guide to Unit III of Human Computer Interaction (20CS32025): cognitive models including GOMS, CCT, BNF and the keystroke-level model; socio-organizational issues and stakeholder requirements; communication and collaboration models; and hypertext, multimedia and the World Wide Web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --paper:#EDF0F3; --panel:#FFFFFF; --panel2:#F6F8FA; --panel3:#E3E9EF;
+  --ink:#0F1620; --ink2:#374350; --ink3:#5A6673;
+  --rule:#D4DBE2; --rule2:#BEC8D3;
+  --custody:#23456E; --custody2:#35618F; --custodybg:#E9EEF5; --custodyline:#C3D2E3;
+  --seal:#AE202A; --sealbg:#FBEDEE; --sealline:#E9C5C8;
+  --verify:#0B6E5A; --verifybg:#E7F3F0; --verifyline:#B7DBD2;
+  --tag:#8F6206; --tagbg:#FCF3DE; --tagline:#E8D5A4;
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --rail:274px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.2rem;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.62;font-optical-sizing:auto}
+img,svg{max-width:100%;display:block}
+a{color:var(--custody);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--custody2);outline-offset:2px;border-radius:2px}
+p{margin:0 0 .9rem}
+strong{font-weight:600}
+
+/* ================= LAYOUT ================= */
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:.7rem 1rem;z-index:300;font-family:var(--sans);font-weight:600}
+.skip:focus{left:.5rem;top:.5rem}
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);max-width:1520px;margin:0 auto}
+.main{min-width:0;padding:0 clamp(1rem,3.2vw,3rem) 6rem}
+.wrap{max-width:900px;margin:0 auto}
+
+/* ================= CUSTODY RAIL (signature) ================= */
+.rail{position:sticky;top:0;height:100vh;background:var(--ink);color:#C7D2DE;display:flex;flex-direction:column;z-index:60}
+.railhead{padding:1.25rem 1.2rem 1rem;border-bottom:1px solid #222B36;flex:0 0 auto}
+.railkick{font-family:var(--mono);font-size:.62rem;letter-spacing:.17em;text-transform:uppercase;color:#96A5B6}
+.railtitle{font-family:var(--sans);font-weight:800;font-size:1rem;letter-spacing:-.01em;color:#fff;margin:.35rem 0 .2rem;line-height:1.22}
+.railsub{font-family:var(--mono);font-size:.64rem;color:#8595A6;letter-spacing:.03em}
+.railseal{margin-top:.75rem;display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;text-transform:uppercase}
+.railseal .dot{width:.5rem;height:.5rem;border-radius:50%;background:#2FA98A;box-shadow:0 0 0 3px rgba(47,169,138,.18)}
+.railseal .txt{color:#57C0A4}
+body.broken .railseal .dot{background:#E0525C;box-shadow:0 0 0 3px rgba(224,82,92,.2)}
+body.broken .railseal .txt{color:#F08A92}
+.railscroll{overflow-y:auto;padding:.85rem .5rem 3rem 1.2rem;flex:1 1 auto;scrollbar-width:thin;scrollbar-color:#2B3644 transparent}
+.railscroll::-webkit-scrollbar{width:6px}
+.railscroll::-webkit-scrollbar-thumb{background:#2B3644;border-radius:3px}
+.railpart{font-family:var(--mono);font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:#8595A6;margin:1.15rem 0 .45rem;padding-left:1.5rem}
+.railpart:first-of-type{margin-top:.15rem}
+.chain{list-style:none;margin:0;padding:0;position:relative}
+.chain::before{content:"";position:absolute;left:.43rem;top:.6rem;bottom:.6rem;width:2px;background:#222C38}
+.chain li{position:relative}
+.chain a{display:flex;gap:.5rem;align-items:baseline;padding:.3rem .5rem .3rem 1.5rem;text-decoration:none;color:#AAB8C7;font-family:var(--sans);font-size:.79rem;line-height:1.32;font-weight:500;border-radius:4px;transition:color .18s,background .18s}
+.chain a:hover{color:#fff;background:#1A222C}
+.chain a::before{content:"";position:absolute;left:.18rem;top:.6rem;width:.52rem;height:.52rem;border:2px solid #35414E;background:var(--ink);border-radius:1px;transition:background .22s,border-color .22s}
+.chain a .n{font-family:var(--mono);font-size:.62rem;color:#8595A6;flex:0 0 auto}
+.chain li.seen > a::before{background:#3C6E93;border-color:#4E86AE}
+.chain li.here > a{color:#fff;background:#1B242F}
+.chain li.here > a::before{background:#E9B949;border-color:#E9B949}
+.chain li.here > a .n{color:#E9B949}
+body.broken .chain li.seen > a::before{background:#8A3038;border-color:#A83E47}
+
+/* mobile nav */
+.mobar{display:none;position:sticky;top:0;z-index:70;background:var(--ink);color:#fff;align-items:center;gap:.7rem;padding:.6rem .9rem;border-bottom:1px solid #222B36}
+.mobar b{font-family:var(--sans);font-size:.86rem;font-weight:700;letter-spacing:-.01em}
+.mobar small{font-family:var(--mono);font-size:.62rem;color:#96A5B6;letter-spacing:.08em;text-transform:uppercase}
+.menubtn{margin-left:auto;background:#1D2733;color:#fff;border:1px solid #2E3A48;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .7rem;border-radius:3px;cursor:pointer}
+.progress{position:fixed;top:0;left:0;height:3px;background:#E9B949;width:0;z-index:90;transition:width .1s linear}
+
+/* ================= HERO / CASE FILE ================= */
+.hero{background:var(--ink);color:#E7EDF3;margin:0 calc(-1*clamp(1rem,3.2vw,3rem));padding:clamp(2rem,5vw,3.6rem) clamp(1rem,3.2vw,3rem) clamp(2rem,4vw,3rem);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px);pointer-events:none}
+.hero-in{max-width:900px;margin:0 auto;position:relative;z-index:1}
+.filebar{display:flex;flex-wrap:wrap;gap:.5rem .9rem;align-items:center;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#A2B0C0;border-bottom:1px solid #26303C;padding-bottom:.8rem;margin-bottom:1.6rem}
+.filebar .stamp{color:#0F1620;background:#E9B949;padding:.2rem .5rem;border-radius:2px;font-weight:600;letter-spacing:.1em}
+.hero h1{font-family:var(--sans);font-weight:800;font-size:clamp(2rem,5.4vw,3.5rem);line-height:1.03;letter-spacing:-.028em;margin:0 0 1rem;color:#fff;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#E9B949}
+.hero .lede{font-size:clamp(1.02rem,1.7vw,1.18rem);color:#B7C4D2;max-width:60ch;margin:0 0 1.8rem}
+.herometa{display:flex;flex-wrap:wrap;gap:.5rem}
+.pill{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;padding:.35rem .65rem;border:1px solid #2E3A48;border-radius:2px;color:#AEBCCB;background:#161E28}
+
+/* case timeline */
+.tl{margin:2.2rem 0 0;border-top:1px solid #26303C;padding-top:1.5rem}
+.tl h2{font-family:var(--mono);font-size:.66rem;letter-spacing:.17em;text-transform:uppercase;color:#A2B0C0;font-weight:500;margin:0 0 1rem}
+.tlgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:tl}
+.tlstep{position:relative;padding:.9rem .8rem .9rem 0;border-top:2px solid #2E3A48}
+.tlstep:nth-child(1){border-top-color:#E9B949}
+.tlstep::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;background:#2E3A48;border-radius:1px}
+.tlstep:nth-child(1)::before{background:#E9B949}
+.tltime{font-family:var(--mono);font-size:.78rem;color:#E9B949;font-weight:500;display:block;margin-bottom:.25rem}
+.tltxt{font-size:.86rem;line-height:1.4;color:#AEBCCB;font-family:var(--sans)}
+@media (max-width:820px){.tlgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.tlgrid{grid-template-columns:1fr}}
+
+/* ================= SECTION / TOPIC ================= */
+.partbreak{margin:4.5rem 0 2.5rem;padding-top:2rem;border-top:3px solid var(--ink)}
+.partbreak .pk{font-family:var(--mono);font-size:.66rem;letter-spacing:.19em;text-transform:uppercase;color:var(--seal);font-weight:600}
+.partbreak h2{font-family:var(--sans);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.15rem);letter-spacing:-.022em;margin:.5rem 0 .5rem;line-height:1.12}
+.partbreak p{color:var(--ink2);max-width:62ch;margin:0}
+
+.topic{scroll-margin-top:1.2rem;padding:2.6rem 0 0;border-top:1px solid var(--rule);margin-top:2.6rem}
+.topic:first-of-type{border-top:0;margin-top:0}
+.exhibit{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-bottom:.85rem}
+.exno{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.1em;background:var(--tagbg);color:var(--tag);border:1px solid var(--tagline);padding:.24rem .55rem;border-radius:2px}
+.exsrc{font-family:var(--mono);font-size:.66rem;color:var(--ink3);letter-spacing:.03em}
+.topic h3{font-family:var(--sans);font-weight:700;font-size:clamp(1.42rem,3vw,2rem);letter-spacing:-.022em;line-height:1.14;margin:0 0 .7rem;text-wrap:balance}
+.lede{font-size:1.06rem;color:var(--ink2);max-width:66ch;margin:0 0 1.4rem}
+h4{font-family:var(--sans);font-weight:700;font-size:1.02rem;letter-spacing:-.008em;margin:1.8rem 0 .7rem}
+h5{font-family:var(--sans);font-weight:700;font-size:.85rem;letter-spacing:.02em;margin:0 0 .5rem;text-transform:none}
+
+/* ================= PANELS & CARDS ================= */
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.15rem 1.25rem;margin:1.1rem 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+@media (max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.05rem 1.1rem}
+.card h5{font-size:.95rem;margin-bottom:.4rem}
+.card p{font-size:.94rem;margin:0;color:var(--ink2)}
+.card .k{font-family:var(--mono);font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:.4rem}
+.card--risk{background:var(--sealbg);border-color:var(--sealline)}
+.card--risk h5{color:var(--seal)}
+.card--safe{background:var(--verifybg);border-color:var(--verifyline)}
+.card--safe h5{color:var(--verify)}
+.card--cust{background:var(--custodybg);border-color:var(--custodyline)}
+.card--cust h5{color:var(--custody)}
+.card--dark{background:var(--ink);border-color:var(--ink)}
+.card--dark h5{color:#E9B949}
+.card--dark p,.card--dark li{color:#C2CEDA}
+.card--dark .k{color:#A2B0C0}
+
+/* notes */
+.note{border-radius:6px;padding:1rem 1.1rem 1rem 1.15rem;margin:1.2rem 0;border:1px solid;font-size:.95rem}
+.note .nk{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;display:block;margin-bottom:.35rem}
+.note p:last-child{margin-bottom:0}
+.note--case{background:var(--custodybg);border-color:var(--custodyline)}
+.note--case .nk{color:var(--custody)}
+.note--real{background:var(--tagbg);border-color:var(--tagline)}
+.note--real .nk{color:var(--tag)}
+.note--risk{background:var(--sealbg);border-color:var(--sealline)}
+.note--risk .nk{color:var(--seal)}
+.note--safe{background:var(--verifybg);border-color:var(--verifyline)}
+.note--safe .nk{color:var(--verify)}
+
+/* exam pointer */
+.exam{display:flex;gap:.8rem;align-items:flex-start;margin:1.3rem 0 .3rem;padding:.75rem .95rem;background:var(--panel2);border-left:3px solid var(--ink);border-radius:0 4px 4px 0;font-size:.92rem}
+.exam b{font-family:var(--mono);font-size:.62rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);flex:0 0 auto;padding-top:.16rem}
+.exam span{color:var(--ink2)}
+
+/* lists */
+ul.clean,ol.clean{margin:.4rem 0 1rem;padding-left:1.15rem}
+ul.clean li,ol.clean li{margin-bottom:.42rem;font-size:.97rem}
+ul.clean li::marker{color:var(--custody2)}
+ol.clean li::marker{font-family:var(--mono);font-size:.82rem;color:var(--custody2)}
+ul.ticks{list-style:none;margin:.4rem 0 1rem;padding:0}
+ul.ticks li{position:relative;padding-left:1.5rem;margin-bottom:.45rem;font-size:.96rem}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.52em;width:.62rem;height:.62rem;border:2px solid var(--verify);border-radius:1px}
+ul.crosses{list-style:none;margin:.4rem 0 1rem;padding:0}
+ul.crosses li{position:relative;padding-left:1.5rem;margin-bottom:.45rem;font-size:.96rem}
+ul.crosses li::before{content:"\00d7";position:absolute;left:.06rem;top:-.05em;color:var(--seal);font-weight:700;font-size:1.1rem}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:1.1rem 0;font-size:.93rem;background:var(--panel);border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.tbl th{font-family:var(--sans);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;text-align:left;background:var(--ink);color:#DCE4EC;padding:.6rem .8rem;font-weight:600}
+.tbl td{padding:.65rem .8rem;border-top:1px solid var(--rule);vertical-align:top;color:var(--ink2)}
+.tbl td:first-child{font-family:var(--sans);font-weight:600;color:var(--ink);font-size:.9rem}
+.tbl tr:nth-child(even) td{background:var(--panel2)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* mono chip */
+.mono{font-family:var(--mono);font-size:.86em;background:var(--panel3);padding:.1em .38em;border-radius:3px;color:var(--ink)}
+.hash{font-family:var(--mono);font-size:.8rem;letter-spacing:.02em}
+
+/* pull quote */
+.pull{border-left:3px solid var(--tag);padding:.3rem 0 .3rem 1.1rem;margin:1.4rem 0;font-size:1.1rem;line-height:1.5;color:var(--ink);font-style:italic}
+.pull cite{display:block;font-style:normal;font-family:var(--mono);font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);margin-top:.5rem}
+
+
+/* ================= GUI WINDOW CHROME (signature) ================= */
+.app{border:1px solid #9AA6B4;border-radius:6px;overflow:hidden;margin:1.2rem 0;
+  box-shadow:0 4px 18px rgba(15,22,32,.13);background:#F3F5F8;font-family:var(--sans)}
+.app-bar{background:linear-gradient(#3E4A5A,#2C3644);color:#EAF0F6;padding:.42rem .7rem;
+  display:flex;align-items:center;gap:.55rem;font-size:.78rem;font-weight:600}
+.app-bar .dots{display:flex;gap:.28rem;margin-right:.3rem}
+.app-bar .dots i{width:.62rem;height:.62rem;border-radius:50%;background:#6B7787;display:block}
+.app-bar .dots i:nth-child(1){background:#E0655F}
+.app-bar .dots i:nth-child(2){background:#E0B35F}
+.app-bar .dots i:nth-child(3){background:#5FBF7A}
+.app-menu{background:#E7EBF0;border-bottom:1px solid #C6CFDA;padding:.3rem .7rem;
+  display:flex;gap:1rem;font-size:.73rem;color:#3C4854}
+.app-menu span.on{color:var(--custody);font-weight:600;border-bottom:2px solid var(--custody)}
+.app-body{padding:.85rem .9rem;background:#F8FAFC;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.app-split{display:grid;grid-template-columns:11rem 1fr;gap:0}
+@media (max-width:640px){.app-split{grid-template-columns:1fr}}
+.app-pane{background:#EEF2F6;border-right:1px solid #C6CFDA;padding:.7rem .6rem;font-size:.76rem}
+.app-pane .tw{padding:.18rem 0 .18rem .8rem;position:relative;color:#3C4854}
+.app-pane .tw::before{content:"\25B8";position:absolute;left:0;color:#7A899A;font-size:.7rem}
+.app-pane .tw.open::before{content:"\25BE"}
+.app-pane .tw.sub{padding-left:1.7rem}
+.app-pane .tw.sel{background:var(--custody);color:#fff;border-radius:3px}
+.app-pane .tw.sel::before{color:#fff}
+.app-status{background:#E7EBF0;border-top:1px solid #C6CFDA;padding:.28rem .7rem;
+  font-family:var(--mono);font-size:.66rem;color:#5A6673;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+.chk{display:flex;align-items:center;gap:.45rem;padding:.2rem 0;font-size:.78rem;color:#25303C}
+.chk i{width:.82rem;height:.82rem;border:1.5px solid #7A899A;border-radius:2px;background:#fff;
+  display:inline-block;position:relative;flex:0 0 auto}
+.chk.on i{background:var(--custody);border-color:var(--custody)}
+.chk.on i::after{content:"";position:absolute;left:.22rem;top:.02rem;width:.19rem;height:.4rem;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.chk.off{color:#8A96A4}
+.btnrow{display:flex;gap:.4rem;justify-content:flex-end;margin-top:.7rem;flex-wrap:wrap}
+.wbtn{font-family:var(--sans);font-size:.75rem;padding:.32rem .85rem;border-radius:3px;
+  border:1px solid #9AA6B4;background:linear-gradient(#FDFEFF,#E9EEF3);color:#25303C}
+.wbtn.pri{background:var(--custody);border-color:var(--custody);color:#fff;font-weight:600}
+.field{display:flex;align-items:center;gap:.5rem;margin:.35rem 0;font-size:.77rem;flex-wrap:wrap}
+.field label{color:#3C4854;min-width:6.5rem}
+.field .inp{flex:1;min-width:8rem;background:#fff;border:1px solid #A9B4C0;border-radius:3px;
+  padding:.28rem .45rem;font-family:var(--mono);font-size:.72rem;color:#25303C;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.field .inp.mono-out{background:#F2F5F8;color:var(--custody);font-weight:600}
+.tblmini{width:100%;border-collapse:collapse;font-size:.74rem;background:#fff;border:1px solid #C6CFDA}
+.tblmini th{background:#E7EBF0;text-align:left;padding:.32rem .5rem;font-weight:600;color:#3C4854;border-bottom:1px solid #C6CFDA}
+.tblmini td{padding:.3rem .5rem;border-bottom:1px solid #EAEFF4;font-family:var(--mono);font-size:.71rem;color:#3C4854}
+.tblmini tr.hi td{background:var(--custodybg);color:var(--custody);font-weight:600}
+.caption{font-family:var(--mono);font-size:.66rem;color:var(--ink3);text-align:center;margin:-.6rem 0 1.3rem}
+
+/* disk management strip */
+.dmstrip{display:flex;gap:2px;margin:.6rem 0 .3rem;height:3.4rem;border:1px solid #C6CFDA;background:#C6CFDA}
+.dmpart{background:#fff;display:flex;flex-direction:column;justify-content:center;padding:.3rem .5rem;font-size:.7rem}
+.dmpart b{font-family:var(--sans);font-size:.74rem;color:#25303C}
+.dmpart span{font-family:var(--mono);font-size:.66rem;color:#5A6673}
+.dmpart .bar{height:.3rem;background:var(--custody);border-radius:2px;margin-top:.25rem}
+.dmpart.hidden{background-color:#FBEDEE;background-image:repeating-linear-gradient(45deg,rgba(0,0,0,0) 0 7px,rgba(174,32,42,.10) 7px 14px)}
+.dmpart.hidden b{color:var(--seal)}
+.dmpart.hidden span{color:#8E1A22}
+.dmpart.hidden .bar{background:var(--seal)}
+
+/* bit shift lab */
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:1.15rem 1.2rem;margin:1.2rem 0}
+.lab h5{font-size:.96rem;margin-bottom:.25rem}
+.lab .hint{font-size:.86rem;color:var(--ink3);margin:0 0 .8rem}
+.labrow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.7rem 0}
+.labrow input[type=text]{flex:1;min-width:12rem;font-family:var(--mono);font-size:.85rem;
+  padding:.45rem .6rem;border:1px solid var(--rule2);border-radius:4px;background:#fff;color:var(--ink)}
+.byteview{font-family:var(--mono);font-size:.78rem;background:#0F1620;color:#9FD4C4;
+  padding:.7rem .8rem;border-radius:5px;overflow-x:auto;white-space:pre;line-height:1.6;margin:.5rem 0}
+.byteview .lbl{color:#7A899A}
+.byteview .chg{color:#E9B949}
+.hashout{display:grid;grid-template-columns:6.5rem 1fr;gap:.5rem .7rem;align-items:baseline;
+  font-size:.8rem;margin-top:.7rem}
+@media (max-width:560px){.hashout{grid-template-columns:1fr}}
+.hashout .k{font-family:var(--sans);font-weight:600;color:var(--ink2)}
+.hashout .v{font-family:var(--mono);font-size:.74rem;word-break:break-all;color:var(--custody)}
+.hashout .v.changed{color:var(--seal)}
+.verdict{margin-top:.8rem;padding:.6rem .85rem;border-radius:5px;font-size:.88rem;
+  background:var(--verifybg);border:1px solid var(--verifyline);color:var(--verify)}
+.verdict.bad{background:var(--sealbg);border-color:var(--sealline);color:var(--seal)}
+
+/* decision tree */
+.tree{margin:1.2rem 0}
+.tnode{background:var(--panel);border:1.5px solid var(--rule2);border-radius:6px;padding:.75rem .9rem;margin:0 auto;max-width:34rem;text-align:center}
+.tnode b{font-family:var(--sans);font-size:.92rem;display:block}
+.tsplit{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.7rem}
+@media (max-width:620px){.tsplit{grid-template-columns:1fr}}
+.tbranch{border-radius:6px;padding:.75rem .85rem;font-size:.86rem}
+.tbranch .lb{font-family:var(--mono);font-size:.65rem;letter-spacing:.11em;text-transform:uppercase;display:block;margin-bottom:.3rem}
+.tbranch.a{background:var(--verifybg);border:1.5px solid var(--verifyline)}
+.tbranch.a .lb{color:var(--verify)}
+.tbranch.b{background:var(--tagbg);border:1.5px solid var(--tagline)}
+.tbranch.b .lb{color:var(--tag)}
+.tarrow{text-align:center;font-family:var(--mono);color:var(--ink3);margin:.35rem 0;font-size:1.1rem}
+
+/* modern-practice callout */
+.now{background:#0F1620;border-radius:6px;padding:1rem 1.15rem;margin:1.2rem 0;color:#C2CEDA;font-size:.92rem}
+.now .nk{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#5FBF9A;display:block;margin-bottom:.4rem;font-weight:600}
+.now p:last-child{margin-bottom:0}
+.now strong{color:#fff}
+.now a{color:#7FC7E8}
+
+/* annotated log line */
+.annot{background:#0F1620;border-radius:6px;padding:1rem 1.1rem;margin:1.1rem 0;overflow-x:auto}
+.annot code{font-family:var(--mono);font-size:.82rem;color:#DCE4EC;display:block;white-space:pre;line-height:1.9}
+.annot .p1{color:#E9B949}.annot .p2{color:#7FC7E8}.annot .p3{color:#9FD4C4}
+.annot .p4{color:#E58F8F}.annot .p5{color:#C9A6E0}
+.annotkey{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin-top:.7rem;font-family:var(--mono);font-size:.68rem}
+.annotkey span{color:#8A98A9}
+.annotkey b{font-weight:500}
+
+/* TCP header */
+.tcph{border:1.5px solid var(--ink);border-radius:5px;overflow-x:auto;margin:1rem 0;font-family:var(--mono);font-size:.72rem}
+.tcprow{display:flex;border-top:1px solid var(--rule2);min-width:23rem}
+.tcprow:first-child{border-top:0}
+.tcprow div{flex:1;padding:.42rem .5rem;text-align:center;border-left:1px solid var(--rule2);background:var(--panel)}
+.tcprow div:first-child{border-left:0}
+.tcprow div.flag{flex:0 0 2rem;background:var(--panel2);font-weight:600}
+.tcprow div.flag.syn{background:var(--seal);color:#fff}
+.tcprow div.hd{background:var(--ink);color:#DCE4EC;font-weight:600}
+
+/* steps with GUI */
+.gsteps{counter-reset:g;list-style:none;margin:1rem 0;padding:0}
+.gsteps li{counter-increment:g;position:relative;padding:.55rem 0 .55rem 2.4rem;font-size:.94rem;border-top:1px solid var(--rule)}
+.gsteps li:first-child{border-top:0}
+.gsteps li::before{content:counter(g);position:absolute;left:0;top:.6rem;width:1.55rem;height:1.55rem;
+  border-radius:4px;background:var(--custody);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-family:var(--mono);font-size:.75rem;font-weight:600}
+.gsteps li .path{font-family:var(--mono);font-size:.8rem;background:var(--panel3);padding:.08em .4em;border-radius:3px}
+
+
+/* ================= SUB-HEADING SYSTEM ================= */
+.sub{border-left:2px solid var(--rule);padding:0 0 0 1.1rem;margin:1.5rem 0}
+.sub:hover{border-left-color:var(--custody2)}
+.subhead{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.45rem}
+.subno{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--custody);
+  background:var(--custodybg);border:1px solid var(--custodyline);border-radius:3px;
+  padding:.12rem .42rem;flex:0 0 auto}
+.subhead h4{font-family:var(--sans);font-weight:700;font-size:1.04rem;letter-spacing:-.01em;
+  margin:0;line-height:1.25;color:var(--ink)}
+.sub > p{font-size:.97rem;margin:0 0 .7rem}
+.eg{background:var(--tagbg);border:1px solid var(--tagline);border-radius:5px;
+  padding:.6rem .8rem;font-size:.92rem;margin:.6rem 0 0}
+.eg > span{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tag);font-weight:600;display:block;margin-bottom:.25rem}
+.eg p{margin:0}
+.eg p + p{margin-top:.4rem}
+
+/* topic map */
+.tmap{background:var(--panel);border:1px solid var(--rule);border-radius:8px;
+  padding:1.15rem 1.3rem;margin:1.4rem 0}
+.tmap h4{font-family:var(--mono);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink3);font-weight:500;margin:0 0 .8rem}
+.tmap ol{list-style:none;margin:0;padding:0;counter-reset:tm}
+.tmap > ol > li{margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--rule)}
+.tmap > ol > li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.tmap a.tl{font-family:var(--sans);font-weight:700;font-size:.95rem;color:var(--ink);
+  text-decoration:none;display:inline-block}
+.tmap a.tl:hover{color:var(--custody);text-decoration:underline}
+.tmap a.tl .tn{font-family:var(--mono);font-size:.72rem;color:var(--custody2);margin-right:.45rem}
+.tmap ul{list-style:none;margin:.35rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem .5rem}
+.tmap ul li{font-size:.82rem;color:var(--ink2);background:var(--panel2);
+  border:1px solid var(--rule);border-radius:3px;padding:.16rem .48rem}
+.tmap ul li b{font-family:var(--mono);font-size:.7rem;color:var(--custody2);font-weight:500;margin-right:.25rem}
+
+/* part intro list */
+.partlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:1.1rem 0}
+.partlist a{display:block;background:var(--panel);border:1px solid var(--rule);border-radius:5px;
+  padding:.6rem .75rem;text-decoration:none;color:var(--ink);font-family:var(--sans);font-size:.88rem;font-weight:600}
+.partlist a:hover{border-color:var(--custody2);color:var(--custody)}
+.partlist a span{font-family:var(--mono);font-size:.7rem;color:var(--custody2);display:block;font-weight:500}
+.partlist a small{display:block;font-family:var(--sans);font-size:.75rem;font-weight:400;color:var(--ink3);margin-top:.2rem}
+
+/* ===== shared components ===== */
+/* flow diagram */
+.flow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:stretch;margin:1.1rem 0}
+.fstep{flex:1 1 8rem;background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:.65rem .7rem;position:relative}
+.fstep .fn{font-family:var(--mono);font-size:.6rem;color:var(--custody2);letter-spacing:.1em}
+.fstep b{display:block;font-family:var(--sans);font-size:.86rem;font-weight:700;margin:.2rem 0 .18rem;line-height:1.2}
+.fstep span{font-size:.8rem;color:var(--ink3);line-height:1.35;display:block}
+.fstep--dark{background:var(--ink);border-color:var(--ink)}
+.fstep--dark b{color:#fff}.fstep--dark span{color:#AEBCCB}.fstep--dark .fn{color:#E9B949}
+/* summary table */
+.sumcard{background:var(--ink);border-radius:8px;padding:1.4rem 1.5rem;margin:1.3rem 0;color:#DCE4EC}
+.sumcard h4{color:#fff;margin-top:0}
+.sumrow{display:grid;grid-template-columns:1.5rem 11rem 1fr;gap:.7rem;padding:.6rem 0;border-top:1px solid #232C38;align-items:baseline}
+.sumrow:first-of-type{border-top:0}
+.sumrow .sn{font-family:var(--mono);font-size:.7rem;color:#E9B949}
+.sumrow .st{font-family:var(--sans);font-weight:600;font-size:.86rem;color:#E9B949}
+.sumrow .sd{font-size:.88rem;color:#BCC9D6;line-height:1.45}
+@media (max-width:700px){.sumrow{grid-template-columns:1.5rem 1fr}.sumrow .sd{grid-column:2}}
+/* footer */
+.foot{margin:5rem calc(-1*clamp(1rem,3.2vw,3rem)) 0;background:var(--ink);color:#A2B0C0;padding:2.4rem clamp(1rem,3.2vw,3rem)}
+.foot-in{max-width:900px;margin:0 auto;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;line-height:1.8}
+.foot b{color:#DCE4EC;font-weight:500}
+/* print */
+@media print{
+  .rail,.mobar,.progress,.cocbtn,.btn,.quiz{display:none!important}
+  .shell{grid-template-columns:1fr}
+  body{background:#fff;font-size:11pt}
+  .hero,.foot{background:#fff;color:#000;margin:0;padding:0 0 1rem}
+  .hero h1{color:#000}.hero .lede{color:#333}
+  .topic{break-inside:avoid;page-break-inside:avoid}
+  .volitem .why{display:block!important}
+}
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);transform:translateX(-102%);transition:transform .28s ease;box-shadow:0 0 60px rgba(0,0,0,.4)}
+  .rail.open{transform:none}
+  .mobar{display:flex}
+  .scrim{position:fixed;inset:0;background:rgba(6,10,15,.55);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.on{opacity:1;pointer-events:auto}
+}
+
+/* ===== HCI palette: overrides the shared base tokens ===== */
+:root{
+  --paper:#EEF1F4; --panel:#FFFFFF; --panel2:#F5F8FA; --panel3:#E2E8EE;
+  --ink:#111A24; --ink2:#36434F; --ink3:#5B6773;
+  --rule:#D3DAE1; --rule2:#BDC7D1;
+  /* "custody" slot drives links, sub-numbers and the primary accent */
+  --custody:#1A5E7A; --custody2:#2A7F9E; --custodybg:#E6F1F5; --custodyline:#BBD9E4;
+  /* "seal" slot drives pitfalls and errors */
+  --seal:#A32B1E; --sealbg:#FBEDEB; --sealline:#E9C7C2;
+  /* "verify" slot drives principles and good practice */
+  --verify:#0B6B55; --verifybg:#E6F3EF; --verifyline:#B4DACE;
+  /* "tag" slot drives exam pointers and worked examples */
+  --tag:#8A5A06; --tagbg:#FCF2DE; --tagline:#E8D3A4;
+}
+.hero h1 em{color:#5CC8DF}
+.filebar .stamp{background:#5CC8DF;color:#0A1218}
+.railseal .dot{background:#2FA2C4;box-shadow:0 0 0 3px rgba(47,162,196,.18)}
+.railseal .txt{color:#67C6DE}
+.chain li.here > a::before{background:#5CC8DF;border-color:#5CC8DF}
+.chain li.here > a .n{color:#5CC8DF}
+.chain li.seen > a::before{background:#2A6E89;border-color:#35839F}
+.progress{background:#5CC8DF}
+.tlstep:nth-child(1){border-top-color:#5CC8DF}
+.tlstep:nth-child(1)::before{background:#5CC8DF}
+.tltime{color:#5CC8DF}
+.card--dark h5{color:#5CC8DF}
+.sn,.st{color:#5CC8DF}
+.partbreak .pk{color:var(--custody)}
+.pull{border-left-color:var(--custody2)}
+/* The shared stylesheet sets unchecked mock-up labels to #8A96A4, which is
+   2.67:1 on the pane background and fails WCAG AA. These represent unchecked
+   options, not disabled controls, so they are content and must pass. */
+.chk.off{color:#5B6773}
+/* The shared stylesheet styles <b> inside a .fstep; this content uses
+   <strong>, so on the dark variant the title inherited the body ink and
+   rendered black on black. Give <strong> the same treatment. */
+.fstep strong{display:block;font-family:var(--sans);font-size:.86rem;font-weight:700;
+  margin:.2rem 0 .18rem;line-height:1.2}
+.fstep--dark strong{color:#fff}
+.fstep--dark .fn{color:#5CC8DF}
+/* Wide tables scroll inside their wrapper rather than widening the page. */
+.tblwrap .tbl{margin:0}
+
+/* ===== channel strip: the human's input-output channels ===== */
+.chan{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.2rem 0}
+@media (max-width:760px){.chan{grid-template-columns:1fr}}
+.chanbox{background:var(--panel);border:1px solid var(--rule);border-radius:6px;
+  padding:.9rem 1rem;border-top:3px solid var(--custody2)}
+.chanbox h5{font-size:.95rem;margin-bottom:.3rem}
+.chanbox p{font-size:.9rem;color:var(--ink2);margin:0 0 .5rem}
+.chanbox .fig{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;
+  color:var(--custody);background:var(--custodybg);border:1px solid var(--custodyline);
+  border-radius:2px;padding:.18rem .45rem;display:inline-block}
+
+/* ===== a principle / heuristic grid ===== */
+.heur{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:1.1rem 0}
+@media (max-width:760px){.heur{grid-template-columns:1fr}}
+.heuritem{background:var(--panel);border:1px solid var(--rule);border-radius:5px;
+  padding:.7rem .85rem;display:flex;gap:.65rem;align-items:flex-start}
+.heuritem .hn{font-family:var(--mono);font-size:.7rem;font-weight:600;color:var(--custody);
+  background:var(--custodybg);border:1px solid var(--custodyline);border-radius:3px;
+  padding:.12rem .4rem;flex:0 0 auto}
+.heuritem b{font-family:var(--sans);font-size:.88rem;display:block;margin-bottom:.15rem}
+.heuritem span{font-size:.86rem;color:var(--ink2);line-height:1.45}
+
+/* ===== good / bad side-by-side ===== */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+.vsbox{border-radius:6px;padding:.85rem .95rem;border:1px solid}
+.vsbox.bad{background:var(--sealbg);border-color:var(--sealline)}
+.vsbox.good{background:var(--verifybg);border-color:var(--verifyline)}
+.vsbox .vk{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  text-transform:uppercase;font-weight:600;display:block;margin-bottom:.4rem}
+.vsbox.bad .vk{color:var(--seal)}
+.vsbox.good .vk{color:var(--verify)}
+
+/* ===== cycle diagram (execution / evaluation) ===== */
+.cycle{background:var(--ink);border-radius:8px;padding:1.2rem 1.3rem;margin:1.3rem 0;color:#CBD6E1}
+.cycle h5{color:#5CC8DF;margin-bottom:.8rem}
+.cyrow{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;padding:.5rem 0;
+  border-top:1px solid #222C38;align-items:baseline}
+.cyrow:first-of-type{border-top:0}
+.cyn{font-family:var(--mono);font-size:.72rem;color:#5CC8DF}
+.cyt{font-size:.9rem;line-height:1.5;color:#BFCCD9}
+.cyt b{color:#E6EDF4;font-weight:600}
+.gulf{margin:.8rem 0 0;padding:.6rem .8rem;background:#1A2430;border-left:3px solid #5CC8DF;
+  border-radius:0 4px 4px 0;font-size:.87rem;color:#BFCCD9}
+
+/* ===== a widget demo strip ===== */
+.wdemo{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.7rem 0;
+  padding:.7rem .8rem;background:var(--panel2);border:1px solid var(--rule);border-radius:5px}
+.wdemo label{font-size:.8rem;color:var(--ink2);font-family:var(--sans)}
+.inp{font-family:var(--sans);font-size:.78rem;padding:.3rem .5rem;border:1px solid #9AA6B4;
+  border-radius:3px;background:#fff;color:#25303C;min-width:7rem}
+
+/* ===================== interactive demonstration ===================== */
+.demo{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--custody2);
+  border-radius:6px;padding:1rem 1.1rem 1.1rem;margin:1.3rem 0}
+.demo-h{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.2rem}
+.demo-k{font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;color:#fff;background:var(--custody);border-radius:3px;padding:.2rem .45rem}
+.demo-h b{font-family:var(--sans);font-size:1rem;font-weight:700;color:var(--ink)}
+.demo-sub{font-size:.86rem;color:var(--ink2);margin:.25rem 0 .75rem}
+.demo-stage{background:var(--panel2);border:1px solid var(--rule);border-radius:5px;
+  padding:.9rem 1rem;margin:.5rem 0}
+.demo-ctl{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.6rem 0 .2rem}
+.demo-ctl label{font-size:.8rem;color:var(--ink2);font-family:var(--sans)}
+.demo-out{font-family:var(--mono);font-size:.78rem;color:var(--ink);background:#fff;
+  border:1px solid var(--rule);border-radius:4px;padding:.5rem .65rem;margin-top:.55rem;
+  min-height:1.3rem;line-height:1.55}
+.demo-out .hi{color:var(--custody);font-weight:600}
+.demo-out .ok{color:var(--verify);font-weight:600}
+.demo-out .no{color:var(--seal);font-weight:600}
+.demo-note{font-size:.86rem;color:var(--ink2);margin:.7rem 0 0;padding-top:.6rem;
+  border-top:1px dashed var(--rule2)}
+.demo-note b{color:var(--ink)}
+
+.dbtn{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--ink);
+  background:#fff;border:1px solid var(--rule2);border-radius:4px;padding:.38rem .7rem;
+  cursor:pointer;transition:background .15s,border-color .15s}
+.dbtn:hover{background:var(--custodybg);border-color:var(--custodyline)}
+.dbtn:focus-visible,.dtog:focus-visible,.dsel:focus-visible,.dnum:focus-visible,
+.hotspot:focus-visible,.target:focus-visible{outline:3px solid var(--custody2);outline-offset:2px}
+.dbtn.pri{background:var(--custody);border-color:var(--custody);color:#fff}
+.dbtn.pri:hover{background:var(--custody2)}
+.dbtn[aria-pressed="true"]{background:var(--custody);border-color:var(--custody);color:#fff}
+.dbtn:disabled{opacity:.5;cursor:not-allowed}
+.dsel,.dnum{font-family:var(--sans);font-size:.82rem;padding:.35rem .5rem;border:1px solid var(--rule2);
+  border-radius:4px;background:#fff;color:var(--ink)}
+.dnum{width:4.5rem}
+
+/* toggle switch with a text state, never colour alone */
+.dtog{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--sans);font-size:.82rem;
+  font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--rule2);
+  border-radius:999px;padding:.3rem .75rem .3rem .4rem;cursor:pointer}
+.dtog i{width:1.6rem;height:.9rem;border-radius:999px;background:#B6C0CB;position:relative;
+  transition:background .18s;flex:0 0 auto}
+.dtog i::after{content:"";position:absolute;top:.1rem;left:.1rem;width:.7rem;height:.7rem;
+  border-radius:50%;background:#fff;transition:transform .18s}
+.dtog[aria-pressed="true"]{border-color:var(--custody);background:var(--custodybg)}
+.dtog[aria-pressed="true"] i{background:var(--custody)}
+.dtog[aria-pressed="true"] i::after{transform:translateX(.7rem)}
+
+@media (prefers-reduced-motion:reduce){
+  .dtog i,.dtog i::after,.dbtn{transition:none}
+  .demo *{animation:none!important}
+}
+
+/* GOMS */
+.gomsrow{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.3rem 0}
+.gomscard{flex:1 1 13rem;background:#fff;border:1px solid var(--rule);border-radius:5px;
+  padding:.65rem .75rem;transition:border-color .2s,background .2s}
+.gomscard.win{border-color:var(--verify);background:var(--verifybg)}
+.gomscard b{display:block;font-size:.86rem;margin-bottom:.2rem}
+.gomscard code{font-family:var(--mono);font-size:.76rem;color:var(--ink2);display:block;
+  line-height:1.6}
+
+/* KLM */
+.klmseq{display:flex;flex-wrap:wrap;gap:.3rem;min-height:2.2rem;background:#fff;
+  border:1px solid var(--rule);border-radius:4px;padding:.45rem}
+.op{font-family:var(--mono);font-size:.78rem;font-weight:600;border-radius:3px;padding:.18rem .42rem;
+  border:1px solid var(--custodyline);background:var(--custodybg);color:var(--custody)}
+.op.h{border-color:var(--tagline);background:var(--tagbg);color:var(--tag)}
+.op.m{border-color:var(--sealline);background:var(--sealbg);color:var(--seal)}
+.klmtot{font-family:var(--mono);font-size:1.15rem;font-weight:600;color:var(--ink)}
+
+/* Buxton three-state */
+.bx{display:flex;gap:.5rem;flex-wrap:wrap;margin:.3rem 0 .6rem}
+.bxs{flex:1 1 9rem;text-align:center;background:#fff;border:2px solid var(--rule);border-radius:6px;
+  padding:.7rem .5rem;transition:border-color .25s,background .25s,transform .25s}
+.bxs.on{border-color:var(--custody);background:var(--custodybg);transform:translateY(-3px)}
+.bxs.dead{opacity:.35;border-style:dashed}
+.bxs b{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--ink3)}
+.bxs span{font-size:.86rem;font-weight:600;color:var(--ink)}
+.bxs small{display:block;font-size:.74rem;color:var(--ink3);margin-top:.2rem}
+
+/* text communication */
+.chat{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:.7rem;min-height:11rem}
+.msg{max-width:78%;padding:.4rem .6rem;border-radius:9px;font-size:.84rem;margin-bottom:.4rem;
+  line-height:1.45}
+.msg.a{background:var(--panel3);color:var(--ink);border-bottom-left-radius:2px}
+.msg.b{background:var(--custody);color:#fff;margin-left:auto;border-bottom-right-radius:2px}
+.msg.cross{outline:2px dashed var(--seal);outline-offset:2px}
+.typing{font-size:.78rem;color:var(--ink3);font-style:italic;min-height:1.2rem}
+
+/* hyperspace */
+.hsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+@media (max-width:520px){.hsgrid{grid-template-columns:repeat(2,1fr)}}
+.hsnode{background:#fff;border:1px solid var(--rule2);border-radius:5px;padding:.55rem .4rem;
+  font-size:.8rem;text-align:center;cursor:pointer;font-family:var(--sans);color:var(--ink)}
+.hsnode:hover{background:var(--custodybg);border-color:var(--custodyline)}
+.hsnode:focus-visible{outline:3px solid var(--custody2);outline-offset:2px}
+.hsnode.here{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hsnode.seen{border-style:dashed;color:var(--ink3)}
+.crumbs{font-family:var(--mono);font-size:.72rem;color:var(--custody);min-height:1.3rem;
+  margin-bottom:.5rem;display:none;word-break:break-word}
+.crumbs.on{display:block}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="prog"></div>
+<div class="mobar">
+  <b>Unit III &middot; HCI</b> <small>Chapters 12, 13, 14, 21</small>
+  <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="rail">Contents</button>
+</div>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Contents">
+    <div class="railhead">
+      <div class="railkick">Unit III &middot; HCI</div>
+      <div class="railtitle">Models and Theories</div>
+      <div class="railsub">Chapters 12, 13, 14, 21</div>
+      <div class="railseal"><span class="dot"></span><span class="txt" id="sealtxt">0 topics</span></div>
+    </div>
+    <div class="railscroll">
+      <div class="railpart" style="padding-left:0;margin-top:0">
+        <a href="../index.html" style="color:#8595A6;text-decoration:none">&larr; All units</a>
+      </div>
+      <div class="railpart">Part 1 — Cognitive models</div>
+<ul class="chain">
+<li><a href="#t01"><span class="n">1</span><span>Goal and task hierarchies</span></a></li>
+<li><a href="#t02"><span class="n">2</span><span>Linguistic models</span></a></li>
+<li><a href="#t03"><span class="n">3</span><span>Physical and device models</span></a></li>
+<li><a href="#t04"><span class="n">4</span><span>Cognitive architectures</span></a></li>
+</ul>
+<div class="railpart">Part 2 — Socio-organizational</div>
+<ul class="chain">
+<li><a href="#t05"><span class="n">5</span><span>Organizational issues</span></a></li>
+<li><a href="#t06"><span class="n">6</span><span>Stakeholders</span></a></li>
+<li><a href="#t07"><span class="n">7</span><span>Socio-technical models</span></a></li>
+<li><a href="#t08"><span class="n">8</span><span>Participatory design, ethnography</span></a></li>
+</ul>
+<div class="railpart">Part 3 — Communication &amp; collaboration</div>
+<ul class="chain">
+<li><a href="#t09"><span class="n">9</span><span>Face-to-face communication</span></a></li>
+<li><a href="#t10"><span class="n">10</span><span>Conversation</span></a></li>
+<li><a href="#t11"><span class="n">11</span><span>Text-based communication</span></a></li>
+<li><a href="#t12"><span class="n">12</span><span>Group working</span></a></li>
+</ul>
+<div class="railpart">Part 4 — Hypertext, multimedia, web</div>
+<ul class="chain">
+<li><a href="#t13"><span class="n">13</span><span>Understanding hypertext</span></a></li>
+<li><a href="#t14"><span class="n">14</span><span>Multimedia and finding things</span></a></li>
+<li><a href="#t15"><span class="n">15</span><span>The World Wide Web</span></a></li>
+</ul>
+<div class="railpart">Close</div>
+<ul class="chain">
+<li><a href="#summary"><span class="n">&#9632;</span><span>Full sub-heading outline</span></a></li>
+</ul>
+    </div>
+  </nav>
+  <main class="main" id="main">
+    <div class="wrap">
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="filebar">
+      <span class="stamp">Unit III</span>
+      <span>20CS32025 &middot; Human Computer Interaction</span>
+      <span>AR22 &middot; B.Tech CSE (DS)</span>
+      <span>CO1 &middot; CO4</span>
+    </div>
+    <h1>You cannot test every design.<br><em>So model the ones you cannot build.</em></h1>
+    <p class="lede">Evaluation tells you about the system you have. A model tells you about the one
+    you are considering &mdash; before it exists, and without users. Unit III is four kinds of model:
+    of the single user's cognition, of the organisation the system lands in, of the people
+    communicating through it, and of the linked information space the web turned out to be.</p>
+    <div class="herometa">
+      <span class="pill">Chapters 12, 13, 14, 21</span>
+      <span class="pill">15 topics</span>
+      <span class="pill">Cognition &middot; Organisation &middot; Collaboration &middot; Hypertext</span>
+    </div>
+    <div class="tl">
+      <h2>Four scales, one unit</h2>
+      <div class="tlgrid">
+        <div class="tlstep"><span class="tltime">One mind</span>
+          <span class="tltxt">Cognitive models &mdash; predicting performance by calculation</span></div>
+        <div class="tlstep"><span class="tltime">One workplace</span>
+          <span class="tltxt">Why good systems fail in real organisations</span></div>
+        <div class="tlstep"><span class="tltime">Two people</span>
+          <span class="tltxt">What conversation needs, and what text strips out</span></div>
+        <div class="tlstep"><span class="tltime">A group</span>
+          <span class="tltxt">Working together through a system</span></div>
+        <div class="tlstep"><span class="tltime">Everyone</span>
+          <span class="tltxt">Hypertext, multimedia and the web</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<div class="partbreak">
+  <div class="pk">Part 1</div>
+  <h2>Cognitive models</h2>
+  <p>A cognitive model represents the user of an interactive system &mdash; what they know, what they
+  intend, and how they process. The useful ones are the ones that let you <em>calculate</em> an
+  answer about a design you have not built.</p>
+</div>
+
+<section class="topic" id="t01">
+  <div class="exhibit"><span class="exno">1</span><span class="exsrc">Dix ch.12.2 &middot; Goal and task hierarchies</span></div>
+  <h3>Goal and task hierarchies</h3>
+  <p class="lede">These models treat the user's mind as working the way a problem is structured:
+  a goal divided into sub-goals, divided again, until the bottom of the tree is a concrete action.
+  The mental activity being modelled is <strong>divide and conquer</strong>.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">1.1</span><h4>GOMS</h4></div>
+    <p>GOMS (Card, Moran and Newell) names its four parts in its acronym:</p>
+    <div class="heur">
+      <div class="heuritem"><span class="hn">G</span><span><b>Goals</b>
+        What the user wants to achieve &mdash; stated in the user's terms. Goals have
+        sub-goals.</span></div>
+      <div class="heuritem"><span class="hn">O</span><span><b>Operators</b>
+        The basic actions available &mdash; press a key, move the mouse, read a line. The lowest
+        level the model goes to.</span></div>
+      <div class="heuritem"><span class="hn">M</span><span><b>Methods</b>
+        Sequences of sub-goals and operators that accomplish a goal. There may be several for the
+        same goal.</span></div>
+      <div class="heuritem"><span class="hn">S</span><span><b>Selection rules</b>
+        How the user chooses between competing methods &mdash; usually learned from experience, and
+        stated as an if&ndash;then rule.</span></div>
+    </div>
+    <div class="eg"><strong>Worked example &mdash; closing a window.</strong><br>
+    <strong>Goal:</strong> CLOSE-WINDOW<br>
+    <strong>Method 1:</strong> move mouse to the close box &rarr; click<br>
+    <strong>Method 2:</strong> press <span class="mono">Alt+F4</span><br>
+    <strong>Selection rule:</strong> if the hand is already on the keyboard, use Method 2; otherwise
+    use Method 1.<br>
+    This is exactly why an interface should offer both. GOMS makes the "offer accelerators" heuristic
+    from Unit II a structural statement rather than an opinion.</div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">1.2</span><h4>Cognitive Complexity Theory (CCT)</h4></div>
+    <p>CCT (Kieras and Polson) extends GOMS with more rigour, and models <em>two</em> things in
+    parallel:</p>
+    <ul class="clean">
+      <li><strong>The user's knowledge</strong>, written as <strong>production rules</strong> of the
+      form <span class="mono">IF &lt;condition&gt; THEN &lt;action&gt;</span>, organised by goal.</li>
+      <li><strong>The device</strong>, described separately as a generalised transition network.</li>
+    </ul>
+    <p>Because the user's knowledge is written as explicit rules, CCT gives two things GOMS does not.
+    The <strong>number of rules</strong> is a measure of how much must be learned &mdash; so it
+    predicts <em>learning time</em>. And comparing the rule sets for two tasks shows how much
+    <strong>transfers</strong> between them, which predicts whether consistency has actually been
+    achieved.</p>
+    <div class="exam"><b>Exam</b><span>Be able to distinguish them in one line: GOMS predicts
+    <em>execution</em> for an expert; CCT additionally predicts <em>learning</em> and
+    <em>transfer</em>, because it writes the knowledge down as rules.</span></div>
+  </div>
+
+
+  <div class="demo" data-demo="goms">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>GOMS — the selection rule in action</b></div>
+    <p class="demo-sub">One goal, two methods. Say where the user’s hand already is and watch the rule choose.</p>
+    <div class="demo-ctl">
+      <span style="font-size:.82rem;color:#36434F">The hand is already on the</span>
+      <button class="dbtn" data-hand="mouse">mouse</button>
+      <button class="dbtn" data-hand="keyboard">keyboard</button>
+    </div>
+    <div class="demo-stage">
+      <p style="font-family:var(--mono);font-size:.74rem;letter-spacing:.09em;color:#1A5E7A;
+         margin:0 0 .5rem">GOAL: CLOSE-WINDOW</p>
+      <div class="gomsrow">
+        <div class="gomscard"><b>Method 1 — pointing</b>
+          <code>P  point to the close box<br>B  click</code></div>
+        <div class="gomscard"><b>Method 2 — keyboard</b>
+          <code>K  Alt<br>K  F4</code></div>
+      </div>
+    </div>
+    <div class="demo-out"></div>
+    <p class="demo-note"><b>What to notice.</b> The <b>selection rule</b> is the S in GOMS, and it is why a well-designed interface offers both routes. Neither method is better in the abstract &mdash; what decides is where the user&rsquo;s hands already are.</p>
+  </div>
+</section>
+
+<section class="topic" id="t02">
+  <div class="exhibit"><span class="exno">2</span><span class="exsrc">Dix ch.12.3&ndash;12.4 &middot; Linguistic models</span></div>
+  <h3>Linguistic models</h3>
+  <p class="lede">A different claim: that the user&ndash;system dialogue is a kind of
+  <em>language</em>, so the grammar of that language tells you something about the difficulty of
+  using it.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">2.1</span><h4>BNF &mdash; Backus&ndash;Naur Form</h4></div>
+    <p>Reeling's use of BNF describes the dialogue purely from the <em>system's</em> side, as a
+    grammar of the actions the user may perform.</p>
+    <div class="annot"><code>draw line  ::=  select line + choose points + last point
+select line ::=  position mouse + CLICK-MOUSE
+choose points ::= choose one | choose one + choose points
+choose one ::= position mouse + CLICK-MOUSE</code></div>
+    <p>The measure that falls out is the <strong>number of rules and the length of the right-hand
+    sides</strong> &mdash; taken as a proxy for complexity. The weakness is the one you would expect:
+    BNF describes syntax only. Two dialogues with identical grammars can differ completely in how
+    sensible they feel, because meaning is not in the grammar.</p>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">2.2</span><h4>TAG &mdash; Task&ndash;Action Grammar</h4></div>
+    <p>TAG (Payne and Green) was written to fix exactly that weakness. It adds
+    <strong>parameterised grammar rules</strong> so that family resemblances between commands become
+    visible, and consistency can be measured rather than asserted.</p>
+    <div class="vs">
+      <div class="vsbox good"><span class="vk">Consistent &mdash; TAG sees one rule</span>
+        <p style="margin:0"><span class="mono">copy file1 file2</span><br>
+        <span class="mono">move file1 file2</span><br>
+        <span class="mono">link file1 file2</span><br>
+        One parameterised rule covers all three; learning one teaches the others.</p></div>
+      <div class="vsbox bad"><span class="vk">Inconsistent &mdash; TAG sees three rules</span>
+        <p style="margin:0"><span class="mono">copy file1 file2</span><br>
+        <span class="mono">move file2 file1</span><br>
+        <span class="mono">link -t file2 file1</span><br>
+        Argument order and syntax vary; each must be learned separately.</p></div>
+    </div>
+    <p>Both grammars count only the number of rules, so both share a blind spot: they measure the
+    <em>form</em> of the dialogue and say nothing about whether it fits the task.</p>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">2.3</span><h4>The challenge of display-based systems</h4></div>
+    <p>Dix flags a real limitation of all the models above. They were conceived for command-driven
+    systems, where the user's knowledge is in their head and the action is a command. In a
+    <strong>display-based</strong> system much of the knowledge is <em>in the world</em> &mdash; on
+    the screen, available to be looked at &mdash; and the user's behaviour becomes opportunistic
+    rather than planned. A model that assumes a pre-formed plan will mispredict a user who is
+    scanning the screen for an idea.</p>
+  </div>
+
+
+  <div class="demo" data-demo="tag">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>TAG — consistency you can count</b></div>
+    <p class="demo-sub">Three commands, two ways of designing them. Count the rules a user has to learn.</p>
+    <div class="demo-ctl">
+      <button class="dtog" aria-pressed="false"><i></i>Make the command set inconsistent</button>
+    </div>
+    <div class="demo-stage"><div class="tagset"></div></div>
+    <div class="demo-out"></div>
+    <p class="demo-note"><b>What to notice.</b> BNF would count both versions as roughly the same size, because it only sees syntax. <b>TAG adds parameterised rules</b>, so the family resemblance becomes visible and consistency turns into a number you can compare.</p>
+  </div>
+</section>
+
+<section class="topic" id="t03">
+  <div class="exhibit"><span class="exno">3</span><span class="exsrc">Dix ch.12.5 &middot; Physical and device models</span></div>
+  <h3>Physical and device models</h3>
+  <p class="lede">Where the previous models deal with knowledge, these deal with the body &mdash; and
+  they are the ones that produce an actual number.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">3.1</span><h4>The Keystroke-Level Model (KLM)</h4></div>
+    <p>KLM predicts how long an <strong>expert</strong> will take to perform a task
+    <strong>without error</strong>, by breaking it into standard physical operators and adding up
+    their times.</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Operator</th><th>Meaning</th><th>Typical time</th></tr>
+      <tr><td><span class="mono">K</span></td><td>Keystroke or button press</td><td>0.12&ndash;1.20 s, about <strong>0.2 s</strong> for an average typist</td></tr>
+      <tr><td><span class="mono">B</span></td><td>Press or release a mouse button</td><td>0.1 s</td></tr>
+      <tr><td><span class="mono">P</span></td><td>Point with the mouse to a target</td><td><strong>1.1 s</strong> (from Fitts' Law &mdash; Unit I)</td></tr>
+      <tr><td><span class="mono">H</span></td><td>Home hands between keyboard and mouse</td><td><strong>0.4 s</strong></td></tr>
+      <tr><td><span class="mono">D</span></td><td>Draw a line segment</td><td>depends on length</td></tr>
+      <tr><td><span class="mono">M</span></td><td>Mentally prepare for the next step</td><td><strong>1.35 s</strong></td></tr>
+      <tr><td><span class="mono">R</span></td><td>System response &mdash; the user waits</td><td>system dependent</td></tr>
+    </table></div>
+    <div class="eg"><strong>Worked example &mdash; two ways to delete a word.</strong><br>
+    <strong>Method A, mouse:</strong> home to mouse <span class="mono">H</span> + point
+    <span class="mono">P</span> + double-click <span class="mono">BB</span> + home to keyboard
+    <span class="mono">H</span> + press Delete <span class="mono">K</span><br>
+    &rarr; 0.4 + 1.1 + 0.2 + 0.4 + 0.2 = <strong>2.3 s</strong><br><br>
+    <strong>Method B, keyboard:</strong> <span class="mono">Ctrl+Backspace</span> &mdash; two
+    keystrokes <span class="mono">KK</span> &rarr; <strong>0.4 s</strong><br><br>
+    The keyboard route is roughly five times faster, and the whole difference is the two
+    <span class="mono">H</span> operators &mdash; moving the hand between devices. That is the
+    quantitative case for keyboard shortcuts, obtained without building anything.</div>
+    <div class="note note--risk"><span class="nk">What KLM cannot tell you</span>
+    <p>It models an expert making no errors. It says nothing about learnability, nothing about
+    novices, and nothing about whether the user can work out what to do at all. A design can win on
+    KLM and still be unusable &mdash; which is precisely why this unit sits beside Unit II's
+    evaluation methods rather than replacing them.</p></div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">3.2</span><h4>Buxton's three-state model</h4></div>
+    <p>A small, elegant model of pointing devices. Every such device moves between three states, and
+    which states a device supports determines what interaction techniques are possible on it.</p>
+    <div class="cycle">
+      <h5>The three states</h5>
+      <div class="cyrow"><span class="cyn">0</span><span class="cyt"><b>Out of range</b> &mdash; the
+      device is not being sensed. A stylus lifted off the tablet.</span></div>
+      <div class="cyrow"><span class="cyn">1</span><span class="cyt"><b>Tracking</b> &mdash; motion
+      moves the cursor, but nothing is selected. A mouse moved with no button down.</span></div>
+      <div class="cyrow"><span class="cyn">2</span><span class="cyt"><b>Dragging</b> &mdash; motion
+      moves the object. A mouse moved with the button held down.</span></div>
+      <div class="gulf"><strong>Why it matters.</strong> A mouse supports states 1 and 2, so it can
+      hover <em>and</em> drag. A basic touchscreen has no state 1 &mdash; a finger is either touching
+      or absent &mdash; so <strong>there is no hover</strong>. Every tooltip and rollover menu that
+      depends on hovering simply does not exist on touch. The model predicts that failure before any
+      code is written.</div>
+    </div>
+  </div>
+
+
+  <div class="demo" data-demo="klm">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>Keystroke-Level Model — predict the time before you build</b></div>
+    <p class="demo-sub">Build a method out of operators, or load the two below and compare them.</p>
+    <div class="demo-ctl">
+      <button class="dbtn" data-op="K">K &middot; keystroke 0.2</button>
+      <button class="dbtn" data-op="B">B &middot; button 0.1</button>
+      <button class="dbtn" data-op="P">P &middot; point 1.1</button>
+      <button class="dbtn" data-op="H">H &middot; home hands 0.4</button>
+      <button class="dbtn" data-op="M">M &middot; mental 1.35</button>
+      <button class="dbtn">Clear</button>
+    </div>
+    <div class="demo-stage">
+      <div class="klmseq"></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:.6rem">
+        <span style="font-size:.8rem;color:#36434F">Predicted time</span>
+        <span class="klmtot">0.00 s</span>
+      </div>
+    </div>
+    <div class="demo-ctl">
+      <button class="dbtn pri" data-load="HPBBHK">Load: delete a word with the mouse</button>
+      <button class="dbtn pri" data-load="KK">Load: delete a word with Ctrl+Backspace</button>
+    </div>
+    <div class="demo-out"></div>
+    <p class="demo-note"><b>What to notice.</b> The mouse method comes to about <b>2.3 s</b> and the keyboard method to <b>0.4 s</b>, and almost the whole difference is the two <b>H</b> operators &mdash; moving the hand between devices. That is the quantitative case for keyboard shortcuts, obtained without building anything. Remember what it cannot tell you: this is an expert making no errors.</p>
+  </div>
+
+  <div class="demo" data-demo="buxton">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>Buxton's three-state model — why touchscreens have no hover</b></div>
+    <p class="demo-sub">Drive the same three states with a mouse, then with a touchscreen.</p>
+    <div class="demo-ctl">
+      <label for="bxdev">Device</label>
+      <select class="dsel" id="bxdev">
+        <option value="mouse" selected>Mouse</option>
+        <option value="touch">Touchscreen</option>
+      </select>
+      <button class="dbtn" data-a="touch">Touch down / put hand on mouse</button>
+      <button class="dbtn" data-a="move">Move</button>
+      <button class="dbtn" data-a="press">Press button</button>
+      <button class="dbtn" data-a="release">Release</button>
+      <button class="dbtn" data-a="lift">Lift away</button>
+    </div>
+    <div class="demo-stage">
+      <div class="bx">
+        <div class="bxs"><b>STATE 0</b><span>Out of range</span><small>not being sensed</small></div>
+        <div class="bxs"><b>STATE 1</b><span>Tracking</span><small>cursor moves, nothing selected</small></div>
+        <div class="bxs"><b>STATE 2</b><span>Dragging</span><small>motion moves the object</small></div>
+      </div>
+    </div>
+    <div class="demo-out"></div>
+    <p class="demo-note"><b>What to notice.</b> A mouse supports all three states, so it can hover <i>and</i> drag. A basic touchscreen has <b>no state 1</b> &mdash; a finger is either touching or absent. Every tooltip and rollover menu that depends on hovering simply does not exist on touch, and the model predicts that before a line of code is written.</p>
+  </div>
+</section>
+
+<section class="topic" id="t04">
+  <div class="exhibit"><span class="exno">4</span><span class="exsrc">Dix ch.12.6 &middot; Cognitive architectures</span></div>
+  <h3>Cognitive architectures</h3>
+  <p class="lede">The models so far describe behaviour. An architecture tries to describe the
+  underlying machinery the behaviour runs on.</p>
+  <ul class="clean">
+    <li><strong>The Model Human Processor</strong> &mdash; the user as three interacting subsystems:
+    perceptual, motor and cognitive, each with its own memory and its own cycle time. The ancestor of
+    the models in this chapter.</li>
+    <li><strong>ICS &mdash; Interacting Cognitive Subsystems</strong> (Barnard). Nine subsystems,
+    each with its own memory, exchanging information in specific codes. Rather than modelling the
+    task, ICS explains <em>why</em> some interfaces are hard: it accounts for the limits on
+    processing, and so for the behaviour that other models simply assume.</li>
+    <li><strong>The problem space model</strong> &mdash; from Unit I, now applied: rational behaviour
+    is search through a space of states, and the architecture supplies the operators.</li>
+    <li><strong>Display-based and opportunistic behaviour</strong> &mdash; the architecture has to
+    account for a user whose next move is suggested by the screen rather than planned in advance.</li>
+  </ul>
+  <div class="exam"><b>Exam</b><span>Cognitive architectures are usually a short question. Know that
+  an architecture models the <em>machinery</em>, not the task, and be able to name ICS and the Model
+  Human Processor with one line each.</span></div>
+</section>
+
+<div class="partbreak">
+  <div class="pk">Part 2</div>
+  <h2>Socio-organizational issues and stakeholder requirements</h2>
+  <p>A system that is usable in the laboratory can still fail completely once installed, because it
+  changes who knows what, who does what and who gets the credit. These are not technical faults, and
+  no amount of interface polish fixes them.</p>
+</div>
+
+<section class="topic" id="t05">
+  <div class="exhibit"><span class="exno">5</span><span class="exsrc">Dix ch.13.2 &middot; Organizational issues</span></div>
+  <h3>Organizational issues</h3>
+  <p class="lede">Dix sets these out as the recognised reasons that technically sound systems are
+  rejected by the organisations that bought them. Each is worth knowing by name.</p>
+
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>Issue</th><th>What goes wrong</th></tr>
+    <tr><td>Cooperation or conflict?</td><td>Groupware assumes people want to cooperate. Where
+      individuals compete &mdash; for promotion, for targets &mdash; a shared system becomes a
+      weapon or is quietly ignored.</td></tr>
+    <tr><td>Changing power structures</td><td>A new system redistributes information, and
+      information is power. Someone's informal authority &mdash; the person who <em>knew things</em>
+      &mdash; is dissolved, and they resist.</td></tr>
+    <tr><td>The invisible worker</td><td>Work done remotely or through a system becomes invisible.
+      Effort that nobody can see goes unrecognised and unrewarded.</td></tr>
+    <tr><td>Who benefits?</td><td>The commonest failure of all: <strong>the person who does the
+      extra work is not the person who gains</strong>. A diary system where secretaries enter the
+      data and managers get the benefit will not be kept up to date.</td></tr>
+    <tr><td>Free rider problem</td><td>Someone takes the benefit of the shared resource without
+      contributing. If enough people reason that way, the shared resource collapses.</td></tr>
+    <tr><td>Critical mass</td><td>A communication system is worthless until enough people use it.
+      Below the threshold, early adopters get nothing and leave &mdash; so it never reaches the
+      threshold.</td></tr>
+    <tr><td>Automating processes &mdash; workflow and BPR</td><td>Automating an existing process
+      cements it, including its faults. Business process re-engineering asks whether the process
+      should exist at all before it is automated.</td></tr>
+    <tr><td>Evaluating the benefits</td><td>The gains are diffuse, long-term and hard to attribute;
+      the costs are immediate and precise. So the business case looks worse than the reality.</td></tr>
+  </table></div>
+  <div class="eg"><strong>Worked example &mdash; "who benefits?" in a college.</strong> A new
+  attendance system asks each lecturer to mark attendance on a phone during class. The lecturers
+  carry the cost &mdash; two minutes of teaching time, every hour. The benefit goes to the
+  administration's reporting. Predictably, entries get made in batches at the end of the week from
+  memory, and the data is worse than the paper register it replaced. The interface was fine; the
+  distribution of effort and benefit was not.</div>
+</section>
+
+<section class="topic" id="t06">
+  <div class="exhibit"><span class="exno">6</span><span class="exsrc">Dix ch.13.3 &middot; Stakeholders</span></div>
+  <h3>Capturing requirements: stakeholders</h3>
+  <p class="lede">A <strong>stakeholder</strong> is anyone affected, directly or indirectly, by the
+  success or failure of the system. Identifying them properly is the first step of requirements
+  capture, because a requirement you did not collect is a requirement you will not meet.</p>
+  <div class="heur">
+    <div class="heuritem"><span class="hn">1</span><span><b>Primary</b>
+      Use the system directly. The clerk entering the record, the student enrolling.</span></div>
+    <div class="heuritem"><span class="hn">2</span><span><b>Secondary</b>
+      Do not use it themselves but receive its output. The manager reading the report.</span></div>
+    <div class="heuritem"><span class="hn">3</span><span><b>Tertiary</b>
+      Do not use it and get no output, but are affected by its success or failure. The customer
+      whose complaint it mishandles.</span></div>
+    <div class="heuritem"><span class="hn">4</span><span><b>Facilitating</b>
+      Involved in design, development and maintenance. The development team itself.</span></div>
+  </div>
+  <div class="note note--case"><span class="nk">The rule for conflicts</span>
+  <p>Stakeholders' requirements <em>will</em> conflict &mdash; the clerk wants fewer fields, the
+  manager wants more data. Dix's guidance is to design primarily for the <strong>primary</strong>
+  stakeholders, while meeting the others as far as possible, because the primary users are the ones
+  whose daily work the system either supports or obstructs.</p></div>
+</section>
+
+<section class="topic" id="t07">
+  <div class="exhibit"><span class="exno">7</span><span class="exsrc">Dix ch.13.3 &middot; Socio-technical models</span></div>
+  <h3>Socio-technical models and soft systems</h3>
+  <p class="lede">Socio-technical models exist to capture, in one description, both the
+  <strong>technical</strong> system and the <strong>social</strong> one it is dropped into &mdash;
+  on the view that neither can be designed without the other.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">7.1</span><h4>Three named methods</h4></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Method</th><th>Stands for / does</th></tr>
+      <tr><td>CUSTOM</td><td>A stakeholder-centred method applied at the <em>start</em> of design.
+        Works through six stages, from describing the organisational context to recording each
+        stakeholder's needs and checking them against the proposed system.</td></tr>
+      <tr><td>OSTA</td><td><strong>Open System Task Analysis.</strong> Specifies what happens when a
+        task is performed, and what the system must do to support it &mdash; moving from the task as
+        it is done now to the task with technology in place.</td></tr>
+      <tr><td>USTM / EUSTM</td><td>Developed to give managers a richer understanding of the
+        <em>human and organisational</em> consequences of a proposed system, not just the technical
+        ones.</td></tr>
+    </table></div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">7.2</span><h4>Soft Systems Methodology (SSM)</h4></div>
+    <p>Checkland's SSM differs in emphasis: it does not assume there <em>is</em> a technical solution
+    at all. It treats the situation as a mess of competing viewpoints to be understood before
+    anything is built. Its stages run from recognising the problem, through building a
+    <strong>rich picture</strong> of the situation, to defining <strong>root definitions</strong> of
+    relevant systems, building conceptual models, comparing them with the real world, and only then
+    identifying changes.</p>
+    <p>The root definition is tested with the mnemonic <strong>CATWOE</strong>:</p>
+    <div class="heur">
+      <div class="heuritem"><span class="hn">C</span><span><b>Clients</b> Who benefits or suffers?</span></div>
+      <div class="heuritem"><span class="hn">A</span><span><b>Actors</b> Who performs the activities?</span></div>
+      <div class="heuritem"><span class="hn">T</span><span><b>Transformation</b> What change is brought about?</span></div>
+      <div class="heuritem"><span class="hn">W</span><span><b>Weltanschauung</b> The world view that makes this transformation meaningful.</span></div>
+      <div class="heuritem"><span class="hn">O</span><span><b>Owner</b> Who could stop the activity?</span></div>
+      <div class="heuritem"><span class="hn">E</span><span><b>Environment</b> What constraints does the wider environment impose?</span></div>
+    </div>
+    <div class="exam"><b>Exam</b><span>CATWOE is very commonly asked. Expand all six letters and give
+    a one-line application to a named system &mdash; a college portal or a hospital record system
+    does fine.</span></div>
+  </div>
+</section>
+
+<section class="topic" id="t08">
+  <div class="exhibit"><span class="exno">8</span><span class="exsrc">Dix ch.13.3 &middot; Participatory design and ethnography</span></div>
+  <h3>Participatory design and ethnographic methods</h3>
+  <div class="sub">
+    <div class="subhead"><span class="subno">8.1</span><h4>Participatory design</h4></div>
+    <p>Participatory design moves the user from <em>subject</em> of the design to <em>participant</em>
+    in it. Its characteristics are that it takes place in the workplace, it is collaborative, and it
+    is iterative.</p>
+    <ul class="clean">
+      <li><strong>ETHICS</strong> &mdash; Effective Technical and Human Implementation of
+      Computer-based Systems. Treats the users as participants in the whole design process, with job
+      satisfaction as an explicit objective alongside technical function.</li>
+      <li><strong>PICTIVE</strong> &mdash; Plastic Interface for Collaborative Technology Initiatives
+      through Video Exploration. Low-tech office materials &mdash; paper, pens, sticky notes &mdash;
+      let users design screens directly with the designers, with the session videotaped as the
+      record. The point of the cheap materials is that they do not intimidate.</li>
+      <li><strong>CARD</strong> &mdash; Collaborative Analysis of Requirements and Design. Playing
+      cards representing screens and tasks are laid out on a table to design the workflow between
+      screens.</li>
+    </ul>
+  </div>
+  <div class="sub">
+    <div class="subhead"><span class="subno">8.2</span><h4>Ethnography and contextual inquiry</h4></div>
+    <p><strong>Ethnography</strong> comes from anthropology: the researcher immerses themselves in
+    the work setting over a long period and reports what actually happens, deliberately
+    <em>without</em> imposing a prior framework. It is powerful because the gap between how work is
+    described and how it is done is usually large.</p>
+    <p><strong>Contextual inquiry</strong> is its practical, shorter form. Its stance is explicit:
+    the investigator is the apprentice, the user is the master. It is conducted in the workplace,
+    over the user's real work, and produces a set of models of the work &mdash; flow, sequence,
+    artefact, culture and physical.</p>
+    <div class="note note--real"><span class="nk">Why this is in a design course</span>
+    <p>Ask a nurse how medication rounds work and you get the procedure. Watch a medication round and
+    you see the clipboard annotations, the memorised exceptions and the informal handover at the
+    door &mdash; none of which are in the procedure, all of which the new system will break if it
+    does not know about them.</p></div>
+  </div>
+</section>
+
+<div class="partbreak">
+  <div class="pk">Part 3</div>
+  <h2>Communication and collaboration models</h2>
+  <p>When the system carries communication between people rather than between a person and a machine,
+  the design question changes: what does human conversation rely on, and which of those supports does
+  the technology take away?</p>
+</div>
+
+<section class="topic" id="t09">
+  <div class="exhibit"><span class="exno">9</span><span class="exsrc">Dix ch.14.2 &middot; Face-to-face communication</span></div>
+  <h3>Face-to-face communication</h3>
+  <p class="lede">The baseline against which every mediated form is measured. Face-to-face
+  conversation carries a great deal that is not in the words.</p>
+  <ul class="clean">
+    <li><strong>Transfer effects and personal space</strong> &mdash; we carry the habits of
+    face-to-face conversation into mediated ones, where they may not work. Comfortable conversational
+    distance differs by culture, and video framing can violate it without anyone realising why the
+    call feels wrong.</li>
+    <li><strong>Eye contact and gaze</strong> &mdash; signals attention, and helps regulate whose
+    turn it is. Video conferencing famously breaks it: looking at the face on screen means not
+    looking at the camera, so nobody ever quite meets anybody's eyes.</li>
+    <li><strong>Gesture and body language</strong> &mdash; pointing at a shared object
+    (<em>deixis</em>) is extremely efficient in person and nearly impossible on a phone call,
+    because "that one, there" needs a shared view.</li>
+    <li><strong>Back channels</strong> &mdash; the nods, "mm-hm"s, frowns and small noises that the
+    listener sends <em>while</em> the speaker is talking. They let the speaker adjust in mid-sentence
+    without taking a turn, and they are the single thing most often lost in mediated
+    communication.</li>
+  </ul>
+</section>
+
+<section class="topic" id="t10">
+  <div class="exhibit"><span class="exno">10</span><span class="exsrc">Dix ch.14.3 &middot; Conversation</span></div>
+  <h3>Conversation</h3>
+  <div class="sub">
+    <div class="subhead"><span class="subno">10.1</span><h4>Structure, turn-taking and adjacency</h4></div>
+    <p>Conversation has observable structure. The basic unit is the <strong>turn</strong>, and turns
+    come in <strong>adjacency pairs</strong>: a question expects an answer, a greeting expects a
+    greeting. Turn-taking is managed by cues &mdash; a falling tone, a pause, a glance &mdash; which
+    is why it mostly works without people talking over one another. Pairs can be interrupted by
+    <em>side sequences</em>, where a sub-conversation clarifies something before the original pair
+    completes.</p>
+  </div>
+  <div class="sub">
+    <div class="subhead"><span class="subno">10.2</span><h4>Context and breakdown</h4></div>
+    <p>Utterances cannot be understood alone. Two kinds of context do the work:
+    <strong>internal</strong> context, the rest of the conversation, which is what lets "it" and
+    "that one" refer to anything; and <strong>external</strong> context, the shared situation the
+    speakers are in. <strong>Breakdown</strong> occurs when the shared understanding fails, and
+    conversation has a built-in repair mechanism &mdash; "sorry, which one?" &mdash; for exactly
+    that.</p>
+  </div>
+  <div class="sub">
+    <div class="subhead"><span class="subno">10.3</span><h4>Speech act theory</h4></div>
+    <p>The claim that an utterance is not merely a statement but an <strong>action</strong>: a
+    promise, a request, a declaration. Searle's categories underlie
+    <strong>Conversation for Action (CfA)</strong>, which models a request and its possible outcomes
+    as a state machine &mdash; and that model was implemented as the <strong>Coordinator</strong>
+    system.</p>
+    <div class="note note--risk"><span class="nk">An instructive failure</span>
+    <p>The Coordinator required users to label every message with its speech act &mdash; this is a
+    request, this is a promise. In practice people found the labelling intrusive and often
+    <em>politically</em> awkward: committing explicitly to "I promise" has consequences that a vague
+    "I'll look into it" avoids. The system was theoretically well founded and socially unusable
+    &mdash; which is the lesson Part 2 of this unit is about.</p></div>
+  </div>
+</section>
+
+<section class="topic" id="t11">
+  <div class="exhibit"><span class="exno">11</span><span class="exsrc">Dix ch.14.4 &middot; Text-based communication</span></div>
+  <h3>Text-based communication</h3>
+  <p class="lede">Most computer-mediated communication is text, so what text removes from conversation
+  is the central design problem of groupware.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">11.1</span><h4>Four kinds of text communication</h4></div>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Type</th><th>Character</th><th>Example</th></tr>
+      <tr><td>Discrete</td><td>Directed messages, each complete in itself; no explicit
+        conversational structure holding them together.</td><td>Email</td></tr>
+      <tr><td>Linear</td><td>Everyone's messages join one sequence in arrival order.</td>
+        <td>A chat room</td></tr>
+      <tr><td>Non-linear</td><td>Messages are explicitly linked to the message they answer, forming a
+        branching structure.</td><td>Threaded forums and comments</td></tr>
+      <tr><td>Spatial</td><td>Messages are arranged in two-dimensional space rather than a
+        sequence.</td><td>A shared whiteboard or pinboard</td></tr>
+    </table></div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">11.2</span><h4>What text takes away &mdash; and what users invent to replace it</h4></div>
+    <div class="heur">
+      <div class="heuritem"><span class="hn">1</span><span><b>Lack of back channels</b>
+        The writer gets no feedback while composing, so they cannot adjust mid-sentence. The reply
+        either comes or it does not.</span></div>
+      <div class="heuritem"><span class="hn">2</span><span><b>Grounding constraints</b>
+        Establishing shared understanding is harder and slower when you cannot see the other person's
+        reaction.</span></div>
+      <div class="heuritem"><span class="hn">3</span><span><b>Turn-taking breaks down</b>
+        Without cues, messages cross. Two people answer the same question at once, or a reply arrives
+        after the conversation moved on.</span></div>
+      <div class="heuritem"><span class="hn">4</span><span><b>Context is missing</b>
+        Deictic reference &mdash; "that one", "it" &mdash; fails because there is no shared view, and
+        pace means a reply may be read long after it was written.</span></div>
+    </div>
+    <div class="eg"><strong>Users route around the loss.</strong> Emoticons and emoji substitute for
+    facial expression; <span class="mono">&gt; quoting</span> restores the missing adjacency pair by
+    carrying the question next to the answer; a typing indicator is a manufactured back channel; a
+    read receipt is manufactured grounding. Every one of these is an interface feature invented to
+    replace something text removed &mdash; which is a very good exam point.</div>
+  </div>
+
+
+  <div class="demo" data-demo="textcomm">
+    <div class="demo-h"><span class="demo-k">Watch it</span><b>What text takes away — and one way to give it back</b></div>
+    <p class="demo-sub">The same exchange, run twice: once bare, once with a typing indicator.</p>
+    <div class="demo-ctl">
+      <button class="dbtn pri">Run the conversation</button>
+      <button class="dtog" aria-pressed="false"><i></i>Show a typing indicator</button>
+    </div>
+    <div class="demo-stage">
+      <div class="chat"></div>
+      <p class="typing"></p>
+    </div>
+    <div class="demo-out">Press Run, then switch the indicator on and run it again.</div>
+    <p class="demo-note"><b>What to notice.</b> Face-to-face, the <b>back channel</b> &mdash; a nod, an intake of breath &mdash; tells you someone is about to speak. Text removes it, so turns cross and the next messages are spent on repair. A typing indicator, a read receipt and <code>&gt;</code> quoting are all interface features invented to replace something text took away.</p>
+  </div>
+</section>
+
+<section class="topic" id="t12">
+  <div class="exhibit"><span class="exno">12</span><span class="exsrc">Dix ch.14.5 &middot; Group working</span></div>
+  <h3>Group working</h3>
+  <p class="lede">A group is not a larger individual. Its behaviour depends on its size, its
+  composition and its history, and those are design-relevant facts.</p>
+  <ul class="clean">
+    <li><strong>Group dynamics</strong> &mdash; roles, relationships and the group's history shape
+    what happens. The same software produces different behaviour in a group of peers and a group with
+    a manager present.</li>
+    <li><strong>Physical layout</strong> &mdash; seating and room arrangement affect who speaks and
+    who is heard. A shared screen at one end of a table creates a presenter and an audience whether
+    you intended one or not.</li>
+    <li><strong>Distributed cognition</strong> &mdash; the influential idea that cognition is not
+    confined to one head: knowledge is spread across the people, their artefacts and their
+    environment, and the <em>system</em> that does the thinking includes the notebook, the display and
+    the shouted question. The airline cockpit is the classic study.</li>
+  </ul>
+  <div class="note note--case"><span class="nk">Design consequence</span>
+  <p>If cognition is distributed, then removing an artefact removes part of the group's memory.
+  Replacing a shared paper wall chart with individual screens can measurably reduce what the team
+  knows, even though every individual has more data than before &mdash; because nobody can now see
+  what everyone else is doing at a glance.</p></div>
+</section>
+
+<div class="partbreak">
+  <div class="pk">Part 4</div>
+  <h2>Hypertext, multimedia and the World Wide Web</h2>
+  <p>The last part of the unit turns to the information space itself: what hypertext is, why people
+  get lost in it, and what the web added when hypertext met a network.</p>
+</div>
+
+<section class="topic" id="t13">
+  <div class="exhibit"><span class="exno">13</span><span class="exsrc">Dix ch.21.2 &middot; Understanding hypertext</span></div>
+  <h3>Understanding hypertext</h3>
+  <p class="lede"><strong>Hypertext</strong> is non-linear text: material held in nodes connected by
+  links, which the reader traverses in an order of their own choosing. The idea is older than the
+  web &mdash; Vannevar Bush's <em>memex</em> (1945), named <em>hypertext</em> by Ted Nelson in the
+  1960s.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">13.1</span><h4>Structure, and getting lost</h4></div>
+    <p>The strength of hypertext is that the reader chooses the path. The weakness is the same fact:
+    with no imposed order, the reader can lose track of where they are, what they have seen and how
+    to get back. This is <strong>"lost in hyperspace"</strong>, and it is the central usability
+    problem of the medium.</p>
+    <div class="vs">
+      <div class="vsbox bad"><span class="vk">Makes it worse</span>
+        <p style="margin:0">Deep, unlabelled link structures; pages that look identical; no
+        indication of where a link leads; no way back.</p></div>
+      <div class="vsbox good"><span class="vk">Helps</span>
+        <p style="margin:0">Overview maps and site maps; breadcrumb trails; history and a reliable
+        Back; landmarks; consistent page identity; links whose destination is
+        predictable.</p></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">13.2</span><h4>Going back &mdash; the most used control on the web</h4></div>
+    <p>Dix gives the Back button its own treatment, and it deserves it. "Back" can mean two different
+    things &mdash; <em>back to where I came from</em> (a stack) or <em>back one page in time</em> (a
+    history list) &mdash; and the two differ as soon as the user has branched. The browser's choice
+    of semantics is invisible, so users form their own model and are occasionally surprised.</p>
+    <div class="eg"><strong>Design consequence.</strong> Any web application that breaks Back &mdash;
+    a single-page app that does not update history, a form that cannot be revisited &mdash; has
+    broken the control users reach for first. Dix's point in 2004 remains the acceptance test for a
+    web interface in 2026.</div>
+  </div>
+
+
+  <div class="demo" data-demo="hyperspace">
+    <div class="demo-h"><span class="demo-k">Try it</span><b>Lost in hyperspace</b></div>
+    <p class="demo-sub">Find the Results page. First without any navigational aid, then with one.</p>
+    <div class="demo-ctl">
+      <button class="dtog" aria-pressed="false"><i></i>Give me names, a trail and visited marks</button>
+      <button class="dbtn">Start again</button>
+    </div>
+    <div class="demo-stage">
+      <p class="crumbs"></p>
+      <div class="hsgrid"></div>
+    </div>
+    <div class="demo-out"></div>
+    <p class="demo-note"><b>What to notice.</b> The strength of hypertext is that the reader chooses the path; the weakness is the same fact. <b>Overview maps, breadcrumb trails, visited-link marks and a reliable Back</b> are what turn an unusable link structure into a navigable one &mdash; and none of them change the content at all.</p>
+  </div>
+</section>
+
+<section class="topic" id="t14">
+  <div class="exhibit"><span class="exno">14</span><span class="exsrc">Dix ch.21.2&ndash;21.3 &middot; Multimedia and finding things</span></div>
+  <h3>Multimedia and finding things</h3>
+  <div class="sub">
+    <div class="subhead"><span class="subno">14.1</span><h4>Rich content: multimedia and hypermedia</h4></div>
+    <p><strong>Multimedia</strong> combines text, graphics, sound, animation and video.
+    <strong>Hypermedia</strong> is hypertext whose nodes are multimedia. Dix's caution is that rich
+    media are powerful and easily misused: animation that distracts, sound that cannot be turned off,
+    video where a diagram would be clearer, and media chosen for impressiveness rather than for what
+    the content needs.</p>
+    <ul class="clean">
+      <li><strong>Use the medium the content requires</strong> &mdash; a process is a diagram, a
+      procedure may be a video, a definition is text.</li>
+      <li><strong>Temporal media take the control away.</strong> Audio and video run at their own
+      pace, so the user cannot skim. Provide transcripts, chapters and scrubbing.</li>
+      <li><strong>Accessibility</strong> &mdash; everything from Unit II applies: captions,
+      transcripts, alternatives, and no information carried only in one medium.</li>
+    </ul>
+  </div>
+  <div class="sub">
+    <div class="subhead"><span class="subno">14.2</span><h4>Finding things</h4></div>
+    <p>Once a hypertext is large, browsing stops being enough and the problem becomes search. Dix
+    distinguishes <strong>browsing</strong> &mdash; following links, good for exploration and for
+    vague goals &mdash; from <strong>searching</strong>, which is direct but requires the user to
+    name what they want. Indexes, site maps, structured categories and full-text search are the
+    supports; good design offers more than one, because a user with a vague goal cannot search and a
+    user with a precise one should not have to browse.</p>
+  </div>
+</section>
+
+<section class="topic" id="t15">
+  <div class="exhibit"><span class="exno">15</span><span class="exsrc">Dix ch.21.4&ndash;21.6 &middot; The World Wide Web</span></div>
+  <h3>The World Wide Web</h3>
+  <p class="lede">The web is hypertext plus a network plus an open standard. Its design questions are
+  hypertext's questions, with the added facts that the author does not control the display and the
+  content may be made up at the moment of request.</p>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">15.1</span><h4>Static web content</h4></div>
+    <p>The page exists as a file and is the same for every visitor. The designer's problem is that
+    <strong>they do not control the rendering</strong>: screen size, window size, fonts, colour
+    settings and assistive technology all vary, and the same HTML produces a different result in each.
+    Designing for that variation &mdash; rather than for one assumed window &mdash; is the discipline
+    that eventually became responsive design.</p>
+    <ul class="clean">
+      <li><strong>Text</strong> &mdash; structure with real headings, keep lines readable, do not
+      rely on exact layout.</li>
+      <li><strong>Graphics</strong> &mdash; cost download time; always give a text alternative.</li>
+      <li><strong>Movement</strong> &mdash; animation attracts the eye involuntarily, so it steals
+      attention from the content it sits next to.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <div class="subhead"><span class="subno">15.2</span><h4>Dynamic web content</h4></div>
+    <p>The page is generated when it is requested, from data that may have changed a second earlier.
+    Dix divides the mechanism by <em>where</em> the work happens, and the distinction is still exactly
+    right:</p>
+    <div class="tblwrap"><table class="tbl">
+      <tr><th>Where</th><th>What it does</th><th>Interface consequence</th></tr>
+      <tr><td><strong>Client side</strong></td><td>Runs in the browser &mdash; scripting, form
+        validation, interface behaviour.</td><td>Instant response, no round trip; but it depends on
+        the user's device and settings, so it must degrade gracefully.</td></tr>
+      <tr><td><strong>Server side</strong></td><td>Runs before the page is sent &mdash; database
+        queries, personalisation, the business logic.</td><td>Reliable and private, but every
+        interaction costs a round trip, which is a latency the user feels.</td></tr>
+    </table></div>
+    <p>Other issues Dix raises that have aged well: <strong>state</strong> &mdash; HTTP is stateless,
+    so sessions and identity have to be constructed; and the fact that a dynamic page cannot be
+    bookmarked or shared unless its address genuinely identifies its content.</p>
+    <div class="note note--real"><span class="nk">Reading this chapter in 2026</span>
+    <p>Written before the single-page application existed, the chapter's categories still describe it
+    precisely: an SPA is client-side dynamic content taken to its limit, and it suffers exactly the
+    two problems Dix names &mdash; a broken Back button and addresses that do not identify what they
+    show. Naming those as <em>old, predicted</em> problems rather than new ones is a strong move in
+    an answer.</p></div>
+  </div>
+</section>
+
+<section class="topic" id="summary">
+  <div class="exhibit"><span class="exno">&#9632;</span><span class="exsrc">Unit III &middot; complete outline</span></div>
+  <h3>Full sub-heading outline</h3>
+  <p class="lede">The whole unit in syllabus order, with its source chapter.</p>
+  <div class="sumcard">
+    <h4>Cognitive models &mdash; chapter 12</h4>
+    <div class="sumrow"><span class="sn">1</span><span class="st">Goal hierarchies</span>
+      <span class="sd">GOMS &mdash; goals, operators, methods, selection rules; CCT &mdash;
+      production rules plus a device model, predicting learning and transfer</span></div>
+    <div class="sumrow"><span class="sn">2</span><span class="st">Linguistic</span>
+      <span class="sd">BNF and its rule-counting measure; TAG and parameterised rules for
+      consistency; the challenge of display-based systems</span></div>
+    <div class="sumrow"><span class="sn">3</span><span class="st">Physical / device</span>
+      <span class="sd">Keystroke-level model &mdash; K, B, P, H, D, M, R with standard times;
+      Buxton's three-state model and why touchscreens have no hover</span></div>
+    <div class="sumrow"><span class="sn">4</span><span class="st">Architectures</span>
+      <span class="sd">Model Human Processor; ICS; problem space; opportunistic behaviour</span></div>
+  </div>
+  <div class="sumcard">
+    <h4>Socio-organizational issues &mdash; chapter 13</h4>
+    <div class="sumrow"><span class="sn">5</span><span class="st">Organizational</span>
+      <span class="sd">Cooperation or conflict; changing power structures; the invisible worker; who
+      benefits; free rider; critical mass; workflow and BPR; evaluating benefits</span></div>
+    <div class="sumrow"><span class="sn">6</span><span class="st">Stakeholders</span>
+      <span class="sd">Primary, secondary, tertiary, facilitating &mdash; and designing for the
+      primary ones when requirements conflict</span></div>
+    <div class="sumrow"><span class="sn">7</span><span class="st">Socio-technical</span>
+      <span class="sd">CUSTOM, OSTA, USTM/EUSTM; Soft Systems Methodology, rich pictures, root
+      definitions and CATWOE</span></div>
+    <div class="sumrow"><span class="sn">8</span><span class="st">Participatory</span>
+      <span class="sd">ETHICS, PICTIVE, CARD; ethnography and contextual inquiry</span></div>
+  </div>
+  <div class="sumcard">
+    <h4>Communication and collaboration &mdash; chapter 14</h4>
+    <div class="sumrow"><span class="sn">9</span><span class="st">Face to face</span>
+      <span class="sd">Transfer effects, personal space, eye contact and gaze, gesture and deixis,
+      back channels</span></div>
+    <div class="sumrow"><span class="sn">10</span><span class="st">Conversation</span>
+      <span class="sd">Turns and adjacency pairs, side sequences, internal and external context,
+      breakdown and repair, speech act theory and the Coordinator</span></div>
+    <div class="sumrow"><span class="sn">11</span><span class="st">Text-based</span>
+      <span class="sd">Discrete, linear, non-linear, spatial; lost back channels, grounding
+      constraints, broken turn-taking, missing context</span></div>
+    <div class="sumrow"><span class="sn">12</span><span class="st">Group working</span>
+      <span class="sd">Group dynamics, physical layout, distributed cognition</span></div>
+  </div>
+  <div class="sumcard">
+    <h4>Hypertext, multimedia and the web &mdash; chapter 21</h4>
+    <div class="sumrow"><span class="sn">13</span><span class="st">Hypertext</span>
+      <span class="sd">Nodes and links; memex and Nelson; lost in hyperspace; maps, breadcrumbs and
+      history; the two meanings of Back</span></div>
+    <div class="sumrow"><span class="sn">14</span><span class="st">Multimedia</span>
+      <span class="sd">Multimedia and hypermedia; choosing the medium; temporal media; finding
+      things &mdash; browsing against searching</span></div>
+    <div class="sumrow"><span class="sn">15</span><span class="st">The web</span>
+      <span class="sd">Static content and loss of display control; dynamic content client side and
+      server side; statelessness and addressability</span></div>
+  </div>
+</section>
+
+    </div>
+    <footer class="foot"><div class="foot-in">
+      <p><b>Human Computer Interaction (20CS32025)</b> — B.Tech CSE (DS), III Year II Semester, AR22.
+      Geethanjali College of Engineering and Technology (Autonomous).</p>
+      <p>Written from <b>Human Computer Interaction</b>, Dix, Finlay, Abowd &amp; Beale, 3rd edition
+      (Pearson, 2004) — the prescribed text for Units I&ndash;III &mdash; with current standards checked
+      against W3C and Nielsen Norman Group where the field has moved since 2004.</p>
+    </div></footer>
+  </main>
+</div>
+<script>
+(function(){
+  "use strict";
+  var rail=document.getElementById('rail'),
+      scrim=document.getElementById('scrim'),
+      menubtn=document.getElementById('menubtn');
+  function setNav(open){
+    rail.classList.toggle('open',open);
+    scrim.classList.toggle('on',open);
+    menubtn.setAttribute('aria-expanded',open?'true':'false');
+  }
+  if(menubtn){
+    menubtn.addEventListener('click',function(){setNav(!rail.classList.contains('open'));});
+    scrim.addEventListener('click',function(){setNav(false);});
+    rail.addEventListener('click',function(e){ if(e.target.closest('a')) setNav(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') setNav(false); });
+  }
+  var links=Array.prototype.slice.call(document.querySelectorAll('.chain a')),
+      sections=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}),
+      TOTAL=links.filter(function(a){return /^#t\d+$/.test(a.getAttribute('href'));}).length,
+      prog=document.getElementById('prog'),
+      sealtxt=document.getElementById('sealtxt'),
+      ticking=false;
+  function update(){
+    ticking=false;
+    var doc=document.documentElement, max=doc.scrollHeight-doc.clientHeight,
+        y=window.scrollY||doc.scrollTop;
+    if(prog) prog.style.width=(max>0?(y/max*100):0)+'%';
+    var current=-1;
+    for(var i=0;i<sections.length;i++){
+      if(!sections[i]) continue;
+      if(sections[i].getBoundingClientRect().top<=140) current=i;
+    }
+    for(var j=0;j<links.length;j++){
+      var li=links[j].parentNode;
+      li.classList.toggle('seen', j<=current);
+      li.classList.toggle('here', j===current);
+    }
+    if(sealtxt) sealtxt.textContent=Math.max(0,Math.min(current+1,TOTAL))+' / '+TOTAL+' topics';
+  }
+  function onScroll(){ if(!ticking){ ticking=true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  update();
+})();
+
+window.HCIDemo = (function () {
+  "use strict";
+  var reg = {};
+  var reduced = false;
+  try {
+    reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (e) {}
+
+  function on(name, fn) { reg[name] = fn; }
+  function has(name) { return !!reg[name]; }
+
+  function init() {
+    var nodes = document.querySelectorAll('[data-demo]');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i].getAttribute('data-demo');
+      if (!reg[n]) { continue; }
+      try { reg[n](nodes[i]); }
+      catch (err) { /* one broken demo must not stop the others */
+        var o = nodes[i].querySelector('.demo-out');
+        if (o) { o.textContent = 'This demonstration could not start.'; }
+      }
+    }
+  }
+
+  function $(el, sel) { return el.querySelector(sel); }
+  function $$(el, sel) { return Array.prototype.slice.call(el.querySelectorAll(sel)); }
+
+  /* a toggle button that keeps aria-pressed and calls back with the state */
+  function toggle(btn, fn) {
+    function flip() {
+      var now = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', now ? 'true' : 'false');
+      fn(now);
+    }
+    btn.addEventListener('click', flip);
+    return flip;
+  }
+
+  /* animate a value over ms, or jump straight to the end when the viewer
+     has asked for reduced motion */
+  function tween(ms, step, done) {
+    if (reduced) { step(1); if (done) { done(); } return; }
+    var t0 = null;
+    function frame(t) {
+      if (t0 === null) { t0 = t; }
+      var p = Math.min(1, (t - t0) / ms);
+      step(p);
+      if (p < 1) { window.requestAnimationFrame(frame); }
+      else if (done) { done(); }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  /* Like tween, but the duration is the point of the demonstration (a ten
+     second wait teaches nothing in nought seconds), so reduced motion keeps
+     the real clock and only coarsens the stepping from per-frame to 4 Hz. */
+  function timed(ms, step, done) {
+    var t0 = Date.now(), id;
+    function go() {
+      var p = Math.min(1, (Date.now() - t0) / ms);
+      step(p);
+      if (p >= 1) { if (done) { done(); } return; }
+      if (reduced) { id = window.setTimeout(go, 250); }
+      else { id = window.requestAnimationFrame(go); }
+    }
+    go();
+    return function cancel() {
+      if (reduced) { window.clearTimeout(id); }
+      else { window.cancelAnimationFrame(id); }
+    };
+  }
+
+  /* make a non-button element behave like one for the keyboard */
+  function pressable(el, fn) {
+    el.addEventListener('click', fn);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        fn();
+      }
+    });
+  }
+
+  return { on: on, has: has, init: init, $: $, $$: $$, toggle: toggle,
+           tween: tween, timed: timed, pressable: pressable, reduced: reduced };
+})();
+
+/* ------------------------------------------------------------ GOMS */
+HCIDemo.on('goms', function (root) {
+  var cards = HCIDemo.$$(root, '.gomscard'), out = HCIDemo.$(root, '.demo-out');
+  HCIDemo.$$(root, '.dbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var where = b.getAttribute('data-hand');
+      var win = where === 'keyboard' ? 1 : 0;
+      cards.forEach(function (c, n) { c.classList.toggle('win', n === win); });
+      out.innerHTML = where === 'keyboard'
+        ? '<span class="hi">Selection rule fires:</span> IF the hand is already on the keyboard ' +
+          'THEN use Method 2 &mdash; <span class="ok">Alt+F4, about 0.4 s</span>. Reaching for the ' +
+          'mouse would cost a homing operator before anything else happened.'
+        : '<span class="hi">Selection rule fires:</span> IF the hand is already on the mouse ' +
+          'THEN use Method 1 &mdash; <span class="ok">point and click, about 1.2 s</span>. The ' +
+          'keyboard route would need a homing operator first.';
+    });
+  });
+  out.innerHTML = 'Say where the user&rsquo;s hand already is, and the selection rule chooses ' +
+    'the method.';
+});
+
+/* ------------------------------------------------------------- TAG */
+HCIDemo.on('tag', function (root) {
+  var out = HCIDemo.$(root, '.demo-out'),
+      set = HCIDemo.$(root, '.tagset');
+  var CONS = ['copy  file1 file2', 'move  file1 file2', 'link  file1 file2'];
+  var INC = ['copy  file1 file2', 'move  file2 file1', 'link  -t file2 file1'];
+  HCIDemo.toggle(HCIDemo.$(root, '.dtog'), function (v) {
+    var rows = v ? INC : CONS;
+    set.innerHTML = rows.map(function (r) {
+      return '<div style="font-family:var(--mono);font-size:.84rem;padding:.2rem 0">' + r + '</div>';
+    }).join('');
+    out.innerHTML = v
+      ? '<span class="no">Inconsistent &mdash; TAG needs three separate rules.</span> ' +
+        'The argument order changes between commands and one takes a switch. Learning ' +
+        '<code>copy</code> teaches you nothing about <code>move</code>, so the user must memorise ' +
+        'each one.'
+      : '<span class="ok">Consistent &mdash; TAG needs one parameterised rule.</span> ' +
+        '<code>&lt;command&gt; &lt;source&gt; &lt;destination&gt;</code> covers all three. Learn ' +
+        'one and you have learned the family. This is what &ldquo;consistency&rdquo; means when it ' +
+        'is measured rather than asserted.';
+  });
+  set.innerHTML = CONS.map(function (r) {
+    return '<div style="font-family:var(--mono);font-size:.84rem;padding:.2rem 0">' + r + '</div>';
+  }).join('');
+  out.innerHTML = '<span class="ok">Consistent &mdash; TAG needs one parameterised rule.</span> ' +
+    '<code>&lt;command&gt; &lt;source&gt; &lt;destination&gt;</code> covers all three.';
+});
+
+/* -------------------------------------------------------------- KLM */
+HCIDemo.on('klm', function (root) {
+  var seq = HCIDemo.$(root, '.klmseq'),
+      tot = HCIDemo.$(root, '.klmtot'),
+      out = HCIDemo.$(root, '.demo-out'),
+      ops = [];
+  var T = { K: 0.2, B: 0.1, P: 1.1, H: 0.4, M: 1.35 };
+  var NAME = { K: 'keystroke', B: 'button press', P: 'point', H: 'home hands', M: 'mentally prepare' };
+
+  function paint() {
+    seq.innerHTML = '';
+    if (!ops.length) {
+      seq.innerHTML = '<span style="font-size:.8rem;color:#5B6773">Add operators to build a method.</span>';
+    }
+    ops.forEach(function (o) {
+      var s = document.createElement('span');
+      s.className = 'op' + (o === 'H' ? ' h' : o === 'M' ? ' m' : '');
+      s.textContent = o;
+      s.title = NAME[o];
+      seq.appendChild(s);
+    });
+    var sum = ops.reduce(function (a, o) { return a + T[o]; }, 0);
+    tot.textContent = sum.toFixed(2) + ' s';
+    var homes = ops.filter(function (o) { return o === 'H'; }).length;
+    out.innerHTML = ops.length
+      ? 'Predicted time for an expert making no errors: <span class="hi">' + sum.toFixed(2) +
+        ' s</span>.' + (homes ? ' <span class="no">' + homes + ' homing operator' +
+        (homes > 1 ? 's' : '') + '</span> &mdash; ' + (homes * 0.4).toFixed(1) +
+        ' s of it is just moving your hand between keyboard and mouse.' : '')
+      : 'Build a method, or load one of the two below.';
+  }
+  HCIDemo.$$(root, '.dbtn').forEach(function (b) {
+    var op = b.getAttribute('data-op'), load = b.getAttribute('data-load');
+    b.addEventListener('click', function () {
+      if (op) { ops.push(op); }
+      else if (load) { ops = load.split(''); }
+      else { ops = []; }
+      paint();
+    });
+  });
+  paint();
+});
+
+/* ---------------------------------------------------- Buxton states */
+HCIDemo.on('buxton', function (root) {
+  var states = HCIDemo.$$(root, '.bxs'),
+      out = HCIDemo.$(root, '.demo-out'),
+      dev = HCIDemo.$(root, '.dsel'),
+      cur = 0;
+  var ACT = {
+    touch: 'Finger touches down',
+    lift: 'Finger lifts',
+    move: 'Move',
+    press: 'Press the button',
+    release: 'Release the button'
+  };
+  function paint(msg) {
+    var touch = dev.value === 'touch';
+    states.forEach(function (s, n) {
+      s.classList.toggle('on', n === cur);
+      s.classList.toggle('dead', touch && n === 1);
+    });
+    out.innerHTML = msg || '';
+  }
+  function go(a) {
+    var touch = dev.value === 'touch';
+    if (touch) {
+      if (a === 'touch') { cur = 2; paint('<span class="hi">Out of range &rarr; dragging.</span> ' +
+        'A touchscreen jumps straight from 0 to 2. <span class="no">There is no state 1</span>, ' +
+        'so there is no hover.'); }
+      else if (a === 'lift') { cur = 0; paint('Back to out of range. The finger is simply gone.'); }
+      else { paint('Moving while touching: still state 2, dragging.'); }
+    } else {
+      if (a === 'touch') { cur = 1; paint('The mouse is on the desk &mdash; <span class="hi">state 1, tracking</span>. ' +
+        'The cursor moves but nothing is selected. This is where hover, tooltips and rollovers live.'); }
+      else if (a === 'press') { cur = 2; paint('<span class="hi">State 2, dragging.</span> Motion now moves the object.'); }
+      else if (a === 'release') { cur = 1; paint('Back to tracking.'); }
+      else { paint(cur === 2 ? 'Dragging the object.' : 'Tracking &mdash; the cursor follows, nothing is selected.'); }
+    }
+  }
+  HCIDemo.$$(root, '.dbtn').forEach(function (b) {
+    b.addEventListener('click', function () { go(b.getAttribute('data-a')); });
+  });
+  dev.addEventListener('change', function () {
+    cur = dev.value === 'touch' ? 0 : 1;
+    paint(dev.value === 'touch'
+      ? 'Switched to a touchscreen. <span class="no">State 1 is greyed out because it does not ' +
+        'exist</span> &mdash; a finger is either touching or absent.'
+      : 'Switched to a mouse. All three states are available.');
+  });
+  cur = 1;
+  paint('A mouse resting on the desk sits in <span class="hi">state 1, tracking</span>. Try the actions.');
+});
+
+/* ------------------------------------------- text communication */
+HCIDemo.on('textcomm', function (root) {
+  var chat = HCIDemo.$(root, '.chat'),
+      typing = HCIDemo.$(root, '.typing'),
+      out = HCIDemo.$(root, '.demo-out'),
+      run = HCIDemo.$$(root, '.dbtn')[0],
+      indicator = false, timers = [];
+
+  HCIDemo.toggle(HCIDemo.$(root, '.dtog'), function (v) { indicator = v; });
+
+  function add(txt, who, cross) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + who + (cross ? ' cross' : '');
+    d.textContent = txt;
+    chat.appendChild(d);
+  }
+  function at(ms, fn) { timers.push(setTimeout(fn, HCIDemo.reduced ? ms / 2 : ms)); }
+
+  run.addEventListener('click', function () {
+    timers.forEach(clearTimeout); timers = [];
+    chat.innerHTML = ''; typing.textContent = '';
+    run.disabled = true;
+    out.innerHTML = 'Watch what happens to the turn-taking.';
+
+    at(200, function () { add('Shall we move the review to Thursday?', 'a'); });
+    at(900, function () {
+      if (indicator) { typing.textContent = 'Priya is typing…'; }
+    });
+    at(1500, function () {
+      if (!indicator) { add('Thursday works for me.', 'b'); }
+    });
+    at(2300, function () {
+      typing.textContent = '';
+      if (indicator) {
+        add('Actually Friday is better — Thursday I am in the lab.', 'a');
+        at(700, function () { add('Friday it is.', 'b'); });
+        at(1500, function () {
+          run.disabled = false;
+          out.innerHTML = '<span class="ok">Turn-taking held.</span> The typing indicator is a ' +
+            '<b>manufactured back channel</b>: it told the second speaker that a turn was already ' +
+            'in progress, so they waited. One small signal restored what face-to-face conversation ' +
+            'gets for free.';
+        });
+      } else {
+        add('Actually Friday is better — Thursday I am in the lab.', 'a', true);
+        at(500, function () {
+          add('…so Thursday, or not?', 'b', true);
+          run.disabled = false;
+          out.innerHTML = '<span class="no">The turns crossed.</span> Both wrote at once, because ' +
+            'neither could see the other composing. The adjacency pair broke, and the next two ' +
+            'messages are spent repairing it rather than deciding anything.';
+        });
+      }
+    });
+  });
+});
+
+/* -------------------------------------------- lost in hyperspace */
+HCIDemo.on('hyperspace', function (root) {
+  var grid = HCIDemo.$(root, '.hsgrid'),
+      crumbs = HCIDemo.$(root, '.crumbs'),
+      out = HCIDemo.$(root, '.demo-out'),
+      restart = HCIDemo.$$(root, '.dbtn')[0],
+      aids = false, path = [], clicks = 0, done = false;
+
+  var NODES = ['Home', 'Departments', 'Courses', 'Notices', 'CSE', 'Library',
+               'Examinations', 'Timetable', 'Syllabus', 'Results', 'Fees', 'Contact'];
+  var TARGET = 'Results';
+
+  HCIDemo.toggle(HCIDemo.$(root, '.dtog'), function (v) { aids = v; start(); });
+
+  function start() {
+    path = ['Home']; clicks = 0; done = false;
+    crumbs.classList.toggle('on', aids);
+    paint();
+    out.innerHTML = 'Find <b>' + TARGET + '</b>. ' + (aids
+      ? 'You have a trail and visited pages are marked.'
+      : 'No trail, no map, no record of where you have been.');
+  }
+
+  function paint() {
+    grid.innerHTML = '';
+    NODES.forEach(function (n) {
+      var b = document.createElement('button');
+      b.className = 'hsnode';
+      b.textContent = aids ? n : 'page ' + (NODES.indexOf(n) + 1);
+      if (n === path[path.length - 1]) { b.classList.add('here'); }
+      if (aids && path.indexOf(n) >= 0 && n !== path[path.length - 1]) { b.classList.add('seen'); }
+      b.addEventListener('click', function () {
+        if (done) { return; }
+        clicks++;
+        path.push(n);
+        if (n === TARGET) {
+          done = true;
+          paint();
+          out.innerHTML = '<span class="ok">Found it in ' + clicks + ' click' +
+            (clicks === 1 ? '' : 's') + '.</span> ' + (aids
+              ? 'With names, a trail and visited markers you could aim straight at it.'
+              : 'Without names or a trail you had to guess, and you had no way of knowing which ' +
+                'pages you had already tried. That is <b>lost in hyperspace</b>.');
+          return;
+        }
+        paint();
+      });
+      grid.appendChild(b);
+    });
+    crumbs.textContent = aids ? 'You are here:  ' + path.join('  ›  ') : '';
+  }
+  restart.addEventListener('click', start);
+  start();
+});
+
+if (window.HCIDemo) { window.HCIDemo.init(); }
+</script>
+</body>
+</html>
